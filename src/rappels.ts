@@ -8,6 +8,14 @@ import { heureMurale, heureParis, versUtc, type HeureMurale } from './core/temps
 /** iOS garde au plus 64 notifications programmées par app ; on en garde pour les alertes. */
 export const MAX_RAPPELS = 60;
 export const CHOIX_RAPPEL: (number | null)[] = [15, 30, 60, null];
+/** Part réservée aux annonces quand des ouvertures de marché sont aussi suivies. */
+export const MAX_ANNONCES = 40;
+
+/** Annonces d'abord (40 au plus), puis ouvertures de marché, dans la limite d'iOS. */
+export function fusionnerRappels(annonces: Rappel[], sessions: Rappel[]): Rappel[] {
+  const a = annonces.slice(0, sessions.length ? MAX_ANNONCES : MAX_RAPPELS);
+  return [...a, ...sessions.slice(0, MAX_RAPPELS - a.length)].sort((x, y) => x.quand - y.quand);
+}
 
 export interface Rappel { id: string; quand: number; titre: string; corps: string }
 

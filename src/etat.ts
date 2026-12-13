@@ -9,6 +9,7 @@ import type { Point } from './historique';
 import type { Note } from './notes';
 import type { Alerte } from './alertes';
 import type { Evenement } from './core/agenda';
+import type { SuiviSession } from './sessions';
 
 /** Prix, heure de réception (ms), variation du jour en % et jour de cotation si la source les donne. */
 export type Px = { v: number; t: number; pct?: number; jour?: string; veille?: number };
@@ -51,7 +52,7 @@ export interface Etat {
   /** Alertes de prix haut et bas, toutes valeurs confondues. */
   alertes: Alerte[];
   /** Agenda : délai de rappel choisi par événement (minutes, null = aucun) et rendez-vous ajoutés à la main. */
-  agenda: { rappels: Record<string, number | null>; perso: Evenement[] };
+  agenda: { rappels: Record<string, number | null>; perso: Evenement[]; sessions: Record<string, SuiviSession> };
 }
 
 export const ETAT_VIDE: Etat = {
@@ -69,7 +70,7 @@ export const ETAT_VIDE: Etat = {
   paliers: PALIERS_PAR_DEFAUT,
   notes: {},
   alertes: [],
-  agenda: { rappels: {}, perso: [] },
+  agenda: { rappels: {}, perso: [], sessions: {} },
 };
 
 const CLE = 'am.etat';
@@ -78,7 +79,7 @@ const CLE = 'am.etat';
 export function migrer(brut: unknown): Etat {
   if (!brut || typeof brut !== 'object') return ETAT_VIDE;
   const b = brut as Partial<Etat>;
-  return { ...ETAT_VIDE, ...b, version: 1, paliers: { ...PALIERS_PAR_DEFAUT, ...(b.paliers ?? {}) }, agenda: { rappels: {}, perso: [], ...(b.agenda ?? {}) } };
+  return { ...ETAT_VIDE, ...b, version: 1, paliers: { ...PALIERS_PAR_DEFAUT, ...(b.paliers ?? {}) }, agenda: { rappels: {}, perso: [], sessions: {}, ...(b.agenda ?? {}) } };
 }
 
 export async function chargerEtat(): Promise<Etat> {

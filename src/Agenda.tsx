@@ -9,7 +9,8 @@ import { delaiRappel, lireDateHeure, moisParis, rappelSuivant } from './rappels'
 import { SOURCES_CALENDRIER } from './calendrier';
 import type { EtatPermission } from './notifs';
 import { lireCalendrierIphone } from './calendrierIphone';
-import { candidatsImport, versEvenement, type Candidat } from './importAgenda';
+import { candidatsImport, candidatsSessions, versEvenement, type Candidat, type CandidatSession } from './importAgenda';
+import { ouvertures, SESSIONS_APP, SUIVI_DEFAUT, type SuiviSession } from './sessions';
 import { Bouton, C, Carte, Champ, CHIFFRES, Feuille, Text, Vide } from './ui';
 
 export const COULEUR_CATEGORIE: Record<Categorie, string> = {
@@ -65,10 +66,10 @@ export function ProchainsRendezVous({ evenements, onOuvrir }: { evenements: Even
   );
 }
 
-export function EcranAgenda({ evenements, choix, permission, nbRappels, onRappel, onActiver, onAjouter, onImporter, onSupprimer }: {
-  evenements: Evenement[]; choix: Record<string, number | null>; permission: EtatPermission; nbRappels: number | null;
-  onRappel: (id: string, minutes: number | null) => void; onActiver: () => void; onAjouter: (e: Evenement) => void;
-  onImporter: (e: Evenement[]) => void; onSupprimer: (id: string) => void;
+export function EcranAgenda({ evenements, choix, sessions, permission, nbRappels, onRappel, onSession, onActiver, onAjouter, onImporter, onSupprimer }: {
+  evenements: Evenement[]; choix: Record<string, number | null>; sessions: Record<string, SuiviSession>; permission: EtatPermission; nbRappels: number | null;
+  onRappel: (id: string, minutes: number | null) => void; onSession: (id: string, s: SuiviSession) => void; onActiver: () => void; onAjouter: (e: Evenement) => void;
+  onImporter: (e: Evenement[], sessions: string[]) => void; onSupprimer: (id: string) => void;
 }) {
   const maintenant = useMaintenant();
   const [form, setForm] = useState(false);
@@ -93,6 +94,8 @@ export function EcranAgenda({ evenements, choix, permission, nbRappels, onRappel
       </>)}
       <Text style={st.petit}>Touche le délai d'une annonce pour le changer : 15 min, 30 min, 1 h ou aucun.</Text>
     </Carte>
+
+    <Ouvertures sessions={sessions} maintenant={maintenant} onSession={onSession} />
 
     {groupes.map((g) => (
       <View key={g.mois} style={{ gap: 8 }}>
@@ -137,15 +140,44 @@ export function EcranAgenda({ evenements, choix, permission, nbRappels, onRappel
     <Bouton libelle="Ajouter un rendez-vous" onPress={() => setForm(true)} />
     <Bouton discret libelle="Importer depuis le Calendrier de l'iPhone" onPress={() => setImporter(true)} />
     <Text style={st.petit}>{SOURCES_CALENDRIER} Heures affichées en heure de Paris, changements d'heure compris.</Text>
-    <FormImport visible={importer} existants={evenements} onFermer={() => setImporter(false)} onValider={(l) => { onImporter(l); setImporter(false); }} />
+    <FormImport visible={importer} existants={evenements} sessions={sessions} onFermer={() => setImporter(false)} onValider={(l, ss) => { onImporter(l, ss); setImporter(false); }} />
     <FormRendezVous visible={form} onFermer={() => setForm(false)} onValider={(e) => { onAjouter(e); setForm(false); }} />
   </>);
 }
 
-type EtatImport = { etape: 'lecture' } | { etape: 'refuse' } | { etape: 'indisponible' } | { etape: 'erreur' } | { etape: 'liste'; candidats: Candidat[]; lus: number };
+type EtatImport = { etape: 'lecture' } | { etape: 'refuse' } | { etape: 'indisponible' } | { etape: 'erreur' } | { etape: 'liste'; candidats: Candidat[]; places: CandidatSession[]; lus: number };
+
+/** Carte des ouvertures de marché suivies : prochaine ouverture en heure de Paris, rappel réglable. */
+function Ouvertures({ sessions, maintenant, onSession }: { sessions: Record<string, SuiviSession>; maintenant: number; onSession: (id: string, s: SuiviSession) => void }) {
+  return (
+    <Carte titre="OUVERTURES DES MARCHÉS">
+      {SESSIONS_APP.map((s, i) => {
+        const suivi = sessions[s.id] ?? SUIVI_DEFAUT;
+        const prochaine = ouvertures([s.id], maintenant, 7)[0];
+        return (
+          <View key={s.id} style={[st.ligne, i === 0 && { borderTopWidth: 0 }]}>
+            <View style={{ flex: 1, gap: 3 }}>
+              <Text style={{ fontWeight: '600', color: suivi.active ? C.texte : C.texte2 }}>{s.nom}</Text>
+              <Text style={[{ color: C.texte2, fontSize: 12 }, CHIFFRES]}>{prochaine ? `${dateCourteParis(prochaine.instant)} à ${heureParis(prochaine.instant)} · ${compteARebours(prochaine.instant, maintenant)}` : '—'}</Text>
+              {suivi.active ? (
+                <Pressable hitSlop={8} onPress={() => onSession(s.id, { ...suivi, rappel: rappelSuivant(suivi.rappel) })} style={[st.rappel, { alignSelf: 'flex-start' }, suivi.rappel != null && { backgroundColor: '#2e2550' }]}>
+                  <Text style={{ fontSize: 12, fontWeight: '700', color: suivi.rappel != null ? '#a78bfa' : C.texte2 }}>{suivi.rappel == null ? 'Pas de rappel' : `Rappel ${suivi.rappel >= 60 ? '1 h' : `${suivi.rappel} min`} avant`}</Text>
+                </Pressable>
+              ) : null}
+            </View>
+            <Pressable hitSlop={8} onPress={() => onSession(s.id, { ...suivi, active: !suivi.active })} style={[st.suivre, suivi.active && { backgroundColor: '#fff' }]}>
+              <Text style={{ fontSize: 12, fontWeight: '700', color: suivi.active ? '#14151a' : C.texte }}>{suivi.active ? 'Suivie' : 'Suivre'}</Text>
+            </Pressable>
+          </View>
+        );
+      })}
+      <Text style={st.petit}>Heures de Paris calculées chaque jour depuis l'heure locale de chaque place, changements d'heure compris. Jours fériés non pris en compte.</Text>
+    </Carte>
+  );
+}
 
 /** Lit le Calendrier de l'iPhone, propose les annonces emploi et inflation US trouvées jusqu'à fin 2027. */
-function FormImport({ visible, existants, onFermer, onValider }: { visible: boolean; existants: Evenement[]; onFermer: () => void; onValider: (e: Evenement[]) => void }) {
+function FormImport({ visible, existants, sessions, onFermer, onValider }: { visible: boolean; existants: Evenement[]; sessions: Record<string, SuiviSession>; onFermer: () => void; onValider: (e: Evenement[], sessions: string[]) => void }) {
   const [etat, setEtat] = useState<EtatImport>({ etape: 'lecture' });
   const [coches, setCoches] = useState<Set<string>>(new Set());
   useEffect(() => {
@@ -155,11 +187,15 @@ function FormImport({ visible, existants, onFermer, onValider }: { visible: bool
     lireCalendrierIphone(new Date(maintenant), new Date(2028, 0, 1)).then((r) => {
       if (!r.ok) { setEtat({ etape: r.raison }); return; }
       const candidats = candidatsImport(r.evenements, existants, maintenant);
-      setCoches(new Set(candidats.filter((c) => !c.deja).map((c) => c.ext.id)));
-      setEtat({ etape: 'liste', candidats, lus: r.evenements.length });
+      const places = candidatsSessions(r.evenements, sessions, maintenant);
+      setCoches(new Set([...candidats.filter((c) => !c.deja).map((c) => c.ext.id), ...places.filter((p) => !p.deja).map((p) => `session:${p.id}`)]));
+      setEtat({ etape: 'liste', candidats, places, lus: r.evenements.length });
     }).catch(() => setEtat({ etape: 'erreur' }));
   }, [visible]);
   const choisis = etat.etape === 'liste' ? etat.candidats.filter((c) => !c.deja && coches.has(c.ext.id)) : [];
+  const placesChoisies = etat.etape === 'liste' ? etat.places.filter((p) => !p.deja && coches.has(`session:${p.id}`)).map((p) => p.id) : [];
+  const basculer = (cle: string) => setCoches((s) => { const n = new Set(s); if (n.has(cle)) n.delete(cle); else n.add(cle); return n; });
+  const total = choisis.length + placesChoisies.length;
   return (
     <Feuille visible={visible} titre="Importer du Calendrier" onFermer={onFermer}>
       {etat.etape === 'lecture' ? <View style={{ alignItems: 'center', gap: 10, paddingVertical: 20 }}><ActivityIndicator color={C.texte} /><Text style={{ color: C.texte2 }}>Lecture du Calendrier…</Text></View>
@@ -168,14 +204,34 @@ function FormImport({ visible, existants, onFermer, onValider }: { visible: bool
         : etat.etape === 'erreur' ? <Text style={{ color: C.baisse, lineHeight: 20 }}>Lecture du Calendrier impossible. Réessaie plus tard.</Text>
         : (<>
           <Text style={{ color: C.texte2, fontSize: 13, lineHeight: 19 }}>
-            {etat.lus} rendez-vous lus jusqu'à fin 2027. Seules les annonces emploi et inflation US (titres contenant Emploi, NFP, Payrolls, CPI, Inflation…) sont proposées ; le reste de ton agenda n'est pas gardé.
+            {etat.lus} rendez-vous lus jusqu'à fin 2027. Seuls les « Ouverture … » (Wall Street, Tokyo, Asie, Londres, Paris) et les annonces emploi et inflation US sont proposés ; le reste de ton agenda n'est pas gardé.
           </Text>
-          {!etat.candidats.length ? <Vide texte="Aucune annonce emploi ou inflation US trouvée." /> : (
+          {etat.places.length ? (<>
+            <Text style={st.mois}>Ouvertures des marchés</Text>
+            <View style={st.carte}>{etat.places.map((p, i) => {
+              const coche = !p.deja && coches.has(`session:${p.id}`);
+              const ecart = p.heureApp && p.heureApp !== p.heureCalendrier;
+              return (
+                <Pressable key={p.id} disabled={p.deja} onPress={() => basculer(`session:${p.id}`)} style={[st.ev, i === 0 && { borderTopWidth: 0 }, { alignItems: 'center' }, p.deja && { opacity: 0.45 }]}>
+                  <View style={[st.case, coche && { backgroundColor: '#fff', borderColor: '#fff' }]}>{coche ? <Text style={{ color: '#14151a', fontWeight: '800', fontSize: 13 }}>✓</Text> : null}</View>
+                  <View style={{ flex: 1, gap: 3 }}>
+                    <Text style={{ fontWeight: '700' }}>Ouverture {p.nom}</Text>
+                    <Text style={[{ color: C.texte2, fontSize: 12 }, CHIFFRES]}>{p.nombre} date{p.nombre > 1 ? 's' : ''} dans ton Calendrier · prochaine à {p.heureCalendrier}</Text>
+                    {ecart ? <Text style={{ color: C.alerte, fontSize: 12 }}>Heure réelle de la prochaine ouverture : {p.heureApp} (l'app suit les changements d'heure).</Text> : null}
+                    {p.deja ? <Text style={{ color: C.texte2, fontSize: 12 }}>déjà suivie</Text> : null}
+                  </View>
+                </Pressable>
+              );
+            })}</View>
+            <Text style={st.petit}>L'app ne copie pas chaque date : elle suit la place et calcule toutes les ouvertures. Rappel 15 min avant, modifiable dans l'Agenda.</Text>
+          </>) : null}
+          {etat.candidats.length ? <Text style={st.mois}>Annonces</Text> : null}
+          {!etat.candidats.length && !etat.places.length ? <Vide texte="Aucune ouverture de marché ni annonce emploi ou inflation US trouvée." /> : !etat.candidats.length ? null : (
             <View style={st.carte}>{etat.candidats.map((c, i) => {
               const e = versEvenement(c);
               const coche = !c.deja && coches.has(c.ext.id);
               return (
-                <Pressable key={c.ext.id} disabled={c.deja} onPress={() => setCoches((s) => { const n = new Set(s); if (n.has(c.ext.id)) n.delete(c.ext.id); else n.add(c.ext.id); return n; })} style={[st.ev, i === 0 && { borderTopWidth: 0 }, { alignItems: 'center' }, c.deja && { opacity: 0.45 }]}>
+                <Pressable key={c.ext.id} disabled={c.deja} onPress={() => basculer(c.ext.id)} style={[st.ev, i === 0 && { borderTopWidth: 0 }, { alignItems: 'center' }, c.deja && { opacity: 0.45 }]}>
                   <View style={[st.case, coche && { backgroundColor: '#fff', borderColor: '#fff' }]}>{coche ? <Text style={{ color: '#14151a', fontWeight: '800', fontSize: 13 }}>✓</Text> : null}</View>
                   <View style={{ flex: 1, gap: 3 }}>
                     <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}><Puce c={c.categorie} /><Text style={[{ fontWeight: '700' }, CHIFFRES]}>{dateCourteParis(instantEvenement(e))} · {horaire(e)}</Text></View>
@@ -186,8 +242,8 @@ function FormImport({ visible, existants, onFermer, onValider }: { visible: bool
               );
             })}</View>
           )}
-          <Bouton libelle={choisis.length ? `Importer ${choisis.length} rendez-vous` : 'Rien à importer'} onPress={() => { if (choisis.length) onValider(choisis.map(versEvenement)); else onFermer(); }} />
-          <Text style={st.petit}>Heures converties en heure de Paris. Rappel 30 min avant, modifiable ensuite.</Text>
+          <Bouton libelle={total ? `Importer ${total} élément${total > 1 ? 's' : ''}` : 'Rien à importer'} onPress={() => { if (total) onValider(choisis.map(versEvenement), placesChoisies); else onFermer(); }} />
+          {etat.candidats.length ? <Text style={st.petit}>Annonces : heures converties en heure de Paris, rappel 30 min avant, modifiable ensuite.</Text> : null}
         </>)}
     </Feuille>
   );
@@ -237,6 +293,7 @@ const st = StyleSheet.create({
   carte: { backgroundColor: C.carte, borderRadius: 20, paddingHorizontal: 16 },
   ev: { flexDirection: 'row', paddingVertical: 14, borderTopWidth: StyleSheet.hairlineWidth, borderColor: C.sep, gap: 10 },
   rappel: { backgroundColor: '#2a2b32', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  suivre: { borderWidth: 1, borderColor: C.texte2, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
   case: { width: 24, height: 24, borderRadius: 7, borderWidth: 2, borderColor: C.texte2, alignItems: 'center', justifyContent: 'center' },
   choix: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: 999, backgroundColor: '#2a2b32' },
 });
