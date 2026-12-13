@@ -1,1 +1,14 @@
-{ "expo": { "name": "Atelier marchés", "slug": "atelier-marches", "version": "1.0.0", "orientation": "portrait", "userInterfaceStyle": "light", "ios": { "bundleIdentifier": "com.example.ateliermarches", "supportsTablet": false } } }
+{
+  "expo": {
+    "name": "Atelier marchés",
+    "slug": "atelier-marches",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "com.example.ateliermarches",
+      "supportsTablet": false
+    },
+    "backgroundColor": "#0c0c0f"
+  }
+}

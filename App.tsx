@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { SafeAreaView, View, Text as RNText, TextProps, ScrollView, Pressable, TextInput, StyleSheet } from 'react-native';
+import { View, Text as RNText, TextProps, ScrollView, Pressable, TextInput, StyleSheet } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { LinearGradient } from 'expo-linear-gradient';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 type Seg = 'h' | 'a' | 'm' | 'c' | 'g';
 type Asset = { id: string; n: string; s: string; seg: Seg; cur: string; base: number | null; td?: string };
@@ -36,12 +37,17 @@ const Text = (p: TextProps) => <RNText {...p} style={[{ color: '#f4f4f6' }, p.st
 const fmt = (v: number | null | undefined, d = 2) => v == null ? '—' : v.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 export default function App() {
+  return <SafeAreaProvider><Atelier /></SafeAreaProvider>;
+}
+
+function Atelier() {
   const [tab, setTab] = useState<Seg>('h');
   const [px, setPx] = useState<Record<string, number>>({});
   const [key, setKey] = useState('');
+  const [draft, setDraft] = useState('');
   const [acc, setAcc] = useState({ val: 109.22, ref: 42.85, mar: 35.06, qty: 8, entry: 42.655 });
-  useEffect(() => { AsyncStorage.getItem('am.key').then(k => k && setKey(k)); }, []);
-  const saveKey = (k: string) => { setKey(k); AsyncStorage.setItem('am.key', k); };
+  useEffect(() => { AsyncStorage.getItem('am.key').then(k => { if (k) { setKey(k); setDraft(k); } }); }, []);
+  const saveKey = () => { const k = draft.trim(); setKey(k); AsyncStorage.setItem('am.key', k); };
   // Prix: API REST Twelve Data avec TA clé (saisie dans l'app, jamais dans le code). 3 symboles par appel, 8 crédits/min max.
   const refresh = async () => {
     if (!key) return;
@@ -66,7 +72,7 @@ export default function App() {
     <View style={{ flex: 1, backgroundColor: '#0c0c0f' }}>
       <StatusBar style="light" />
       <LinearGradient colors={grad} style={s.hero}>
-        <SafeAreaView>
+        <SafeAreaView edges={['top']}>
           <Text style={s.h1}>{SEG[tab].n}</Text>
           <Text style={s.big}>{tab === 'h' ? `${pl >= 0 ? '+' : ''}${fmt(pl)} $` : tab === 'g' ? 'Agenda' : `${list.length} valeurs`}</Text>
           {tab === 'h' && <Text style={s.sub}>Position argent · {acc.qty} CFD · entrée {fmt(acc.entry, 3)} $</Text>}
@@ -79,7 +85,8 @@ export default function App() {
               <View key={t as number} style={s.kv}><Text style={s.mute}>{l} · {t} %</Text><Text style={s.b}>{fmt(liq((t as number) / 100))} $</Text></View>))}
             <Text style={s.note}>À confirmer chez le courtier.</Text></View>
           <View style={s.card}><Text style={s.t}>CLÉ TWELVE DATA (prix en direct)</Text>
-            <TextInput style={s.in} value={key} onChangeText={saveKey} placeholder="colle ta clé API" placeholderTextColor="#9b9eab" autoCapitalize="none" secureTextEntry /></View>
+            <TextInput style={s.in} value={draft} onChangeText={setDraft} placeholder="colle ta clé API" placeholderTextColor="#9b9eab" autoCapitalize="none" autoCorrect={false} secureTextEntry />
+            <Pressable onPress={saveKey} style={s.btn}><Text style={{ color: '#14151a', fontWeight: '700' }}>Enregistrer la clé</Text></Pressable></View>
           <View style={s.card}><Text style={s.t}>PROCHAINS RENDEZ-VOUS</Text>
             {EVENTS.filter(e => new Date(e[1]).getTime() > Date.now()).slice(0, 4).map(e => (
               <View key={e[0] + e[1]} style={s.kv}><Text>{e[0]}</Text><Text style={s.mute}>{new Date(e[1]).toLocaleDateString('fr-FR')}</Text></View>))}</View>
@@ -107,6 +114,7 @@ const s = StyleSheet.create({
   kv: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 8, borderTopWidth: StyleSheet.hairlineWidth, borderColor: '#2b2c33' },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: StyleSheet.hairlineWidth, borderColor: '#2b2c33' },
   b: { fontWeight: '700', fontSize: 15 }, mute: { color: '#9b9eab', fontSize: 12 }, note: { color: '#9b9eab', fontSize: 12, marginTop: 8 },
+  btn: { backgroundColor: '#fff', borderRadius: 999, paddingVertical: 10, alignItems: 'center', marginTop: 10 },
   in: { backgroundColor: '#101014', color: '#f4f4f6', borderRadius: 12, padding: 10 },
   tabs: { position: 'absolute', bottom: 28, alignSelf: 'center', flexDirection: 'row', backgroundColor: 'rgba(38,39,46,.95)', borderRadius: 999, padding: 6 },
   tab: { paddingVertical: 10, paddingHorizontal: 12, borderRadius: 999 },
