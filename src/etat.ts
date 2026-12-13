@@ -5,9 +5,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PALIERS_PAR_DEFAUT, type PaliersCourtier } from './core/calculs';
 import type { CompteurAV } from './alphaVantage';
+import type { Point } from './historique';
 
 /** Prix, heure de réception (ms), variation du jour en % et jour de cotation si la source les donne. */
-export type Px = { v: number; t: number; pct?: number; jour?: string };
+export type Px = { v: number; t: number; pct?: number; jour?: string; veille?: number };
 
 export interface PositionArgent {
   unites: number;
@@ -36,6 +37,8 @@ export interface Etat {
   prix: Record<string, Px>;
   /** Prix saisis à la main (secours), même format daté. */
   prixManuels: Record<string, Px>;
+  /** Prix reçus des sources, pour les mini-courbes (7 jours). */
+  historique: Record<string, Point[]>;
   derniereMaj: number;
   position: PositionArgent | null;
   compte: Compte | null;
@@ -50,6 +53,7 @@ export const ETAT_VIDE: Etat = {
   avCompteur: null,
   prix: {},
   prixManuels: {},
+  historique: {},
   derniereMaj: 0,
   position: null,
   compte: null,

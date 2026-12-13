@@ -5,6 +5,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { AV_ESPACEMENT_MS, CIBLES_AV, compter, restantAujourdhui } from './src/alphaVantage';
 import { syntheseArgent } from './src/argent';
+import { ajouterPoint, dernieres24h, variationDepuisHier } from './src/historique';
+import { MiniCourbe, Pastille, tendanceDe } from './src/MiniCourbe';
+import { lireGroupe } from './src/twelveData';
 import { montant, montantSigne, nombreFr, pourcentSigne } from './src/core/nombres';
 import { lireNombre } from './src/core/saisie';
 import { chargerEtat, ETAT_VIDE, sauverEtat, type Etat } from './src/etat';
@@ -90,21 +93,29 @@ function Atelier() {
       const g = list.slice(i, i + 3);
       setStatut(`Actualisation… ${Math.min(i + 3, list.length)}/${list.length}`);
       try {
-        const r = await fetch(`https://api.twelvedata.com/price?symbol=${g.map((a) => a.td).join(',')}&apikey=${key}`);
-        const j = await r.json();
+        const syms = g.map((a) => a.td!);
+        const r = await fetch(`https://api.twelvedata.com/quote?symbol=${syms.map(encodeURIComponent).join(',')}&apikey=${encodeURIComponent(key)}`);
+        const lectures = lireGroupe(await r.json(), syms);
         const t = Date.now();
+        // Comptage hors de maj() : React peut exécuter la mise à jour d'état plus tard.
+        erreurs += g.filter((a) => !lectures[a.td!].ok).length;
+        const quota = g.some((a) => { const l = lectures[a.td!]; return !l.ok && l.raison === 'quota'; });
         maj((e) => {
-          const prix = { ...e.prix };
-          g.forEach((a) => { const o = g.length === 1 ? j : j[a.td!]; if (o?.price) prix[a.id] = { v: parseFloat(o.price), t }; else erreurs++; });
-          return { ...e, prix };
+          const prix = { ...e.prix }, historique = { ...e.historique };
+          g.forEach((a) => {
+            const l = lectures[a.td!];
+            if (l.ok) { prix[a.id] = { v: l.prix, t, pct: l.pct, veille: l.veille }; historique[a.id] = ajouterPoint(historique[a.id], { t, v: l.prix }); }
+          });
+          return { ...e, prix, historique };
         });
+        if (quota) { setStatut('Twelve Data : crédits épuisés. Prix marqués avec leur ancienne heure.'); break; }
       } catch { erreurs += g.length; }
       if (i + 3 < list.length) await new Promise((r) => setTimeout(r, 30000));
     }
     const fin = Date.now();
     etatRef.current = { ...etatRef.current, derniereMaj: fin }; // lu tout de suite par la vérification
     maj((e) => ({ ...e, derniereMaj: fin }));
-    setStatut(erreurs ? `${erreurs} prix non reçus (quota ou clé ?)` : '');
+    setStatut((m) => (m.startsWith('Twelve Data') ? m : erreurs ? `${erreurs} prix non reçus (quota ou clé ?)` : ''));
     enCours.current = false;
   };
   // Vérifie chaque minute (sans appel réseau) si 2 h sont passées, et au retour dans l'app.
@@ -136,7 +147,7 @@ function Atelier() {
         const l = c.lire(await r.json());
         if (l.ok) {
           const t = Date.now();
-          maj((e) => ({ ...e, prix: { ...e.prix, [c.id]: { v: l.prix, t, pct: l.variationPct, jour: l.jourCotation } } }));
+          maj((e) => ({ ...e, prix: { ...e.prix, [c.id]: { v: l.prix, t, pct: l.variationPct, jour: l.jourCotation } }, historique: { ...e.historique, [c.id]: ajouterPoint(e.historique[c.id], { t, v: l.prix }) } }));
         } else if (l.raison === 'quota') { message = 'Alpha Vantage refuse : quota atteint. Prix marqués avec leur ancienne heure.'; break; }
         else if (l.raison === 'cle') { message = 'Clé Alpha Vantage refusée : vérifie-la.'; break; }
         else message = 'Réponse inattendue pour une valeur.';
@@ -163,11 +174,18 @@ function Atelier() {
     if (a.id === 'XAG') return argent?.px ? `${argent.px.source === 'manuel' ? 'prix manuel ' : 'spot reçu '}${quand(argent.px.t)}` : null;
     const px = etat.prix[a.id];
     if (!px) return null;
-    const pct = px.pct == null ? '' : `${pourcentSigne(px.pct)} · `;
     const cloture = px.jour ? `clôture du ${px.jour.slice(8, 10)}/${px.jour.slice(5, 7)} · ` : '';
-    return `${pct}${cloture}reçu ${quand(px.t)}`;
+    return `${cloture}reçu ${quand(px.t)}`;
   };
   const argent = useMemo(() => syntheseArgent(etat), [etat]);
+  /** Variation du jour : donnée par la source, sinon « depuis hier » d'après l'historique (argent spot). */
+  const variation = (a: Asset): { pct: number | null; veille?: number; depuisHier?: boolean } => {
+    const px = etat.prix[a.id];
+    if (!px) return { pct: null };
+    if (px.pct != null) return { pct: px.pct, veille: px.veille };
+    const v = variationDepuisHier(etat.historique[a.id], { t: px.t, v: px.v });
+    return v ? { pct: v.pct, veille: v.veille, depuisHier: true } : { pct: null };
+  };
   const pl = argent?.resultat ?? null;
   const list = useMemo(() => ASSETS.filter((a) => a.seg === tab), [tab]);
   const tendance = pl == null ? C.texte : pl > 0 ? C.hausse : pl < 0 ? C.baisse : C.texte;
@@ -223,14 +241,23 @@ function Atelier() {
         </>)}
 
         {(tab === 'a' || tab === 'm' || tab === 'c') && (
-          <View style={ui.carte}>{list.map((a) => (
-            <Pressable key={a.id} onPress={a.id === 'XAG' ? () => setForm('prix') : undefined} style={st.row}>
-              <View style={{ flex: 1 }}><Text style={st.b}>{a.n}</Text><Text style={st.mute}>{a.s}{a.id === 'XAG' ? ' · touche pour saisir le prix' : ''}</Text></View>
-              <View style={{ alignItems: 'flex-end' }}>
-                <Text style={[st.b, CHIFFRES]}>{price(a) == null ? '—' : `${fmt(price(a), (price(a) ?? 0) > 1000 ? 0 : 2)} ${a.cur}`}</Text>
-                <Text style={st.mute}>{heure(a) ?? 'indisponible'}</Text>
-              </View>
-            </Pressable>))}
+          <View style={ui.carte}>{list.map((a) => {
+            const v = variation(a);
+            const pts = dernieres24h(etat.historique[a.id], Date.now());
+            return (
+              <Pressable key={a.id} onPress={a.id === 'XAG' ? () => setForm('prix') : undefined} style={st.row}>
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <Text style={st.b} numberOfLines={1}>{a.n}</Text>
+                  <Text style={st.mute} numberOfLines={1}>{a.s}</Text>
+                  <Text style={st.mute} numberOfLines={1}>{heure(a) ?? 'indisponible'}{v.depuisHier ? ' · variation depuis hier' : ''}</Text>
+                </View>
+                <View style={{ marginHorizontal: 8 }}><MiniCourbe id={a.id} points={pts} reference={v.veille} tendance={tendanceDe(v.pct)} /></View>
+                <View style={{ alignItems: 'flex-end', gap: 4 }}>
+                  <Text style={[st.b, CHIFFRES]}>{price(a) == null ? '—' : `${fmt(price(a), (price(a) ?? 0) > 1000 ? 0 : 2)} ${a.cur}`}</Text>
+                  <Pastille pct={a.id === 'XAG' && argent?.px?.source === 'manuel' ? null : v.pct} />
+                </View>
+              </Pressable>);
+          })}
           </View>)}
         {tab === 'm' && <EcranMarge etat={etat} argent={argent} onCompte={() => setForm('compte')} onPaliers={() => setForm('paliers')} />}
 
