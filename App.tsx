@@ -1,166 +1,333 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AppState, View, Text as RNText, TextProps, ScrollView, Pressable, TextInput, StyleSheet } from 'react-native';
+import { AppState, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { LinearGradient } from 'expo-linear-gradient';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { syntheseArgent } from './src/argent';
+import { montant, montantSigne, nombreFr, pourcentSigne } from './src/core/nombres';
+import { lireNombre } from './src/core/saisie';
+import { chargerEtat, ETAT_VIDE, sauverEtat, type Etat } from './src/etat';
+import { Bouton, C, Carte, Champ, CHIFFRES, Feuille, Ligne, Text, Vide, s as ui } from './src/ui';
 
 type Seg = 'h' | 'a' | 'm' | 'c' | 'g';
-type Asset = { id: string; n: string; s: string; seg: Seg; cur: string; base: number | null; td?: string };
+type Asset = { id: string; n: string; s: string; seg: Seg; cur: string; td?: string };
 const SEG: Record<Seg, { n: string; c: [string, string] }> = {
   h: { n: 'Accueil', c: ['#5b2bd9', '#8b5cf6'] }, a: { n: 'Actions', c: ['#0b7a8f', '#1fa46c'] },
   m: { n: 'Matières', c: ['#7a5f24', '#c9a24a'] }, c: { n: 'Cryptos', c: ['#2a2790', '#5b57d6'] },
   g: { n: 'Agenda', c: ['#262a31', '#4d535e'] },
 };
 const ASSETS: Asset[] = [
-  { id: 'XAG', n: 'Argent', s: 'XAG/USD · CFD', seg: 'm', cur: '$', base: 42.85 },
-  { id: 'XAU', n: 'Or', s: 'XAU/USD', seg: 'm', cur: '$', base: 3690.88, td: 'XAU/USD' },
-  { id: 'BTC', n: 'Bitcoin', s: 'BTC/USD', seg: 'c', cur: '$', base: 46800, td: 'BTC/USD' },
-  { id: 'SOL', n: 'Solana', s: 'SOL/EUR', seg: 'c', cur: '€', base: 53.12, td: 'SOL/EUR' },
-  { id: 'ETH', n: 'Ethereum', s: 'ETH/USD', seg: 'c', cur: '$', base: 1414.6, td: 'ETH/USD' },
-  { id: 'NVDA', n: 'Nvidia', s: 'NVDA', seg: 'a', cur: '$', base: 125.57, td: 'NVDA' },
-  { id: 'TSM', n: 'TSMC', s: 'TSM', seg: 'a', cur: '$', base: 324.26, td: 'TSM' },
-  { id: 'TSLA', n: 'Tesla', s: 'TSLA', seg: 'a', cur: '$', base: 347.87, td: 'TSLA' },
-  { id: 'BABA', n: 'Alibaba', s: 'BABA', seg: 'a', cur: '$', base: 85.29, td: 'BABA' },
-  { id: 'GOOGL', n: 'Google', s: 'GOOGL', seg: 'a', cur: '$', base: 271.98, td: 'GOOGL' },
-  { id: 'LULU', n: 'Lululemon', s: 'LULU', seg: 'a', cur: '$', base: 94.18, td: 'LULU' },
-  { id: 'NVO', n: 'Novo Nordisk', s: 'NVO', seg: 'a', cur: '$', base: null, td: 'NVO' },
-  { id: 'T', n: 'AT&T', s: 'T', seg: 'a', cur: '$', base: null, td: 'T' },
-  { id: 'RIVN', n: 'Rivian', s: 'RIVN', seg: 'a', cur: '$', base: null, td: 'RIVN' },
+  { id: 'XAG', n: 'Argent', s: 'XAG/USD · CFD', seg: 'm', cur: '$' },
+  { id: 'XAU', n: 'Or', s: 'XAU/USD', seg: 'm', cur: '$', td: 'XAU/USD' },
+  { id: 'BTC', n: 'Bitcoin', s: 'BTC/USD', seg: 'c', cur: '$', td: 'BTC/USD' },
+  { id: 'SOL', n: 'Solana', s: 'SOL/EUR', seg: 'c', cur: '€', td: 'SOL/EUR' },
+  { id: 'ETH', n: 'Ethereum', s: 'ETH/USD', seg: 'c', cur: '$', td: 'ETH/USD' },
+  { id: 'NVDA', n: 'Nvidia', s: 'NVDA', seg: 'a', cur: '$', td: 'NVDA' },
+  { id: 'TSM', n: 'TSMC', s: 'TSM', seg: 'a', cur: '$', td: 'TSM' },
+  { id: 'TSLA', n: 'Tesla', s: 'TSLA', seg: 'a', cur: '$', td: 'TSLA' },
+  { id: 'BABA', n: 'Alibaba', s: 'BABA', seg: 'a', cur: '$', td: 'BABA' },
+  { id: 'GOOGL', n: 'Google', s: 'GOOGL', seg: 'a', cur: '$', td: 'GOOGL' },
+  { id: 'LULU', n: 'Lululemon', s: 'LULU', seg: 'a', cur: '$', td: 'LULU' },
+  { id: 'NVO', n: 'Novo Nordisk', s: 'NVO', seg: 'a', cur: '$', td: 'NVO' },
+  { id: 'T', n: 'AT&T', s: 'T', seg: 'a', cur: '$', td: 'T' },
+  { id: 'RIVN', n: 'Rivian', s: 'RIVN', seg: 'a', cur: '$', td: 'RIVN' },
 ];
 const EVENTS: [string, string][] = [
   ['G20 Miami', '2026-12-14T09:00+01:00'], ['BoE taux', '2026-12-17T13:00+01:00'], ['BCE taux', '2026-12-17T14:15+01:00'],
   ['Emploi US', '2027-01-08T14:30+01:00'], ['CPI US', '2027-01-13T14:30+01:00'], ['Fed taux', '2027-01-27T20:00+01:00'],
 ];
-// Thème sombre unique: fond #0c0c0f, cartes #1b1c21, texte #f4f4f6, secondaire #9b9eab.
-const Text = (p: TextProps) => <RNText {...p} style={[{ color: '#f4f4f6' }, p.style]} />;
-const INTERVALLE = 2 * 60 * 60 * 1000; // 2 h
-type Px = { v: number; t: number };
+const INTERVALLE = 2 * 60 * 60 * 1000; // une actualisation toutes les 2 h
 const hhmm = (t: number) => { const d = new Date(t); return `${d.getHours()}h${String(d.getMinutes()).padStart(2, '0')}`; };
-const fmt = (v: number | null | undefined, d = 2) => v == null ? '—' : v.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const quand = (t: number) => {
+  const d = new Date(t), auj = new Date();
+  return d.toDateString() === auj.toDateString() ? `à ${hhmm(t)}` : `le ${d.getDate()}/${d.getMonth() + 1} à ${hhmm(t)}`;
+};
+const fmt = (v: number | null | undefined, d = 2) => v == null ? '—' : nombreFr(v, d);
+const tx = (v: number | null | undefined, d = 2) => (v == null ? '' : String(v).replace('.', ','));
 
 export default function App() {
   return <SafeAreaProvider><Atelier /></SafeAreaProvider>;
 }
 
+type Formulaire = null | 'position' | 'compte' | 'paliers' | 'prix';
+
 function Atelier() {
   const [tab, setTab] = useState<Seg>('h');
-  // Prix stockés avec leur heure de mise à jour : on n'affiche jamais un prix sans son heure.
-  const [px, setPx] = useState<Record<string, Px>>({});
-  const [last, setLast] = useState(0); // fin de la dernière actualisation complète
-  const [etat, setEtat] = useState('');
+  const [etat, setEtat] = useState<Etat>(ETAT_VIDE);
   const [charge, setCharge] = useState(false);
-  const enCours = useRef(false);
-  const lastRef = useRef(0); // lu par la vérification : évite un cycle en double juste après la fin d'un cycle
-  const [key, setKey] = useState('');
+  const [statut, setStatut] = useState('');
   const [draft, setDraft] = useState('');
-  const [acc, setAcc] = useState({ val: 109.22, ref: 42.85, mar: 35.06, qty: 8, entry: 42.655 });
+  const [form, setForm] = useState<Formulaire>(null);
+  const enCours = useRef(false);
+  const etatRef = useRef(etat);
+  etatRef.current = etat;
+
+  // Toute modification passe par maj() : l'état complet est sauvegardé sur le téléphone.
+  const maj = (f: (e: Etat) => Etat) => setEtat((e) => { const n = f(e); sauverEtat(n).catch(() => {}); return n; });
+
   useEffect(() => {
-    AsyncStorage.multiGet(['am.key', 'am.px', 'am.last']).then(([[, k], [, p], [, l]]) => {
-      if (k) { setKey(k); setDraft(k); }
-      if (p) setPx(JSON.parse(p));
-      if (l) { setLast(Number(l)); lastRef.current = Number(l); }
-    }).finally(() => setCharge(true));
+    chargerEtat().then((e) => { setEtat(e); setDraft(e.cleTwelveData); }).catch(() => {}).finally(() => setCharge(true));
   }, []);
-  const saveKey = () => { const k = draft.trim(); setKey(k); AsyncStorage.setItem('am.key', k); };
+
+  const saveKey = () => maj((e) => ({ ...e, cleTwelveData: draft.trim() }));
+
   // Prix : API REST Twelve Data avec TA clé (saisie dans l'app, jamais dans le code).
-  // Une actualisation toutes les 2 h : 3 symboles par appel, 30 s entre deux appels.
+  // 3 symboles par appel, 30 s entre deux appels, un cycle toutes les 2 h.
   const refresh = async () => {
+    const key = etatRef.current.cleTwelveData;
     if (!key || enCours.current) return;
     enCours.current = true;
-    const list = ASSETS.filter(a => a.td);
+    const list = ASSETS.filter((a) => a.td);
     let erreurs = 0;
     for (let i = 0; i < list.length; i += 3) {
       const g = list.slice(i, i + 3);
-      setEtat(`Actualisation… ${Math.min(i + 3, list.length)}/${list.length}`);
+      setStatut(`Actualisation… ${Math.min(i + 3, list.length)}/${list.length}`);
       try {
-        const r = await fetch(`https://api.twelvedata.com/price?symbol=${g.map(a => a.td).join(',')}&apikey=${key}`);
+        const r = await fetch(`https://api.twelvedata.com/price?symbol=${g.map((a) => a.td).join(',')}&apikey=${key}`);
         const j = await r.json();
         const t = Date.now();
-        setPx(p => {
-          const n = { ...p };
-          g.forEach(a => {
-            const o = g.length === 1 ? j : j[a.td!];
-            if (o?.price) n[a.id] = { v: parseFloat(o.price), t };
-            else erreurs++;
-          });
-          AsyncStorage.setItem('am.px', JSON.stringify(n));
-          return n;
+        maj((e) => {
+          const prix = { ...e.prix };
+          g.forEach((a) => { const o = g.length === 1 ? j : j[a.td!]; if (o?.price) prix[a.id] = { v: parseFloat(o.price), t }; else erreurs++; });
+          return { ...e, prix };
         });
       } catch { erreurs += g.length; }
-      if (i + 3 < list.length) await new Promise(r => setTimeout(r, 30000));
+      if (i + 3 < list.length) await new Promise((r) => setTimeout(r, 30000));
     }
     const fin = Date.now();
-    lastRef.current = fin; setLast(fin); AsyncStorage.setItem('am.last', String(fin));
-    setEtat(erreurs ? `${erreurs} prix non reçus (quota ou clé ?)` : '');
+    etatRef.current = { ...etatRef.current, derniereMaj: fin }; // lu tout de suite par la vérification
+    maj((e) => ({ ...e, derniereMaj: fin }));
+    setStatut(erreurs ? `${erreurs} prix non reçus (quota ou clé ?)` : '');
     enCours.current = false;
   };
   // Vérifie chaque minute (sans appel réseau) si 2 h sont passées, et au retour dans l'app.
   useEffect(() => {
-    if (!charge || !key) return;
-    const verifier = () => { if (Date.now() - lastRef.current >= INTERVALLE) refresh(); };
+    if (!charge || !etat.cleTwelveData) return;
+    const verifier = () => { if (Date.now() - etatRef.current.derniereMaj >= INTERVALLE) refresh(); };
     verifier();
     const t = setInterval(verifier, 60000);
-    const sub = AppState.addEventListener('change', st => { if (st === 'active') verifier(); });
+    const sub = AppState.addEventListener('change', (st) => { if (st === 'active') verifier(); });
     return () => { clearInterval(t); sub.remove(); };
-  }, [charge, key]);
-  const price = (a: Asset) => px[a.id]?.v ?? null;
-  const heure = (a: Asset) => px[a.id] ? hhmm(px[a.id].t) : null;
-  const silver = ASSETS[0], sp = price(silver), pl = sp == null ? null : (sp - acc.entry) * acc.qty;
-  const liq = (t: number) => acc.ref - (acc.val - t * acc.mar) / acc.qty;
-  const grad = SEG[tab].c;
-  const list = useMemo(() => ASSETS.filter(a => a.seg === tab), [tab]);
+  }, [charge, etat.cleTwelveData]);
+
+  const price = (a: Asset) => (a.id === 'XAG' ? argent?.px?.v : etat.prix[a.id]?.v) ?? null;
+  const heure = (a: Asset) => {
+    if (a.id === 'XAG') return argent?.px ? `${argent.px.source === 'manuel' ? 'manuel ' : ''}${quand(argent.px.t)}` : null;
+    return etat.prix[a.id] ? quand(etat.prix[a.id].t) : null;
+  };
+  const argent = useMemo(() => syntheseArgent(etat), [etat]);
+  const pl = argent?.resultat ?? null;
+  const list = useMemo(() => ASSETS.filter((a) => a.seg === tab), [tab]);
+  const tendance = pl == null ? C.texte : pl > 0 ? C.hausse : pl < 0 ? C.baisse : C.texte;
+
   return (
-    <View style={{ flex: 1, backgroundColor: '#0c0c0f' }}>
+    <View style={{ flex: 1, backgroundColor: C.fond }}>
       <StatusBar style="light" />
-      <LinearGradient colors={grad} style={s.hero}>
+      <LinearGradient colors={SEG[tab].c} style={st.hero}>
         <SafeAreaView edges={['top']}>
-          <Text style={s.h1}>{SEG[tab].n}</Text>
-          <Text style={s.big}>{tab === 'h' ? (pl == null ? '—' : `${pl >= 0 ? '+' : ''}${fmt(pl)} $`) : tab === 'g' ? 'Agenda' : `${list.length} valeurs`}</Text>
-          {tab === 'h' && <Text style={s.sub}>Position argent · {acc.qty} CFD · entrée {fmt(acc.entry, 3)} ${pl == null ? ' · prix indisponible' : ''}</Text>}
+          <Text style={st.h1}>{SEG[tab].n}</Text>
+          <Text style={[st.big, CHIFFRES]}>{tab === 'h' ? (pl == null ? '—' : montantSigne(pl, 'USD')) : tab === 'g' ? 'Agenda' : `${list.length} valeurs`}</Text>
+          {tab === 'h' && (
+            <Text style={st.sub}>
+              {!etat.position ? 'Aucune position argent saisie' : argent?.px ? `Position argent · ${etat.position.unites} CFD · prix ${argent.px.source === 'manuel' ? 'manuel ' : ''}${nombreFr(argent.px.v, 3)} $ ${quand(argent.px.t)}` : 'Position argent · prix indisponible'}
+            </Text>
+          )}
         </SafeAreaView>
       </LinearGradient>
+
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 120, gap: 14 }}>
         {tab === 'h' && (<>
-          <View style={s.card}><Text style={s.t}>MARGE</Text>
-            {[[80, '1er appel'], [60, '2e appel'], [50, 'Fermeture']].map(([t, l]) => (
-              <View key={t as number} style={s.kv}><Text style={s.mute}>{l} · {t} %</Text><Text style={s.b}>{fmt(liq((t as number) / 100))} $</Text></View>))}
-            <Text style={s.note}>À confirmer chez le courtier.</Text></View>
-          <View style={s.card}><Text style={s.t}>CLÉ TWELVE DATA (prix en direct)</Text>
-            <TextInput style={s.in} value={draft} onChangeText={setDraft} placeholder="colle ta clé API" placeholderTextColor="#9b9eab" autoCapitalize="none" autoCorrect={false} secureTextEntry />
-            <Pressable onPress={saveKey} style={s.btn}><Text style={{ color: '#14151a', fontWeight: '700' }}>Enregistrer la clé</Text></Pressable>
-            <Text style={s.note}>{etat || (last ? `Dernière actualisation à ${hhmm(last)} · prochaine vers ${hhmm(last + INTERVALLE)} (app ouverte)` : 'Actualisation toutes les 2 h')}</Text></View>
-          <View style={s.card}><Text style={s.t}>PROCHAINS RENDEZ-VOUS</Text>
-            {EVENTS.filter(e => new Date(e[1]).getTime() > Date.now()).slice(0, 4).map(e => (
-              <View key={e[0] + e[1]} style={s.kv}><Text>{e[0]}</Text><Text style={s.mute}>{new Date(e[1]).toLocaleDateString('fr-FR')}</Text></View>))}</View>
+          <Carte titre="POSITION ARGENT" action={{ libelle: etat.position ? 'Modifier' : 'Ajouter', onPress: () => setForm('position') }}>
+            {!etat.position || !argent ? <Vide texte="Aucune position. Ajoute-la pour suivre ton résultat." /> : (<>
+              <Ligne g={`Achat · ${etat.position.unites} unités · levier x${etat.position.levier}`} d={`${nombreFr(etat.position.entree, 3)} $`} d2="prix d'entrée" />
+              <Ligne g="Résultat latent" d={pl == null ? 'indisponible' : montantSigne(pl, 'USD')} d2={pl == null || !argent.px ? 'saisis le prix de ton courtier' : pourcentSigne(((argent.px.v - etat.position.entree) / etat.position.entree) * 100)} couleur={tendance} />
+              {etat.position.stop !== null && <Ligne g={`Stop ${nombreFr(etat.position.stop, 2)} $`} d={montantSigne(-(argent.perteAuStop ?? 0), 'USD')} d2="si le stop est touché" couleur={C.baisse} />}
+              {argent.objectifs.map((o, i) => (
+                <Ligne key={i} g={`Objectif ${i + 1} · ${nombreFr(o.niveau, 2)} $`} d={montantSigne(o.gain, 'USD')} d2={o.gainRisque == null ? undefined : `gain/risque ${nombreFr(o.gainRisque, 2)}`} couleur={C.hausse} />
+              ))}
+            </>)}
+            <Bouton discret libelle="Saisir le prix du courtier" onPress={() => setForm('prix')} />
+          </Carte>
+
+          <EcranMarge etat={etat} argent={argent} onCompte={() => setForm('compte')} onPaliers={() => setForm('paliers')} />
+
+          <Carte titre="CLÉ TWELVE DATA (prix en direct)">
+            <TextInput style={ui.in} value={draft} onChangeText={setDraft} placeholder="colle ta clé API" placeholderTextColor="#9b9eab" autoCapitalize="none" autoCorrect={false} secureTextEntry />
+            <Bouton libelle="Enregistrer la clé" onPress={saveKey} />
+            <Text style={st.note}>{statut || (etat.derniereMaj ? `Dernière actualisation ${quand(etat.derniereMaj)} · prochaine vers ${hhmm(etat.derniereMaj + INTERVALLE)} (app ouverte)` : 'Actualisation toutes les 2 h')}</Text>
+          </Carte>
+
+          <Carte titre="PROCHAINS RENDEZ-VOUS">
+            {EVENTS.filter((e) => new Date(e[1]).getTime() > Date.now()).slice(0, 4).map((e) => (
+              <Ligne key={e[0] + e[1]} g={e[0]} d={new Date(e[1]).toLocaleDateString('fr-FR')} />))}
+          </Carte>
         </>)}
+
         {(tab === 'a' || tab === 'm' || tab === 'c') && (
-          <View style={s.card}>{list.map(a => (
-            <View key={a.id} style={s.row}><View style={{ flex: 1 }}><Text style={s.b}>{a.n}</Text><Text style={s.mute}>{a.s}</Text></View>
+          <View style={ui.carte}>{list.map((a) => (
+            <Pressable key={a.id} onPress={a.id === 'XAG' ? () => setForm('prix') : undefined} style={st.row}>
+              <View style={{ flex: 1 }}><Text style={st.b}>{a.n}</Text><Text style={st.mute}>{a.s}{a.id === 'XAG' ? ' · touche pour saisir le prix' : ''}</Text></View>
               <View style={{ alignItems: 'flex-end' }}>
-                <Text style={s.b}>{price(a) == null ? '—' : `${fmt(price(a), (price(a) ?? 0) > 1000 ? 0 : 2)} ${a.cur}`}</Text>
-                <Text style={s.mute}>{heure(a) ? `à ${heure(a)}` : 'indisponible'}</Text></View></View>))}</View>)}
-        {tab === 'g' && (<View style={s.card}>{EVENTS.map(e => (
-          <View key={e[0] + e[1]} style={s.kv}><Text>{e[0]}</Text><Text style={s.mute}>{new Date(e[1]).toLocaleString('fr-FR')}</Text></View>))}</View>)}
-        <Text style={s.note}>Ce n'est pas un conseil financier.</Text>
+                <Text style={[st.b, CHIFFRES]}>{price(a) == null ? '—' : `${fmt(price(a), (price(a) ?? 0) > 1000 ? 0 : 2)} ${a.cur}`}</Text>
+                <Text style={st.mute}>{heure(a) ?? 'indisponible'}</Text>
+              </View>
+            </Pressable>))}
+          </View>)}
+        {tab === 'm' && <EcranMarge etat={etat} argent={argent} onCompte={() => setForm('compte')} onPaliers={() => setForm('paliers')} />}
+
+        {tab === 'g' && (<View style={ui.carte}>{EVENTS.map((e) => (
+          <Ligne key={e[0] + e[1]} g={e[0]} d={new Date(e[1]).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })} />))}</View>)}
+        <Text style={st.note}>Ce n'est pas un conseil financier. Calculs indicatifs, à confirmer chez ton courtier.</Text>
       </ScrollView>
-      <View style={s.tabs}>{(Object.keys(SEG) as Seg[]).map(k => (
-        <Pressable key={k} onPress={() => setTab(k)} style={[s.tab, tab === k && { backgroundColor: '#fff' }]}>
+
+      <View style={st.tabs}>{(Object.keys(SEG) as Seg[]).map((k) => (
+        <Pressable key={k} onPress={() => setTab(k)} style={[st.tab, tab === k && { backgroundColor: '#fff' }]}>
           <Text style={{ fontWeight: '700', fontSize: 12, color: tab === k ? '#14151a' : '#c9cbd4' }}>{SEG[k].n}</Text></Pressable>))}</View>
+
+      <FormPosition visible={form === 'position'} etat={etat} onFermer={() => setForm(null)} onValider={(position) => { maj((e) => ({ ...e, position })); setForm(null); }} onSupprimer={() => { maj((e) => ({ ...e, position: null })); setForm(null); }} />
+      <FormCompte visible={form === 'compte'} etat={etat} onFermer={() => setForm(null)} onValider={(compte) => { maj((e) => ({ ...e, compte })); setForm(null); }} />
+      <FormPaliers visible={form === 'paliers'} etat={etat} onFermer={() => setForm(null)} onValider={(paliers) => { maj((e) => ({ ...e, paliers })); setForm(null); }} />
+      <FormPrix visible={form === 'prix'} etat={etat} onFermer={() => setForm(null)} onValider={(v) => { maj((e) => ({ ...e, prixManuels: { ...e.prixManuels, XAG: { v, t: Date.now() } } })); setForm(null); }} />
     </View>);
 }
-const s = StyleSheet.create({
-  hero: { paddingHorizontal: 18, paddingBottom: 44, paddingTop: 8 },
+
+/* ---------- Écran Marge (section 17) ---------- */
+function EcranMarge({ etat, argent, onCompte, onPaliers }: { etat: Etat; argent: ReturnType<typeof syntheseArgent>; onCompte: () => void; onPaliers: () => void }) {
+  const m = argent?.marge;
+  const c = etat.compte;
+  return (
+    <Carte titre="MARGE DE MAINTENANCE" action={{ libelle: c ? 'Modifier' : 'Saisir', onPress: onCompte }}>
+      {!etat.position ? <Vide texte="Ajoute d'abord ta position argent." /> : !c || !m ? <Vide texte="Saisis la valeur du compte et la marge réservée, lues chez ton courtier." /> : (<>
+        <Jauge ratio={m.ratio * 100} paliers={etat.paliers} />
+        <Ligne g="Valeur du compte" d={montant(c.valeur, 'USD')} d2={`saisie ${quand(c.le)}`} />
+        <Ligne g="Marge réservée" d={montant(c.margeReservee, 'USD')} />
+        <Ligne g={`1er appel de marge · ${Math.round(etat.paliers.premierAppel * 100)} %`} d={montant(m.seuilPremierAppel, 'USD')} />
+        <Ligne g={`2e appel de marge · ${Math.round(etat.paliers.deuxiemeAppel * 100)} %`} d={montant(m.seuilDeuxiemeAppel, 'USD')} />
+        <Ligne g={`Fermeture des positions · ${Math.round(etat.paliers.fermeture * 100)} %`} d={montant(m.seuilFermeture, 'USD')} couleur={C.baisse} />
+        <Ligne g="Perte supportable avant fermeture" d={montant(m.perteSupportable, 'USD')} />
+        <Text style={{ marginTop: 10, fontSize: 15, lineHeight: 21 }}>
+          Estimation : la fermeture automatique se déclencherait si l'argent descendait vers <Text style={{ fontWeight: '700', color: C.baisse }}>{nombreFr(m.prixFermeture, 2)} $</Text>
+          {argent?.referenceMarge === 'entree' ? ' (calculé depuis le prix d’entrée, faute de prix actuel).' : '.'}
+        </Text>
+      </>)}
+      <Bouton discret libelle="Régler les paliers du courtier" onPress={onPaliers} />
+    </Carte>
+  );
+}
+
+function Jauge({ ratio, paliers }: { ratio: number; paliers: Etat['paliers'] }) {
+  const max = Math.max(400, ratio * 1.1);
+  const pos = (v: number) => `${Math.min(100, (v / max) * 100)}%` as const;
+  const couleur = ratio <= paliers.fermeture * 100 ? C.baisse : ratio <= paliers.premierAppel * 100 ? C.alerte : C.hausse;
+  return (
+    <View style={{ marginVertical: 8 }}>
+      <Text style={[{ fontSize: 28, fontWeight: '700', color: couleur }, CHIFFRES]}>{nombreFr(ratio, 0)} %</Text>
+      <Text style={{ color: C.texte2, fontSize: 12, marginBottom: 8 }}>valeur du compte ÷ marge réservée</Text>
+      <View style={{ height: 10, borderRadius: 5, backgroundColor: '#2a2b32', overflow: 'hidden' }}>
+        <View style={{ width: pos(ratio), height: 10, backgroundColor: couleur }} />
+      </View>
+      <View style={{ height: 18 }}>
+        {[paliers.fermeture, paliers.deuxiemeAppel, paliers.premierAppel].map((p) => (
+          <View key={p} style={{ position: 'absolute', left: pos(p * 100), top: -12, alignItems: 'center' }}>
+            <View style={{ width: 2, height: 14, backgroundColor: '#fff' }} />
+          </View>
+        ))}
+        <Text style={{ position: 'absolute', left: 0, top: 4, color: C.texte2, fontSize: 11 }}>repères : {Math.round(paliers.fermeture * 100)} · {Math.round(paliers.deuxiemeAppel * 100)} · {Math.round(paliers.premierAppel * 100)} %</Text>
+      </View>
+    </View>
+  );
+}
+
+/* ---------- Formulaires ---------- */
+function FormPosition({ visible, etat, onFermer, onValider, onSupprimer }: { visible: boolean; etat: Etat; onFermer: () => void; onValider: (p: NonNullable<Etat['position']>) => void; onSupprimer: () => void }) {
+  const p = etat.position;
+  const [v, setV] = useState({ unites: '', entree: '', stop: '', objectifs: '', levier: '' });
+  const [essai, setEssai] = useState(false);
+  useEffect(() => {
+    if (visible) { setEssai(false); setV({ unites: tx(p?.unites), entree: tx(p?.entree), stop: tx(p?.stop), objectifs: p?.objectifs.map((o) => tx(o)).join(' ; ') ?? '', levier: tx(p?.levier ?? 10) }); }
+  }, [visible]);
+  const unites = lireNombre(v.unites), entree = lireNombre(v.entree), levier = lireNombre(v.levier);
+  const stop = v.stop.trim() ? lireNombre(v.stop) : null;
+  const objs = v.objectifs.split(';').map((o) => o.trim()).filter(Boolean).map(lireNombre);
+  const err = {
+    unites: !unites || unites <= 0 ? 'Nombre d’unités positif.' : null,
+    entree: !entree || entree <= 0 ? 'Prix d’entrée positif, par exemple 42,655.' : null,
+    stop: v.stop.trim() && (stop === null || (entree !== null && stop >= entree)) ? 'Pour un achat, le stop est sous le prix d’entrée.' : null,
+    objectifs: objs.some((o) => o === null) ? 'Sépare les objectifs par « ; », par exemple 44,60 ; 47.' : null,
+    levier: !levier || levier < 1 ? 'Levier d’au moins 1.' : null,
+  };
+  const valider = () => {
+    setEssai(true);
+    if (Object.values(err).some(Boolean)) return;
+    onValider({ unites: unites!, entree: entree!, stop, objectifs: objs as number[], levier: levier! });
+  };
+  return (
+    <Feuille visible={visible} titre="Position argent (achat)" onFermer={onFermer}>
+      <Champ libelle="Unités" valeur={v.unites} onChange={(x) => setV({ ...v, unites: x })} indication="8" erreur={essai ? err.unites : null} />
+      <Champ libelle="Prix d'entrée ($)" valeur={v.entree} onChange={(x) => setV({ ...v, entree: x })} indication="42,655" erreur={essai ? err.entree : null} />
+      <Champ libelle="Stop ($), facultatif" valeur={v.stop} onChange={(x) => setV({ ...v, stop: x })} indication="41,60" erreur={essai ? err.stop : null} />
+      <Champ libelle="Objectifs ($), séparés par ;" valeur={v.objectifs} onChange={(x) => setV({ ...v, objectifs: x })} indication="44,60 ; 47" erreur={essai ? err.objectifs : null} />
+      <Champ libelle="Levier" valeur={v.levier} onChange={(x) => setV({ ...v, levier: x })} indication="10" erreur={essai ? err.levier : null} />
+      <Bouton libelle="Enregistrer la position" onPress={valider} />
+      {p ? <Bouton discret libelle="Supprimer la position" onPress={onSupprimer} /> : null}
+    </Feuille>
+  );
+}
+
+function FormCompte({ visible, etat, onFermer, onValider }: { visible: boolean; etat: Etat; onFermer: () => void; onValider: (c: NonNullable<Etat['compte']>) => void }) {
+  const [v, setV] = useState({ valeur: '', marge: '' });
+  const [essai, setEssai] = useState(false);
+  useEffect(() => { if (visible) { setEssai(false); setV({ valeur: tx(etat.compte?.valeur), marge: tx(etat.compte?.margeReservee) }); } }, [visible]);
+  const valeur = lireNombre(v.valeur), marge = lireNombre(v.marge);
+  const e1 = valeur === null || valeur < 0 ? 'Montant en dollars, par exemple 109,22.' : null;
+  const e2 = !marge || marge <= 0 ? 'Montant positif, par exemple 35,06.' : null;
+  return (
+    <Feuille visible={visible} titre="Compte chez le courtier" onFermer={onFermer}>
+      <Champ libelle="Valeur du compte ($)" valeur={v.valeur} onChange={(x) => setV({ ...v, valeur: x })} indication="109,22" erreur={essai ? e1 : null} aide="Lue dans l'app de ton courtier. L'heure de saisie est enregistrée." />
+      <Champ libelle="Marge réservée ($)" valeur={v.marge} onChange={(x) => setV({ ...v, marge: x })} indication="35,06" erreur={essai ? e2 : null} />
+      <Bouton libelle="Enregistrer" onPress={() => { setEssai(true); if (!e1 && !e2) onValider({ valeur: valeur!, margeReservee: marge!, le: Date.now() }); }} />
+    </Feuille>
+  );
+}
+
+function FormPaliers({ visible, etat, onFermer, onValider }: { visible: boolean; etat: Etat; onFermer: () => void; onValider: (p: Etat['paliers']) => void }) {
+  const [v, setV] = useState({ a: '', b: '', f: '' });
+  const [essai, setEssai] = useState(false);
+  useEffect(() => { if (visible) { setEssai(false); const p = etat.paliers; setV({ a: tx(p.premierAppel * 100), b: tx(p.deuxiemeAppel * 100), f: tx(p.fermeture * 100) }); } }, [visible]);
+  const a = lireNombre(v.a), b = lireNombre(v.b), f = lireNombre(v.f);
+  const err = a === null || b === null || f === null || !(a > b && b > f && f > 0 && a <= 100) ? 'Il faut 100 ≥ 1er appel > 2e appel > fermeture > 0.' : null;
+  return (
+    <Feuille visible={visible} titre="Paliers du courtier (%)" onFermer={onFermer}>
+      <Champ libelle="1er appel de marge (%)" valeur={v.a} onChange={(x) => setV({ ...v, a: x })} indication="80" />
+      <Champ libelle="2e appel de marge (%)" valeur={v.b} onChange={(x) => setV({ ...v, b: x })} indication="60" />
+      <Champ libelle="Fermeture des positions (%)" valeur={v.f} onChange={(x) => setV({ ...v, f: x })} indication="50" erreur={essai ? err : null} />
+      <Bouton libelle="Enregistrer" onPress={() => { setEssai(true); if (!err) onValider({ premierAppel: a! / 100, deuxiemeAppel: b! / 100, fermeture: f! / 100 }); }} />
+      <Bouton discret libelle="Revenir à 80 / 60 / 50 %" onPress={() => onValider({ premierAppel: 0.8, deuxiemeAppel: 0.6, fermeture: 0.5 })} />
+    </Feuille>
+  );
+}
+
+function FormPrix({ visible, etat, onFermer, onValider }: { visible: boolean; etat: Etat; onFermer: () => void; onValider: (v: number) => void }) {
+  const [v, setV] = useState('');
+  const [essai, setEssai] = useState(false);
+  useEffect(() => { if (visible) { setEssai(false); setV(tx(etat.prixManuels['XAG']?.v)); } }, [visible]);
+  const p = lireNombre(v);
+  return (
+    <Feuille visible={visible} titre="Prix de l'argent" onFermer={onFermer}>
+      <Text style={{ color: C.texte2, fontSize: 14 }}>Saisis le prix affiché par ton courtier : c'est lui qui compte pour ton stop. Il reste marqué « manuel » avec son heure.</Text>
+      <Champ libelle="Prix (XAG/USD, $)" valeur={v} onChange={setV} indication="43,82" erreur={essai && (!p || p <= 0) ? 'Prix positif, par exemple 43,82.' : null} />
+      <Bouton libelle="Enregistrer le prix" onPress={() => { setEssai(true); if (p && p > 0) onValider(p); }} />
+    </Feuille>
+  );
+}
+
+const st = StyleSheet.create({
+  hero: { paddingHorizontal: 18, paddingBottom: 30, paddingTop: 8 },
   h1: { color: '#fff', opacity: 0.9, fontSize: 15, marginTop: 14 },
   big: { color: '#fff', fontSize: 42, fontWeight: '700', marginTop: 8 },
   sub: { color: '#fff', opacity: 0.9, marginTop: 2 },
-  card: { backgroundColor: '#1b1c21', borderRadius: 20, padding: 16, marginTop: -4 },
-  t: { fontSize: 11, letterSpacing: 1, fontWeight: '700', color: '#9b9eab', marginBottom: 8 },
-  kv: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 8, borderTopWidth: StyleSheet.hairlineWidth, borderColor: '#2b2c33' },
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: StyleSheet.hairlineWidth, borderColor: '#2b2c33' },
-  b: { fontWeight: '700', fontSize: 15 }, mute: { color: '#9b9eab', fontSize: 12 }, note: { color: '#9b9eab', fontSize: 12, marginTop: 8 },
-  btn: { backgroundColor: '#fff', borderRadius: 999, paddingVertical: 10, alignItems: 'center', marginTop: 10 },
-  in: { backgroundColor: '#101014', color: '#f4f4f6', borderRadius: 12, padding: 10 },
+  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, borderTopWidth: StyleSheet.hairlineWidth, borderColor: C.sep },
+  b: { fontWeight: '700', fontSize: 15 }, mute: { color: C.texte2, fontSize: 12 }, note: { color: C.texte2, fontSize: 12, marginTop: 8 },
   tabs: { position: 'absolute', bottom: 28, alignSelf: 'center', flexDirection: 'row', backgroundColor: 'rgba(38,39,46,.95)', borderRadius: 999, padding: 6 },
   tab: { paddingVertical: 10, paddingHorizontal: 12, borderRadius: 999 },
 });
