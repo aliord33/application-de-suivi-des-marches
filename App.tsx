@@ -3,6 +3,7 @@ import { AppState, Pressable, ScrollView, StyleSheet, TextInput, View } from 're
 import { StatusBar } from 'expo-status-bar';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { AV_ESPACEMENT_MS, CIBLES_AV, compter, restantAujourdhui } from './src/alphaVantage';
 import { syntheseArgent } from './src/argent';
 import { montant, montantSigne, nombreFr, pourcentSigne } from './src/core/nombres';
 import { lireNombre } from './src/core/saisie';
@@ -17,7 +18,7 @@ const SEG: Record<Seg, { n: string; c: [string, string] }> = {
   g: { n: 'Agenda', c: ['#262a31', '#4d535e'] },
 };
 const ASSETS: Asset[] = [
-  { id: 'XAG', n: 'Argent', s: 'XAG/USD · CFD', seg: 'm', cur: '$' },
+  { id: 'XAG', n: 'Argent', s: 'XAG/USD spot · Alpha Vantage', seg: 'm', cur: '$' },
   { id: 'XAU', n: 'Or', s: 'XAU/USD', seg: 'm', cur: '$', td: 'XAU/USD' },
   { id: 'BTC', n: 'Bitcoin', s: 'BTC/USD', seg: 'c', cur: '$', td: 'BTC/USD' },
   { id: 'SOL', n: 'Solana', s: 'SOL/EUR', seg: 'c', cur: '€', td: 'SOL/EUR' },
@@ -31,6 +32,8 @@ const ASSETS: Asset[] = [
   { id: 'NVO', n: 'Novo Nordisk', s: 'NVO', seg: 'a', cur: '$', td: 'NVO' },
   { id: 'T', n: 'AT&T', s: 'T', seg: 'a', cur: '$', td: 'T' },
   { id: 'RIVN', n: 'Rivian', s: 'RIVN', seg: 'a', cur: '$', td: 'RIVN' },
+  { id: 'SU', n: 'Schneider Electric', s: 'SU.PAR · Paris · Alpha Vantage', seg: 'a', cur: '€' },
+  { id: 'BYD', n: 'BYD', s: 'BYDDY · certificat américain · Alpha Vantage', seg: 'a', cur: '$' },
 ];
 const EVENTS: [string, string][] = [
   ['G20 Miami', '2026-12-14T09:00+01:00'], ['BoE taux', '2026-12-17T13:00+01:00'], ['BCE taux', '2026-12-17T14:15+01:00'],
@@ -57,6 +60,9 @@ function Atelier() {
   const [charge, setCharge] = useState(false);
   const [statut, setStatut] = useState('');
   const [draft, setDraft] = useState('');
+  const [draftAV, setDraftAV] = useState('');
+  const [statutAV, setStatutAV] = useState('');
+  const enCoursAV = useRef(false);
   const [form, setForm] = useState<Formulaire>(null);
   const enCours = useRef(false);
   const etatRef = useRef(etat);
@@ -66,10 +72,11 @@ function Atelier() {
   const maj = (f: (e: Etat) => Etat) => setEtat((e) => { const n = f(e); sauverEtat(n).catch(() => {}); return n; });
 
   useEffect(() => {
-    chargerEtat().then((e) => { setEtat(e); setDraft(e.cleTwelveData); }).catch(() => {}).finally(() => setCharge(true));
+    chargerEtat().then((e) => { setEtat(e); setDraft(e.cleTwelveData); setDraftAV(e.cleAlphaVantage); }).catch(() => {}).finally(() => setCharge(true));
   }, []);
 
   const saveKey = () => maj((e) => ({ ...e, cleTwelveData: draft.trim() }));
+  const saveKeyAV = () => maj((e) => ({ ...e, cleAlphaVantage: draftAV.trim() }));
 
   // Prix : API REST Twelve Data avec TA clé (saisie dans l'app, jamais dans le code).
   // 3 symboles par appel, 30 s entre deux appels, un cycle toutes les 2 h.
@@ -110,10 +117,55 @@ function Atelier() {
     return () => { clearInterval(t); sub.remove(); };
   }, [charge, etat.cleTwelveData]);
 
+
+  // Alpha Vantage : argent, Schneider, BYD. 3 requêtes par cycle, une toutes les 2 s,
+  // un cycle toutes les 2 h, et jamais plus de 25 requêtes par jour (offre gratuite).
+  const refreshAV = async () => {
+    const key = etatRef.current.cleAlphaVantage;
+    if (!key || enCoursAV.current) return;
+    enCoursAV.current = true;
+    let message = '';
+    for (const [i, c] of CIBLES_AV.entries()) {
+      if (restantAujourdhui(etatRef.current.avCompteur, Date.now()) === 0) { message = 'Quota du jour atteint (25 requêtes) : reprise demain.'; break; }
+      setStatutAV(`Actualisation… ${i + 1}/${CIBLES_AV.length}`);
+      const compteur = compter(etatRef.current.avCompteur, Date.now());
+      etatRef.current = { ...etatRef.current, avCompteur: compteur };
+      maj((e) => ({ ...e, avCompteur: compteur }));
+      try {
+        const r = await fetch(c.url(key));
+        const l = c.lire(await r.json());
+        if (l.ok) {
+          const t = Date.now();
+          maj((e) => ({ ...e, prix: { ...e.prix, [c.id]: { v: l.prix, t, pct: l.variationPct, jour: l.jourCotation } } }));
+        } else if (l.raison === 'quota') { message = 'Alpha Vantage refuse : quota atteint. Prix marqués avec leur ancienne heure.'; break; }
+        else if (l.raison === 'cle') { message = 'Clé Alpha Vantage refusée : vérifie-la.'; break; }
+        else message = 'Réponse inattendue pour une valeur.';
+      } catch { message = 'Alpha Vantage ne répond pas.'; }
+      if (i < CIBLES_AV.length - 1) await new Promise((res) => setTimeout(res, AV_ESPACEMENT_MS));
+    }
+    const fin = Date.now();
+    etatRef.current = { ...etatRef.current, avMaj: fin };
+    maj((e) => ({ ...e, avMaj: fin }));
+    setStatutAV(message);
+    enCoursAV.current = false;
+  };
+  useEffect(() => {
+    if (!charge || !etat.cleAlphaVantage) return;
+    const verifier = () => { if (Date.now() - etatRef.current.avMaj >= INTERVALLE) refreshAV(); };
+    verifier();
+    const t = setInterval(verifier, 60000);
+    const sub = AppState.addEventListener('change', (st) => { if (st === 'active') verifier(); });
+    return () => { clearInterval(t); sub.remove(); };
+  }, [charge, etat.cleAlphaVantage]);
+
   const price = (a: Asset) => (a.id === 'XAG' ? argent?.px?.v : etat.prix[a.id]?.v) ?? null;
   const heure = (a: Asset) => {
-    if (a.id === 'XAG') return argent?.px ? `${argent.px.source === 'manuel' ? 'manuel ' : ''}${quand(argent.px.t)}` : null;
-    return etat.prix[a.id] ? quand(etat.prix[a.id].t) : null;
+    if (a.id === 'XAG') return argent?.px ? `${argent.px.source === 'manuel' ? 'prix manuel ' : 'spot reçu '}${quand(argent.px.t)}` : null;
+    const px = etat.prix[a.id];
+    if (!px) return null;
+    const pct = px.pct == null ? '' : `${pourcentSigne(px.pct)} · `;
+    const cloture = px.jour ? `clôture du ${px.jour.slice(8, 10)}/${px.jour.slice(5, 7)} · ` : '';
+    return `${pct}${cloture}reçu ${quand(px.t)}`;
   };
   const argent = useMemo(() => syntheseArgent(etat), [etat]);
   const pl = argent?.resultat ?? null;
@@ -155,6 +207,13 @@ function Atelier() {
             <TextInput style={ui.in} value={draft} onChangeText={setDraft} placeholder="colle ta clé API" placeholderTextColor="#9b9eab" autoCapitalize="none" autoCorrect={false} secureTextEntry />
             <Bouton libelle="Enregistrer la clé" onPress={saveKey} />
             <Text style={st.note}>{statut || (etat.derniereMaj ? `Dernière actualisation ${quand(etat.derniereMaj)} · prochaine vers ${hhmm(etat.derniereMaj + INTERVALLE)} (app ouverte)` : 'Actualisation toutes les 2 h')}</Text>
+          </Carte>
+
+          <Carte titre="CLÉ ALPHA VANTAGE (argent, Schneider, BYD)">
+            <TextInput style={ui.in} value={draftAV} onChangeText={setDraftAV} placeholder="colle ta clé API" placeholderTextColor="#9b9eab" autoCapitalize="none" autoCorrect={false} secureTextEntry />
+            <Bouton libelle="Enregistrer la clé" onPress={saveKeyAV} />
+            <Text style={st.note}>{statutAV || (etat.avMaj ? `Dernière actualisation ${quand(etat.avMaj)} · prochaine vers ${hhmm(etat.avMaj + INTERVALLE)} (app ouverte)` : 'Actualisation toutes les 2 h')} · {restantAujourdhui(etat.avCompteur, Date.now())}/25 requêtes restantes aujourd'hui</Text>
+            <Text style={st.note}>Le cours spot de l'argent peut différer de celui de ton courtier : pour le stop, c'est le prix du courtier qui compte.</Text>
           </Carte>
 
           <Carte titre="PROCHAINS RENDEZ-VOUS">
