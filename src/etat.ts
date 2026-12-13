@@ -7,6 +7,7 @@ import { PALIERS_PAR_DEFAUT, type PaliersCourtier } from './core/calculs';
 import type { CompteurAV } from './alphaVantage';
 import type { Point } from './historique';
 import type { Note } from './notes';
+import type { Alerte } from './alertes';
 
 /** Prix, heure de réception (ms), variation du jour en % et jour de cotation si la source les donne. */
 export type Px = { v: number; t: number; pct?: number; jour?: string; veille?: number };
@@ -46,6 +47,8 @@ export interface Etat {
   paliers: PaliersCourtier;
   /** Notes personnelles par valeur (thèse, invalidation, notes). */
   notes: Record<string, Note[]>;
+  /** Alertes de prix haut et bas, toutes valeurs confondues. */
+  alertes: Alerte[];
 }
 
 export const ETAT_VIDE: Etat = {
@@ -62,6 +65,7 @@ export const ETAT_VIDE: Etat = {
   compte: null,
   paliers: PALIERS_PAR_DEFAUT,
   notes: {},
+  alertes: [],
 };
 
 const CLE = 'am.etat';

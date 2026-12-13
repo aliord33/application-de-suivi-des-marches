@@ -9,6 +9,8 @@ import { ajouterPoint, dernieres24h, variationDepuisHier } from './src/historiqu
 import { MiniCourbe, Pastille, tendanceDe } from './src/MiniCourbe';
 import { lireGroupe } from './src/twelveData';
 import { Fiche, type DonneesFiche, type Niveau } from './src/Fiche';
+import { creerAlerte, reactiver, supprimerAlerte, verifierAlertes, type Alerte, type Sens } from './src/alertes';
+import { demanderPermission, lirePermission, notifier, type EtatPermission } from './src/notifs';
 import { montant, montantSigne, nombreFr, pourcentSigne } from './src/core/nombres';
 import { lireNombre } from './src/core/saisie';
 import { chargerEtat, ETAT_VIDE, sauverEtat, type Etat } from './src/etat';
@@ -69,6 +71,7 @@ function Atelier() {
   const enCoursAV = useRef(false);
   const [form, setForm] = useState<Formulaire>(null);
   const [fiche, setFiche] = useState<string | null>(null);
+  const [permission, setPermission] = useState<EtatPermission>('inconnue');
   const enCours = useRef(false);
   const etatRef = useRef(etat);
   etatRef.current = etat;
@@ -76,12 +79,38 @@ function Atelier() {
   // Toute modification passe par maj() : l'état complet est sauvegardé sur le téléphone.
   const maj = (f: (e: Etat) => Etat) => setEtat((e) => { const n = f(e); sauverEtat(n).catch(() => {}); return n; });
 
+  useEffect(() => { lirePermission().then(setPermission).catch(() => {}); }, []);
   useEffect(() => {
     chargerEtat().then((e) => { setEtat(e); setDraft(e.cleTwelveData); setDraftAV(e.cleAlphaVantage); }).catch(() => {}).finally(() => setCharge(true));
   }, []);
 
   const saveKey = () => maj((e) => ({ ...e, cleTwelveData: draft.trim() }));
   const saveKeyAV = () => maj((e) => ({ ...e, cleAlphaVantage: draftAV.trim() }));
+
+  /**
+   * Compare un prix reçu d'une source aux alertes de la valeur. etatRef est mis à jour tout de suite
+   * pour qu'une alerte ne sonne pas deux fois ; la notification part hors de maj().
+   */
+  const controlerAlertes = (id: string, prix: number, t: number) => {
+    const r = verifierAlertes(etatRef.current.alertes, id, prix, t);
+    if (!r.declenchees.length) return;
+    etatRef.current = { ...etatRef.current, alertes: r.liste };
+    const ids = new Set(r.declenchees.map((a) => a.id));
+    maj((e) => ({ ...e, alertes: e.alertes.map((a) => (ids.has(a.id) && a.active ? { ...a, active: false, declenchee: { t, prix } } : a)) }));
+    const a = ASSETS.find((x) => x.id === id);
+    if (!a) return;
+    r.declenchees.forEach((al) => {
+      const d = (v: number) => nombreFr(v, Math.abs(v) >= 1000 ? 0 : Math.abs(v) < 10 ? 3 : 2);
+      notifier(
+        `${a.n} ${al.sens === 'haut' ? 'au-dessus de' : 'en dessous de'} ${d(al.seuil)} ${a.cur}`,
+        `Prix reçu : ${d(prix)} ${a.cur} à ${hhmm(t)} (${a.td ? 'Twelve Data' : 'Alpha Vantage'}${a.id === 'XAG' ? ', spot : vérifie le prix de ton courtier' : ''}). Indicatif, ce n'est pas un conseil financier.`,
+      ).catch(() => {});
+    });
+  };
+  const creerUneAlerte = async (id: string, sens: Sens, seuil: number) => {
+    maj((e) => ({ ...e, alertes: creerAlerte(e.alertes, id, sens, seuil, Date.now()) }));
+    if (permission !== 'accordee') setPermission(await demanderPermission().catch(() => 'refusee' as const));
+  };
 
   // Prix : API REST Twelve Data avec TA clé (saisie dans l'app, jamais dans le code).
   // 3 symboles par appel, 30 s entre deux appels, un cycle toutes les 2 h.
@@ -110,6 +139,7 @@ function Atelier() {
           });
           return { ...e, prix, historique };
         });
+        g.forEach((a) => { const l = lectures[a.td!]; if (l.ok) controlerAlertes(a.id, l.prix, t); });
         if (quota) { setStatut('Twelve Data : crédits épuisés. Prix marqués avec leur ancienne heure.'); break; }
       } catch { erreurs += g.length; }
       if (i + 3 < list.length) await new Promise((r) => setTimeout(r, 30000));
@@ -150,6 +180,7 @@ function Atelier() {
         if (l.ok) {
           const t = Date.now();
           maj((e) => ({ ...e, prix: { ...e.prix, [c.id]: { v: l.prix, t, pct: l.variationPct, jour: l.jourCotation } }, historique: { ...e.historique, [c.id]: ajouterPoint(e.historique[c.id], { t, v: l.prix }) } }));
+          controlerAlertes(c.id, l.prix, t);
         } else if (l.raison === 'quota') { message = 'Alpha Vantage refuse : quota atteint. Prix marqués avec leur ancienne heure.'; break; }
         else if (l.raison === 'cle') { message = 'Clé Alpha Vantage refusée : vérifie-la.'; break; }
         else message = 'Réponse inattendue pour une valeur.';
@@ -201,11 +232,12 @@ function Atelier() {
       etat.position.objectifs.forEach((o, i) => niveaux.push({ libelle: `Objectif ${i + 1}`, court: `Obj. ${i + 1}`, prix: o, couleur: C.hausse }));
       if (argent?.marge) niveaux.push({ libelle: 'Fermeture estimée (marge)', court: 'Ferm.', prix: argent.marge.prixFermeture, couleur: C.alerte });
     }
+    etat.alertes.filter((x) => x.actif === a.id && x.active).forEach((x) => niveaux.push({ libelle: `Alerte ${x.id}`, court: x.sens === 'haut' ? 'Alerte ▲' : 'Alerte ▼', prix: x.seuil, couleur: '#a78bfa', alerte: true }));
     return {
       id: a.id, nom: a.n, sous: a.s, devise: a.cur, couleurs: SEG[a.seg].c,
       prix: price(a), heure: heure(a), pct: manuel ? null : v.pct, veille: manuel ? undefined : v.veille, depuisHier: v.depuisHier,
       jourCotation: etat.prix[a.id]?.jour, source: a.td ? 'Twelve Data' : 'Alpha Vantage',
-      historique: etat.historique[a.id], niveaux, notes: etat.notes[a.id],
+      historique: etat.historique[a.id], niveaux, notes: etat.notes[a.id], alertes: etat.alertes.filter((x) => x.actif === a.id),
     };
   };
   const list = useMemo(() => ASSETS.filter((a) => a.seg === tab), [tab]);
@@ -242,6 +274,8 @@ function Atelier() {
 
           <EcranMarge etat={etat} argent={argent} onCompte={() => setForm('compte')} onPaliers={() => setForm('paliers')} />
 
+          <CarteAlertes alertes={etat.alertes} permission={permission} onOuvrir={setFiche} />
+
           <Carte titre="CLÉ TWELVE DATA (prix en direct)">
             <TextInput style={ui.in} value={draft} onChangeText={setDraft} placeholder="colle ta clé API" placeholderTextColor="#9b9eab" autoCapitalize="none" autoCorrect={false} secureTextEntry />
             <Bouton libelle="Enregistrer la clé" onPress={saveKey} />
@@ -271,6 +305,7 @@ function Atelier() {
                   <Text style={st.b} numberOfLines={1}>{a.n}</Text>
                   <Text style={st.mute} numberOfLines={1}>{a.s}</Text>
                   <Text style={st.mute} numberOfLines={1}>{heure(a) ?? 'indisponible'}{v.depuisHier ? ' · variation depuis hier' : ''}</Text>
+                  {etat.alertes.some((x) => x.actif === a.id && x.active) ? <Text style={[st.mute, { color: '#a78bfa' }]} numberOfLines={1}>{etat.alertes.filter((x) => x.actif === a.id && x.active).length} alerte(s) active(s)</Text> : null}
                 </View>
                 <View style={{ marginHorizontal: 8 }}><MiniCourbe id={a.id} points={pts} reference={v.veille} tendance={tendanceDe(v.pct)} /></View>
                 <View style={{ alignItems: 'flex-end', gap: 4 }}>
@@ -297,9 +332,38 @@ function Atelier() {
       <Fiche d={donneesFiche(fiche)} visible={fiche !== null} onFermer={() => setFiche(null)}
         onNotes={(n) => maj((e) => ({ ...e, notes: { ...e.notes, [fiche!]: n } }))}
         onPrixManuel={fiche === 'XAG' ? () => setForm('prix') : undefined}
+        permission={permission}
+        onCreerAlerte={(sens, seuil) => creerUneAlerte(fiche!, sens, seuil)}
+        onReactiver={(id) => { etatRef.current = { ...etatRef.current, alertes: reactiver(etatRef.current.alertes, id) }; maj((e) => ({ ...e, alertes: reactiver(e.alertes, id) })); }}
+        onSupprimerAlerte={(id) => { etatRef.current = { ...etatRef.current, alertes: supprimerAlerte(etatRef.current.alertes, id) }; maj((e) => ({ ...e, alertes: supprimerAlerte(e.alertes, id) })); }}
         enfant={<FormPrix visible={form === 'prix' && fiche !== null} etat={etat} onFermer={() => setForm(null)} onValider={(v) => { maj((e) => ({ ...e, prixManuels: { ...e.prixManuels, XAG: { v, t: Date.now() } } })); setForm(null); }} />} />
       <FormPrix visible={form === 'prix' && fiche === null} etat={etat} onFermer={() => setForm(null)} onValider={(v) => { maj((e) => ({ ...e, prixManuels: { ...e.prixManuels, XAG: { v, t: Date.now() } } })); setForm(null); }} />
     </View>);
+}
+
+/* ---------- Alertes (Accueil) ---------- */
+function CarteAlertes({ alertes, permission, onOuvrir }: { alertes: Alerte[]; permission: EtatPermission; onOuvrir: (id: string) => void }) {
+  const semaine = Date.now() - 7 * 24 * 3600_000;
+  const recentes = alertes.filter((a) => a.declenchee && a.declenchee.t >= semaine).sort((a, b) => b.declenchee!.t - a.declenchee!.t);
+  const actives = alertes.filter((a) => a.active);
+  const nom = (id: string) => ASSETS.find((x) => x.id === id);
+  const d = (v: number) => nombreFr(v, Math.abs(v) >= 1000 ? 0 : Math.abs(v) < 10 ? 3 : 2);
+  return (
+    <Carte titre="ALERTES DE PRIX">
+      {!alertes.length ? <Vide texte="Aucune alerte. Ouvre une valeur puis l’onglet Alertes." /> : null}
+      {recentes.map((a) => (
+        <Pressable key={a.id + 'd'} onPress={() => onOuvrir(a.actif)}>
+          <Ligne g={`${nom(a.actif)?.n ?? a.actif} ${a.sens === 'haut' ? '▲ au-dessus de' : '▼ en dessous de'} ${d(a.seuil)} ${nom(a.actif)?.cur ?? ''}`} d={`${d(a.declenchee!.prix)} ${nom(a.actif)?.cur ?? ''}`} d2={`déclenchée ${quand(a.declenchee!.t)}`} couleur={a.sens === 'haut' ? C.hausse : C.baisse} />
+        </Pressable>
+      ))}
+      {actives.map((a) => (
+        <Pressable key={a.id} onPress={() => onOuvrir(a.actif)}>
+          <Ligne g={`${nom(a.actif)?.n ?? a.actif} ${a.sens === 'haut' ? '▲ au-dessus de' : '▼ en dessous de'}`} d={`${d(a.seuil)} ${nom(a.actif)?.cur ?? ''}`} d2="active" />
+        </Pressable>
+      ))}
+      {alertes.length ? <Text style={st.note}>Vérifiées à chaque prix reçu : toutes les 2 h, seulement quand l'app est ouverte.{permission === 'refusee' ? ' Notifications refusées : active-les dans Réglages › Expo Go › Notifications.' : ''}</Text> : null}
+    </Carte>
+  );
 }
 
 /* ---------- Écran Marge (section 17) ---------- */
