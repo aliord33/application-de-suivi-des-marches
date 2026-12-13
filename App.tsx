@@ -8,13 +8,14 @@ import { syntheseArgent } from './src/argent';
 import { ajouterPoint, dernieres24h, variationDepuisHier } from './src/historique';
 import { MiniCourbe, Pastille, tendanceDe } from './src/MiniCourbe';
 import { lireGroupe } from './src/twelveData';
+import { Fiche, type DonneesFiche, type Niveau } from './src/Fiche';
 import { montant, montantSigne, nombreFr, pourcentSigne } from './src/core/nombres';
 import { lireNombre } from './src/core/saisie';
 import { chargerEtat, ETAT_VIDE, sauverEtat, type Etat } from './src/etat';
 import { Bouton, C, Carte, Champ, CHIFFRES, Feuille, Ligne, Text, Vide, s as ui } from './src/ui';
 
 type Seg = 'h' | 'a' | 'm' | 'c' | 'g';
-type Asset = { id: string; n: string; s: string; seg: Seg; cur: string; td?: string };
+type Asset = { id: string; n: string; s: string; seg: Seg; cur: string; td?: string; src?: string };
 const SEG: Record<Seg, { n: string; c: [string, string] }> = {
   h: { n: 'Accueil', c: ['#5b2bd9', '#8b5cf6'] }, a: { n: 'Actions', c: ['#0b7a8f', '#1fa46c'] },
   m: { n: 'Matières', c: ['#7a5f24', '#c9a24a'] }, c: { n: 'Cryptos', c: ['#2a2790', '#5b57d6'] },
@@ -67,6 +68,7 @@ function Atelier() {
   const [statutAV, setStatutAV] = useState('');
   const enCoursAV = useRef(false);
   const [form, setForm] = useState<Formulaire>(null);
+  const [fiche, setFiche] = useState<string | null>(null);
   const enCours = useRef(false);
   const etatRef = useRef(etat);
   etatRef.current = etat;
@@ -187,6 +189,25 @@ function Atelier() {
     return v ? { pct: v.pct, veille: v.veille, depuisHier: true } : { pct: null };
   };
   const pl = argent?.resultat ?? null;
+  const donneesFiche = (id: string | null): DonneesFiche | null => {
+    const a = ASSETS.find((x) => x.id === id);
+    if (!a) return null;
+    const v = variation(a);
+    const manuel = a.id === 'XAG' && argent?.px?.source === 'manuel';
+    const niveaux: Niveau[] = [];
+    if (a.id === 'XAG' && etat.position) {
+      niveaux.push({ libelle: 'Entrée', court: 'Entrée', prix: etat.position.entree, couleur: '#c9cbd4' });
+      if (etat.position.stop !== null) niveaux.push({ libelle: 'Stop', court: 'Stop', prix: etat.position.stop, couleur: C.baisse });
+      etat.position.objectifs.forEach((o, i) => niveaux.push({ libelle: `Objectif ${i + 1}`, court: `Obj. ${i + 1}`, prix: o, couleur: C.hausse }));
+      if (argent?.marge) niveaux.push({ libelle: 'Fermeture estimée (marge)', court: 'Ferm.', prix: argent.marge.prixFermeture, couleur: C.alerte });
+    }
+    return {
+      id: a.id, nom: a.n, sous: a.s, devise: a.cur, couleurs: SEG[a.seg].c,
+      prix: price(a), heure: heure(a), pct: manuel ? null : v.pct, veille: manuel ? undefined : v.veille, depuisHier: v.depuisHier,
+      jourCotation: etat.prix[a.id]?.jour, source: a.td ? 'Twelve Data' : 'Alpha Vantage',
+      historique: etat.historique[a.id], niveaux, notes: etat.notes[a.id],
+    };
+  };
   const list = useMemo(() => ASSETS.filter((a) => a.seg === tab), [tab]);
   const tendance = pl == null ? C.texte : pl > 0 ? C.hausse : pl < 0 ? C.baisse : C.texte;
 
@@ -245,7 +266,7 @@ function Atelier() {
             const v = variation(a);
             const pts = dernieres24h(etat.historique[a.id], Date.now());
             return (
-              <Pressable key={a.id} onPress={a.id === 'XAG' ? () => setForm('prix') : undefined} style={st.row}>
+              <Pressable key={a.id} onPress={() => setFiche(a.id)} style={({ pressed }) => [st.row, pressed && { opacity: 0.6 }]}>
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={st.b} numberOfLines={1}>{a.n}</Text>
                   <Text style={st.mute} numberOfLines={1}>{a.s}</Text>
@@ -273,7 +294,11 @@ function Atelier() {
       <FormPosition visible={form === 'position'} etat={etat} onFermer={() => setForm(null)} onValider={(position) => { maj((e) => ({ ...e, position })); setForm(null); }} onSupprimer={() => { maj((e) => ({ ...e, position: null })); setForm(null); }} />
       <FormCompte visible={form === 'compte'} etat={etat} onFermer={() => setForm(null)} onValider={(compte) => { maj((e) => ({ ...e, compte })); setForm(null); }} />
       <FormPaliers visible={form === 'paliers'} etat={etat} onFermer={() => setForm(null)} onValider={(paliers) => { maj((e) => ({ ...e, paliers })); setForm(null); }} />
-      <FormPrix visible={form === 'prix'} etat={etat} onFermer={() => setForm(null)} onValider={(v) => { maj((e) => ({ ...e, prixManuels: { ...e.prixManuels, XAG: { v, t: Date.now() } } })); setForm(null); }} />
+      <Fiche d={donneesFiche(fiche)} visible={fiche !== null} onFermer={() => setFiche(null)}
+        onNotes={(n) => maj((e) => ({ ...e, notes: { ...e.notes, [fiche!]: n } }))}
+        onPrixManuel={fiche === 'XAG' ? () => setForm('prix') : undefined}
+        enfant={<FormPrix visible={form === 'prix' && fiche !== null} etat={etat} onFermer={() => setForm(null)} onValider={(v) => { maj((e) => ({ ...e, prixManuels: { ...e.prixManuels, XAG: { v, t: Date.now() } } })); setForm(null); }} />} />
+      <FormPrix visible={form === 'prix' && fiche === null} etat={etat} onFermer={() => setForm(null)} onValider={(v) => { maj((e) => ({ ...e, prixManuels: { ...e.prixManuels, XAG: { v, t: Date.now() } } })); setForm(null); }} />
     </View>);
 }
 

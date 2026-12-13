@@ -33,14 +33,37 @@ export function variationDepuisHier(h: Point[] | undefined, actuel: Point): { pc
 }
 
 /** Coordonnées d'une mini-courbe dans un rectangle l × h, ligne de référence comprise dans l'échelle. */
-export function tracer(points: Point[], l: number, h: number, reference?: number) {
+export function tracer(points: Point[], l: number, h: number, reference?: number, autres: number[] = []) {
   if (points.length < 2) return null;
-  const vs = points.map((p) => p.v).concat(reference !== undefined ? [reference] : []);
+  const vs = points.map((p) => p.v).concat(reference !== undefined ? [reference] : [], autres);
   let min = Math.min(...vs), max = Math.max(...vs);
   if (max === min) { max += 1; min -= 1; }
   const t0 = points[0].t, t1 = points[points.length - 1].t;
   const x = (t: number) => (t1 === t0 ? 0 : ((t - t0) / (t1 - t0)) * l);
   const y = (v: number) => h - 2 - ((v - min) / (max - min)) * (h - 4);
   const ligne = points.map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
-  return { ligne, aire: `${ligne} L${l},${h} L0,${h} Z`, yReference: reference !== undefined ? y(reference) : null };
+  return { ligne, aire: `${ligne} L${l},${h} L0,${h} Z`, yReference: reference !== undefined ? y(reference) : null, y };
+}
+
+export type Periode = '1J' | '1S';
+export const DUREES: Record<Periode, number> = { '1J': 24 * 3600_000, '1S': 7 * 24 * 3600_000 };
+
+/** Points de la période, plus haut, plus bas et variation entre le premier et le dernier point. */
+export function statsPeriode(h: Point[] | undefined, periode: Periode, maintenant: number) {
+  const points = (h ?? []).filter((x) => x.t >= maintenant - DUREES[periode]);
+  if (!points.length) return { points, haut: null, bas: null, variation: null };
+  const vs = points.map((p) => p.v);
+  const premier = points[0].v, dernier = points[points.length - 1].v;
+  return { points, haut: Math.max(...vs), bas: Math.min(...vs), variation: points.length < 2 ? null : ((dernier - premier) / premier) * 100 };
+}
+
+/** Écarte verticalement les étiquettes trop proches (au moins 12 px), sans sortir du cadre. */
+export function espacer<T extends { y: number }>(liste: T[], h: number, pas = 12): (T & { yEtiquette: number })[] {
+  const haut = 8, bas = h - 7; // place pour la hauteur des lettres et les jambages
+  const tri = [...liste].sort((a, b) => a.y - b.y).map((e) => ({ ...e, yEtiquette: Math.min(bas, Math.max(haut, e.y)) }));
+  for (let i = 1; i < tri.length; i++) tri[i].yEtiquette = Math.max(tri[i].yEtiquette, tri[i - 1].yEtiquette + pas);
+  // Ce qui déborde en bas remonte, en poussant seulement les étiquettes trop proches.
+  if (tri.length) tri[tri.length - 1].yEtiquette = Math.min(tri[tri.length - 1].yEtiquette, bas);
+  for (let i = tri.length - 2; i >= 0; i--) tri[i].yEtiquette = Math.min(tri[i].yEtiquette, tri[i + 1].yEtiquette - pas);
+  return tri;
 }
