@@ -4,8 +4,10 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PALIERS_PAR_DEFAUT, type PaliersCourtier } from './core/calculs';
+import type { CompteurAV } from './alphaVantage';
 
-export type Px = { v: number; t: number }; // valeur et heure de mise à jour (ms)
+/** Prix, heure de réception (ms), variation du jour en % et jour de cotation si la source les donne. */
+export type Px = { v: number; t: number; pct?: number; jour?: string };
 
 export interface PositionArgent {
   unites: number;
@@ -27,6 +29,10 @@ export interface Compte {
 export interface Etat {
   version: 1;
   cleTwelveData: string;
+  cleAlphaVantage: string;
+  /** Fin du dernier cycle Alpha Vantage. */
+  avMaj: number;
+  avCompteur: CompteurAV | null;
   prix: Record<string, Px>;
   /** Prix saisis à la main (secours), même format daté. */
   prixManuels: Record<string, Px>;
@@ -39,6 +45,9 @@ export interface Etat {
 export const ETAT_VIDE: Etat = {
   version: 1,
   cleTwelveData: '',
+  cleAlphaVantage: '',
+  avMaj: 0,
+  avCompteur: null,
   prix: {},
   prixManuels: {},
   derniereMaj: 0,
