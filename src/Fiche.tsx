@@ -9,11 +9,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Defs, Line, LinearGradient as SvgGradient, Path, Stop, Text as SvgText } from 'react-native-svg';
 import { espacer, statsPeriode, tracer, type Periode, type Point } from './historique';
 import { Pastille, tendanceDe } from './MiniCourbe';
+import { erreurAlerte, type Alerte, type Sens } from './alertes';
+import type { EtatPermission } from './notifs';
+import { lireNombre } from './core/saisie';
 import { ajouterNote, GENRES, LONGUEUR_MAX, modifierNote, supprimerNote, trierNotes, type GenreNote, type Note } from './notes';
 import { montantSigne, nombreFr, pourcentSigne } from './core/nombres';
 import { Bouton, C, Carte, CHIFFRES, Ligne, Text, Vide } from './ui';
 
-export type Niveau = { libelle: string; court: string; prix: number; couleur: string };
+export type Niveau = { libelle: string; court: string; prix: number; couleur: string; alerte?: boolean };
 export interface DonneesFiche {
   id: string;
   nom: string;
@@ -31,6 +34,7 @@ export interface DonneesFiche {
   historique: Point[] | undefined;
   niveaux: Niveau[];
   notes: Note[] | undefined;
+  alertes: Alerte[];
 }
 
 const dateHeure = (t: number) => {
@@ -40,12 +44,14 @@ const dateHeure = (t: number) => {
 const iso = (c: string) => (c === '€' ? 'EUR' : 'USD');
 const decimales = (v: number) => (Math.abs(v) >= 1000 ? 0 : Math.abs(v) < 10 ? 3 : 2);
 
-export function Fiche({ d, visible, onFermer, onNotes, onPrixManuel, enfant }: {
+type ActionsAlertes = { permission: EtatPermission; onCreerAlerte: (sens: Sens, seuil: number) => void; onReactiver: (id: string) => void; onSupprimerAlerte: (id: string) => void };
+
+export function Fiche({ d, visible, onFermer, onNotes, onPrixManuel, enfant, ...alertes }: ActionsAlertes & {
   d: DonneesFiche | null; visible: boolean; onFermer: () => void; onNotes: (n: Note[]) => void; onPrixManuel?: () => void;
   /** Feuille ouverte par-dessus la fiche (iOS n'empile pas deux Modal frères). */
   enfant?: React.ReactNode;
 }) {
-  const [onglet, setOnglet] = useState<'apercu' | 'notes'>('apercu');
+  const [onglet, setOnglet] = useState<'apercu' | 'alertes' | 'notes'>('apercu');
   useEffect(() => { if (visible) setOnglet('apercu'); }, [visible, d?.id]);
   if (!d) return null;
   const ecart = d.prix != null && d.veille != null ? d.prix - d.veille : null;
@@ -69,17 +75,17 @@ export function Fiche({ d, visible, onFermer, onNotes, onPrixManuel, enfant }: {
         </LinearGradient>
 
         <View style={st.onglets}>
-          {(['apercu', 'notes'] as const).map((o) => (
+          {(['apercu', 'alertes', 'notes'] as const).map((o) => (
             <Pressable key={o} onPress={() => setOnglet(o)} style={[st.onglet, onglet === o && { backgroundColor: '#fff' }]}>
               <Text style={{ fontWeight: '700', fontSize: 13, color: onglet === o ? '#14151a' : '#c9cbd4' }}>
-                {o === 'apercu' ? 'Aperçu' : `Notes${d.notes?.length ? ` · ${d.notes.length}` : ''}`}
+                {o === 'apercu' ? 'Aperçu' : o === 'alertes' ? `Alertes${d.alertes.some((a) => a.active) ? ` · ${d.alertes.filter((a) => a.active).length}` : ''}` : `Notes${d.notes?.length ? ` · ${d.notes.length}` : ''}`}
               </Text>
             </Pressable>
           ))}
         </View>
 
         <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 60, gap: 14 }} keyboardShouldPersistTaps="handled">
-          {onglet === 'apercu' ? <Apercu d={d} onPrixManuel={onPrixManuel} /> : <Notes d={d} onNotes={onNotes} />}
+          {onglet === 'apercu' ? <Apercu d={d} onPrixManuel={onPrixManuel} /> : onglet === 'alertes' ? <Alertes d={d} {...alertes} /> : <Notes d={d} onNotes={onNotes} />}
           <Text style={{ color: C.texte2, fontSize: 12 }}>Ce n'est pas un conseil financier. Calculs indicatifs, à confirmer chez ton courtier.</Text>
         </ScrollView>
         {enfant}
@@ -117,9 +123,9 @@ function Apercu({ d, onPrixManuel }: { d: DonneesFiche; onPrixManuel?: () => voi
       <Ligne g="Source" d={d.source} />
     </Carte>
 
-    {d.niveaux.length ? (
+    {d.niveaux.some((n) => !n.alerte) ? (
       <Carte titre="NIVEAUX">
-        {d.niveaux.map((n) => <Ligne key={n.libelle} g={n.libelle} d={`${nombreFr(n.prix, decimales(n.prix))} ${d.devise}`} couleur={n.couleur} />)}
+        {d.niveaux.filter((n) => !n.alerte).map((n) => <Ligne key={n.libelle} g={n.libelle} d={`${nombreFr(n.prix, decimales(n.prix))} ${d.devise}`} couleur={n.couleur} />)}
         <Text style={st.petit}>Tracés sur le graphique. Ils viennent de ta position et de l'écran de marge.</Text>
       </Carte>
     ) : null}
@@ -188,6 +194,83 @@ function Graphique({ id, points, reference, niveaux, tendance, devise }: { id: s
 
 const ECART_TRACE = 0.15;
 const POLICE = Platform.select({ web: 'system-ui, -apple-system, sans-serif', default: undefined });
+
+/* ---------- Alertes ---------- */
+function Alertes({ d, permission, onCreerAlerte, onReactiver, onSupprimerAlerte }: ActionsAlertes & { d: DonneesFiche }) {
+  const [sens, setSens] = useState<Sens>('haut');
+  const [saisie, setSaisie] = useState('');
+  const [essai, setEssai] = useState(false);
+  const [aSupprimer, setASupprimer] = useState<string | null>(null);
+  useEffect(() => { setSaisie(''); setEssai(false); setASupprimer(null); }, [d.id]);
+  const seuil = lireNombre(saisie);
+  const erreur = erreurAlerte(sens, seuil, d.prix);
+  const creer = () => { setEssai(true); if (!erreur && seuil != null) { onCreerAlerte(sens, seuil); setSaisie(''); setEssai(false); } };
+  const fmt = (v: number) => `${nombreFr(v, decimales(v))} ${d.devise}`;
+  const raccourcis = d.niveaux.filter((n) => !n.alerte && n.prix > 0);
+  const liste = [...d.alertes].sort((a, b) => Number(b.active) - Number(a.active) || b.creee - a.creee);
+  return (<>
+    <Carte titre="NOUVELLE ALERTE">
+      <View style={{ flexDirection: 'row', gap: 8, marginBottom: 10 }}>
+        {(['haut', 'bas'] as Sens[]).map((x) => (
+          <Pressable key={x} onPress={() => setSens(x)} style={[st.puce, sens === x && { backgroundColor: '#fff' }]}>
+            <Text style={{ fontWeight: '700', fontSize: 13, color: sens === x ? '#14151a' : C.texte }}>{x === 'haut' ? '▲ Au-dessus de' : '▼ En dessous de'}</Text>
+          </Pressable>
+        ))}
+      </View>
+      <TextInput
+        value={saisie}
+        onChangeText={setSaisie}
+        placeholder={d.prix == null ? 'prix' : `prix actuel ${nombreFr(d.prix, decimales(d.prix))}`}
+        placeholderTextColor="#5d606b"
+        keyboardType="numbers-and-punctuation"
+        keyboardAppearance="dark"
+        style={[st.champ, CHIFFRES, essai && erreur ? { borderColor: C.baisse } : null]}
+      />
+      {essai && erreur ? <Text style={{ color: C.baisse, fontSize: 13, marginTop: 6 }}>{erreur}</Text> : null}
+      {raccourcis.length ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
+          {raccourcis.map((n) => (
+            <Pressable key={n.libelle} onPress={() => { setSaisie(String(n.prix).replace('.', ',')); setSens(d.prix != null && n.prix > d.prix ? 'haut' : 'bas'); }} style={st.puce}>
+              <Text style={{ fontSize: 12, fontWeight: '600', color: n.couleur }}>{n.court} {nombreFr(n.prix, decimales(n.prix))}</Text>
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
+      <Bouton libelle="Créer l'alerte" onPress={creer} />
+      {permission === 'refusee' ? <Text style={{ color: C.alerte, fontSize: 13, marginTop: 8 }}>Notifications refusées : l'alerte restera visible dans l'app. Pour les recevoir, active-les dans Réglages › Expo Go › Notifications.</Text> : null}
+      <Text style={st.petit}>
+        L'alerte est vérifiée à chaque prix reçu{d.source === 'Alpha Vantage' && d.id === 'XAG' ? ' (cours spot, pas celui de ton courtier)' : ''} : toutes les 2 h, seulement quand l'app est ouverte. Elle sonne une fois, puis tu peux la réactiver.
+      </Text>
+    </Carte>
+
+    <Carte titre="MES ALERTES">
+      {!liste.length ? <Vide texte="Aucune alerte pour cette valeur." /> : liste.map((a) => (
+        <View key={a.id} style={st.note}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Text style={[{ fontSize: 15, fontWeight: '700', color: a.sens === 'haut' ? C.hausse : C.baisse }, CHIFFRES]}>
+              {a.sens === 'haut' ? '▲ Au-dessus de ' : '▼ En dessous de '}{fmt(a.seuil)}
+            </Text>
+            <View style={[st.genre, a.active && { backgroundColor: '#2e2550' }]}>
+              <Text style={{ fontSize: 11, fontWeight: '700', color: a.active ? '#a78bfa' : C.texte2 }}>{a.active ? 'Active' : 'Déclenchée'}</Text>
+            </View>
+          </View>
+          {a.declenchee ? <Text style={{ color: C.texte2, fontSize: 12, marginTop: 4 }}>{a.active ? 'Dernier déclenchement' : 'Déclenchée'} le {dateHeure(a.declenchee.t)} à {fmt(a.declenchee.prix)}</Text> : <Text style={{ color: C.texte2, fontSize: 12, marginTop: 4 }}>créée le {dateHeure(a.creee)}</Text>}
+          <View style={{ flexDirection: 'row', gap: 18, marginTop: 8 }}>
+            {!a.active ? (
+              <Pressable hitSlop={8} onPress={() => onReactiver(a.id)}><Text style={{ color: C.texte, fontWeight: '600', fontSize: 13 }}>Réactiver</Text></Pressable>
+            ) : null}
+            {aSupprimer === a.id ? (<>
+              <Pressable hitSlop={8} onPress={() => { onSupprimerAlerte(a.id); setASupprimer(null); }}><Text style={{ color: C.baisse, fontWeight: '700', fontSize: 13 }}>Confirmer la suppression</Text></Pressable>
+              <Pressable hitSlop={8} onPress={() => setASupprimer(null)}><Text style={{ color: C.texte2, fontSize: 13 }}>Garder</Text></Pressable>
+            </>) : (
+              <Pressable hitSlop={8} onPress={() => setASupprimer(a.id)}><Text style={{ color: C.texte2, fontWeight: '600', fontSize: 13 }}>Supprimer</Text></Pressable>
+            )}
+          </View>
+        </View>
+      ))}
+    </Carte>
+  </>);
+}
 
 /* ---------- Notes ---------- */
 function Notes({ d, onNotes }: { d: DonneesFiche; onNotes: (n: Note[]) => void }) {
@@ -261,9 +344,10 @@ const st = StyleSheet.create({
   entete: { flexDirection: 'row', justifyContent: 'flex-end', paddingVertical: 12 },
   prix: { color: '#fff', fontSize: 36, fontWeight: '700', marginTop: 10, marginBottom: 6 },
   onglets: { flexDirection: 'row', alignSelf: 'center', backgroundColor: '#26272e', borderRadius: 999, padding: 5, marginTop: 14, gap: 4 },
-  onglet: { paddingVertical: 8, paddingHorizontal: 18, borderRadius: 999 },
+  onglet: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999 },
   puce: { paddingVertical: 6, paddingHorizontal: 14, borderRadius: 999, backgroundColor: '#2a2b32' },
   petit: { color: C.texte2, fontSize: 12, marginTop: 8, lineHeight: 17 },
+  champ: { backgroundColor: '#101014', color: C.texte, borderRadius: 12, padding: 12, fontSize: 17, borderWidth: 1, borderColor: 'transparent' },
   zone: { backgroundColor: '#101014', color: C.texte, borderRadius: 12, padding: 12, fontSize: 16, minHeight: 90, textAlignVertical: 'top' },
   note: { paddingVertical: 12, borderTopWidth: StyleSheet.hairlineWidth, borderColor: C.sep },
   genre: { backgroundColor: C.neutreFond, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3 },
