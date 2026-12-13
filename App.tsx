@@ -10,7 +10,12 @@ import { MiniCourbe, Pastille, tendanceDe } from './src/MiniCourbe';
 import { lireGroupe } from './src/twelveData';
 import { Fiche, type DonneesFiche, type Niveau } from './src/Fiche';
 import { creerAlerte, reactiver, supprimerAlerte, verifierAlertes, type Alerte, type Sens } from './src/alertes';
-import { demanderPermission, lirePermission, notifier, type EtatPermission } from './src/notifs';
+import { demanderPermission, lirePermission, notifier, synchroniserRappels, type EtatPermission } from './src/notifs';
+import { CALENDRIER } from './src/calendrier';
+import { EcranAgenda, ProchainsRendezVous, rebours, useMaintenant } from './src/Agenda';
+import { rappelsAVenir } from './src/rappels';
+import { finEvenement, instantEvenement, trierEvenements } from './src/core/agenda';
+import { dateLongueParis, heureParis } from './src/core/temps';
 import { montant, montantSigne, nombreFr, pourcentSigne } from './src/core/nombres';
 import { lireNombre } from './src/core/saisie';
 import { chargerEtat, ETAT_VIDE, sauverEtat, type Etat } from './src/etat';
@@ -41,10 +46,6 @@ const ASSETS: Asset[] = [
   { id: 'SU', n: 'Schneider Electric', s: 'SU.PAR · Paris · Alpha Vantage', seg: 'a', cur: '€' },
   { id: 'BYD', n: 'BYD', s: 'BYDDY · certificat américain · Alpha Vantage', seg: 'a', cur: '$' },
 ];
-const EVENTS: [string, string][] = [
-  ['G20 Miami', '2026-12-14T09:00+01:00'], ['BoE taux', '2026-12-17T13:00+01:00'], ['BCE taux', '2026-12-17T14:15+01:00'],
-  ['Emploi US', '2027-01-08T14:30+01:00'], ['CPI US', '2027-01-13T14:30+01:00'], ['Fed taux', '2027-01-27T20:00+01:00'],
-];
 const INTERVALLE = 2 * 60 * 60 * 1000; // une actualisation toutes les 2 h
 const hhmm = (t: number) => { const d = new Date(t); return `${d.getHours()}h${String(d.getMinutes()).padStart(2, '0')}`; };
 const quand = (t: number) => {
@@ -72,6 +73,7 @@ function Atelier() {
   const [form, setForm] = useState<Formulaire>(null);
   const [fiche, setFiche] = useState<string | null>(null);
   const [permission, setPermission] = useState<EtatPermission>('inconnue');
+  const [nbRappels, setNbRappels] = useState<number | null>(null);
   const enCours = useRef(false);
   const etatRef = useRef(etat);
   etatRef.current = etat;
@@ -80,6 +82,14 @@ function Atelier() {
   const maj = (f: (e: Etat) => Etat) => setEtat((e) => { const n = f(e); sauverEtat(n).catch(() => {}); return n; });
 
   useEffect(() => { lirePermission().then(setPermission).catch(() => {}); }, []);
+  // Agenda : calendrier officiel + rendez-vous ajoutés. Les rappels sont reprogrammés à chaque changement.
+  const evenements = useMemo(() => [...CALENDRIER, ...etat.agenda.perso], [etat.agenda.perso]);
+  useEffect(() => {
+    if (!charge) return;
+    synchroniserRappels(rappelsAVenir(evenements, etat.agenda.rappels, Date.now())).then(setNbRappels).catch(() => setNbRappels(null));
+  }, [charge, evenements, etat.agenda.rappels, permission]);
+  const maintenant = useMaintenant();
+  const prochain = trierEvenements(evenements).find((e) => finEvenement(e) > maintenant) ?? null;
   useEffect(() => {
     chargerEtat().then((e) => { setEtat(e); setDraft(e.cleTwelveData); setDraftAV(e.cleAlphaVantage); }).catch(() => {}).finally(() => setCharge(true));
   }, []);
@@ -249,7 +259,10 @@ function Atelier() {
       <LinearGradient colors={SEG[tab].c} style={st.hero}>
         <SafeAreaView edges={['top']}>
           <Text style={st.h1}>{SEG[tab].n}</Text>
-          <Text style={[st.big, CHIFFRES]}>{tab === 'h' ? (pl == null ? '—' : montantSigne(pl, 'USD')) : tab === 'g' ? 'Agenda' : `${list.length} valeurs`}</Text>
+          <Text style={[st.big, CHIFFRES]}>{tab === 'h' ? (pl == null ? '—' : montantSigne(pl, 'USD')) : tab === 'g' ? (prochain ? rebours(prochain, maintenant) : '—') : `${list.length} valeurs`}</Text>
+          {tab === 'g' && prochain && (
+            <Text style={st.sub}>{prochain.titre} · {dateLongueParis(instantEvenement(prochain))}{prochain.journeeEntiere ? '' : ` à ${heureParis(instantEvenement(prochain))} (Paris)`}</Text>
+          )}
           {tab === 'h' && (
             <Text style={st.sub}>
               {!etat.position ? 'Aucune position argent saisie' : argent?.px ? `Position argent · ${etat.position.unites} CFD · prix ${argent.px.source === 'manuel' ? 'manuel ' : ''}${nombreFr(argent.px.v, 3)} $ ${quand(argent.px.t)}` : 'Position argent · prix indisponible'}
@@ -289,10 +302,7 @@ function Atelier() {
             <Text style={st.note}>Le cours spot de l'argent peut différer de celui de ton courtier : pour le stop, c'est le prix du courtier qui compte.</Text>
           </Carte>
 
-          <Carte titre="PROCHAINS RENDEZ-VOUS">
-            {EVENTS.filter((e) => new Date(e[1]).getTime() > Date.now()).slice(0, 4).map((e) => (
-              <Ligne key={e[0] + e[1]} g={e[0]} d={new Date(e[1]).toLocaleDateString('fr-FR')} />))}
-          </Carte>
+          <ProchainsRendezVous evenements={evenements} onOuvrir={() => setTab('g')} />
         </>)}
 
         {(tab === 'a' || tab === 'm' || tab === 'c') && (
@@ -317,8 +327,14 @@ function Atelier() {
           </View>)}
         {tab === 'm' && <EcranMarge etat={etat} argent={argent} onCompte={() => setForm('compte')} onPaliers={() => setForm('paliers')} />}
 
-        {tab === 'g' && (<View style={ui.carte}>{EVENTS.map((e) => (
-          <Ligne key={e[0] + e[1]} g={e[0]} d={new Date(e[1]).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })} />))}</View>)}
+        {tab === 'g' && (
+          <EcranAgenda
+            evenements={evenements} choix={etat.agenda.rappels} permission={permission} nbRappels={nbRappels}
+            onRappel={(id, minutes) => maj((e) => ({ ...e, agenda: { ...e.agenda, rappels: { ...e.agenda.rappels, [id]: minutes } } }))}
+            onActiver={async () => setPermission(await demanderPermission().catch(() => 'refusee' as const))}
+            onAjouter={(ev) => maj((e) => ({ ...e, agenda: { ...e.agenda, perso: [...e.agenda.perso, ev] } }))}
+            onSupprimer={(id) => maj((e) => ({ ...e, agenda: { ...e.agenda, perso: e.agenda.perso.filter((x) => x.id !== id) } }))}
+          />)}
         <Text style={st.note}>Ce n'est pas un conseil financier. Calculs indicatifs, à confirmer chez ton courtier.</Text>
       </ScrollView>
 
