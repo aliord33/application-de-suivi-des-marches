@@ -6,6 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PALIERS_PAR_DEFAUT, type PaliersCourtier } from './core/calculs';
 import type { CompteurAV } from './alphaVantage';
 import type { Point } from './historique';
+import type { Note } from './notes';
 
 /** Prix, heure de réception (ms), variation du jour en % et jour de cotation si la source les donne. */
 export type Px = { v: number; t: number; pct?: number; jour?: string; veille?: number };
@@ -43,6 +44,8 @@ export interface Etat {
   position: PositionArgent | null;
   compte: Compte | null;
   paliers: PaliersCourtier;
+  /** Notes personnelles par valeur (thèse, invalidation, notes). */
+  notes: Record<string, Note[]>;
 }
 
 export const ETAT_VIDE: Etat = {
@@ -58,6 +61,7 @@ export const ETAT_VIDE: Etat = {
   position: null,
   compte: null,
   paliers: PALIERS_PAR_DEFAUT,
+  notes: {},
 };
 
 const CLE = 'am.etat';
