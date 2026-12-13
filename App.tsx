@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text as RNText, TextProps, ScrollView, Pressable, TextInput, StyleSheet } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AppState, View, Text as RNText, TextProps, ScrollView, Pressable, TextInput, StyleSheet } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { LinearGradient } from 'expo-linear-gradient';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -34,6 +34,9 @@ const EVENTS: [string, string][] = [
 ];
 // Thème sombre unique: fond #0c0c0f, cartes #1b1c21, texte #f4f4f6, secondaire #9b9eab.
 const Text = (p: TextProps) => <RNText {...p} style={[{ color: '#f4f4f6' }, p.style]} />;
+const INTERVALLE = 2 * 60 * 60 * 1000; // 2 h
+type Px = { v: number; t: number };
+const hhmm = (t: number) => { const d = new Date(t); return `${d.getHours()}h${String(d.getMinutes()).padStart(2, '0')}`; };
 const fmt = (v: number | null | undefined, d = 2) => v == null ? '—' : v.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 export default function App() {
@@ -42,29 +45,68 @@ export default function App() {
 
 function Atelier() {
   const [tab, setTab] = useState<Seg>('h');
-  const [px, setPx] = useState<Record<string, number>>({});
+  // Prix stockés avec leur heure de mise à jour : on n'affiche jamais un prix sans son heure.
+  const [px, setPx] = useState<Record<string, Px>>({});
+  const [last, setLast] = useState(0); // fin de la dernière actualisation complète
+  const [etat, setEtat] = useState('');
+  const [charge, setCharge] = useState(false);
+  const enCours = useRef(false);
+  const lastRef = useRef(0); // lu par la vérification : évite un cycle en double juste après la fin d'un cycle
   const [key, setKey] = useState('');
   const [draft, setDraft] = useState('');
   const [acc, setAcc] = useState({ val: 109.22, ref: 42.85, mar: 35.06, qty: 8, entry: 42.655 });
-  useEffect(() => { AsyncStorage.getItem('am.key').then(k => { if (k) { setKey(k); setDraft(k); } }); }, []);
+  useEffect(() => {
+    AsyncStorage.multiGet(['am.key', 'am.px', 'am.last']).then(([[, k], [, p], [, l]]) => {
+      if (k) { setKey(k); setDraft(k); }
+      if (p) setPx(JSON.parse(p));
+      if (l) { setLast(Number(l)); lastRef.current = Number(l); }
+    }).finally(() => setCharge(true));
+  }, []);
   const saveKey = () => { const k = draft.trim(); setKey(k); AsyncStorage.setItem('am.key', k); };
-  // Prix: API REST Twelve Data avec TA clé (saisie dans l'app, jamais dans le code). 3 symboles par appel, 8 crédits/min max.
+  // Prix : API REST Twelve Data avec TA clé (saisie dans l'app, jamais dans le code).
+  // Une actualisation toutes les 2 h : 3 symboles par appel, 30 s entre deux appels.
   const refresh = async () => {
-    if (!key) return;
+    if (!key || enCours.current) return;
+    enCours.current = true;
     const list = ASSETS.filter(a => a.td);
+    let erreurs = 0;
     for (let i = 0; i < list.length; i += 3) {
       const g = list.slice(i, i + 3);
+      setEtat(`Actualisation… ${Math.min(i + 3, list.length)}/${list.length}`);
       try {
         const r = await fetch(`https://api.twelvedata.com/price?symbol=${g.map(a => a.td).join(',')}&apikey=${key}`);
         const j = await r.json();
-        setPx(p => { const n = { ...p }; g.forEach(a => { const o = g.length === 1 ? j : j[a.td!]; if (o?.price) n[a.id] = parseFloat(o.price); }); return n; });
-      } catch {}
+        const t = Date.now();
+        setPx(p => {
+          const n = { ...p };
+          g.forEach(a => {
+            const o = g.length === 1 ? j : j[a.td!];
+            if (o?.price) n[a.id] = { v: parseFloat(o.price), t };
+            else erreurs++;
+          });
+          AsyncStorage.setItem('am.px', JSON.stringify(n));
+          return n;
+        });
+      } catch { erreurs += g.length; }
       if (i + 3 < list.length) await new Promise(r => setTimeout(r, 30000));
     }
+    const fin = Date.now();
+    lastRef.current = fin; setLast(fin); AsyncStorage.setItem('am.last', String(fin));
+    setEtat(erreurs ? `${erreurs} prix non reçus (quota ou clé ?)` : '');
+    enCours.current = false;
   };
-  useEffect(() => { refresh(); const t = setInterval(refresh, 180000); return () => clearInterval(t); }, [key]);
-  const price = (a: Asset) => px[a.id] ?? a.base;
-  const silver = ASSETS[0], pl = ((price(silver) ?? 0) - acc.entry) * acc.qty;
+  // Vérifie chaque minute (sans appel réseau) si 2 h sont passées, et au retour dans l'app.
+  useEffect(() => {
+    if (!charge || !key) return;
+    const verifier = () => { if (Date.now() - lastRef.current >= INTERVALLE) refresh(); };
+    verifier();
+    const t = setInterval(verifier, 60000);
+    const sub = AppState.addEventListener('change', st => { if (st === 'active') verifier(); });
+    return () => { clearInterval(t); sub.remove(); };
+  }, [charge, key]);
+  const price = (a: Asset) => px[a.id]?.v ?? null;
+  const heure = (a: Asset) => px[a.id] ? hhmm(px[a.id].t) : null;
+  const silver = ASSETS[0], sp = price(silver), pl = sp == null ? null : (sp - acc.entry) * acc.qty;
   const liq = (t: number) => acc.ref - (acc.val - t * acc.mar) / acc.qty;
   const grad = SEG[tab].c;
   const list = useMemo(() => ASSETS.filter(a => a.seg === tab), [tab]);
@@ -74,8 +116,8 @@ function Atelier() {
       <LinearGradient colors={grad} style={s.hero}>
         <SafeAreaView edges={['top']}>
           <Text style={s.h1}>{SEG[tab].n}</Text>
-          <Text style={s.big}>{tab === 'h' ? `${pl >= 0 ? '+' : ''}${fmt(pl)} $` : tab === 'g' ? 'Agenda' : `${list.length} valeurs`}</Text>
-          {tab === 'h' && <Text style={s.sub}>Position argent · {acc.qty} CFD · entrée {fmt(acc.entry, 3)} $</Text>}
+          <Text style={s.big}>{tab === 'h' ? (pl == null ? '—' : `${pl >= 0 ? '+' : ''}${fmt(pl)} $`) : tab === 'g' ? 'Agenda' : `${list.length} valeurs`}</Text>
+          {tab === 'h' && <Text style={s.sub}>Position argent · {acc.qty} CFD · entrée {fmt(acc.entry, 3)} ${pl == null ? ' · prix indisponible' : ''}</Text>}
         </SafeAreaView>
       </LinearGradient>
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 120, gap: 14 }}>
@@ -86,7 +128,8 @@ function Atelier() {
             <Text style={s.note}>À confirmer chez le courtier.</Text></View>
           <View style={s.card}><Text style={s.t}>CLÉ TWELVE DATA (prix en direct)</Text>
             <TextInput style={s.in} value={draft} onChangeText={setDraft} placeholder="colle ta clé API" placeholderTextColor="#9b9eab" autoCapitalize="none" autoCorrect={false} secureTextEntry />
-            <Pressable onPress={saveKey} style={s.btn}><Text style={{ color: '#14151a', fontWeight: '700' }}>Enregistrer la clé</Text></Pressable></View>
+            <Pressable onPress={saveKey} style={s.btn}><Text style={{ color: '#14151a', fontWeight: '700' }}>Enregistrer la clé</Text></Pressable>
+            <Text style={s.note}>{etat || (last ? `Dernière actualisation à ${hhmm(last)} · prochaine vers ${hhmm(last + INTERVALLE)} (app ouverte)` : 'Actualisation toutes les 2 h')}</Text></View>
           <View style={s.card}><Text style={s.t}>PROCHAINS RENDEZ-VOUS</Text>
             {EVENTS.filter(e => new Date(e[1]).getTime() > Date.now()).slice(0, 4).map(e => (
               <View key={e[0] + e[1]} style={s.kv}><Text>{e[0]}</Text><Text style={s.mute}>{new Date(e[1]).toLocaleDateString('fr-FR')}</Text></View>))}</View>
@@ -94,7 +137,9 @@ function Atelier() {
         {(tab === 'a' || tab === 'm' || tab === 'c') && (
           <View style={s.card}>{list.map(a => (
             <View key={a.id} style={s.row}><View style={{ flex: 1 }}><Text style={s.b}>{a.n}</Text><Text style={s.mute}>{a.s}</Text></View>
-              <Text style={s.b}>{price(a) == null ? '—' : `${fmt(price(a), (price(a) ?? 0) > 1000 ? 0 : 2)} ${a.cur}`}</Text></View>))}</View>)}
+              <View style={{ alignItems: 'flex-end' }}>
+                <Text style={s.b}>{price(a) == null ? '—' : `${fmt(price(a), (price(a) ?? 0) > 1000 ? 0 : 2)} ${a.cur}`}</Text>
+                <Text style={s.mute}>{heure(a) ? `à ${heure(a)}` : 'indisponible'}</Text></View></View>))}</View>)}
         {tab === 'g' && (<View style={s.card}>{EVENTS.map(e => (
           <View key={e[0] + e[1]} style={s.kv}><Text>{e[0]}</Text><Text style={s.mute}>{new Date(e[1]).toLocaleString('fr-FR')}</Text></View>))}</View>)}
         <Text style={s.note}>Ce n'est pas un conseil financier.</Text>
