@@ -3,7 +3,8 @@
  * emploi et inflation US (mots-clés dans le titre). Le reste de l'agenda est ignoré aussitôt.
  */
 import { instantEvenement, type Categorie, type Evenement } from './core/agenda';
-import { cleJourParis, heureMurale } from './core/temps';
+import { cleJourParis, heureMurale, heureParis } from './core/temps';
+import { ouvertures, sessionDe, SESSIONS_APP, type SuiviSession } from './sessions';
 
 export type EvenementExterne = { id: string; titre: string; debut: number; journee: boolean };
 export type Candidat = { ext: EvenementExterne; categorie: Categorie; deja: boolean };
@@ -45,4 +46,21 @@ export function versEvenement(c: Candidat): Evenement {
     journeeEntiere: c.ext.journee,
     rappelMinutes: c.ext.journee ? null : 30,
   };
+}
+
+export type CandidatSession = { id: string; nom: string; nombre: number; heureCalendrier: string; heureApp: string | null; deja: boolean };
+
+/** Rendez-vous « Ouverture … » regroupés par place : on active le suivi au lieu de copier chaque date. */
+export function candidatsSessions(externes: EvenementExterne[], suivi: Record<string, SuiviSession>, maintenant: number): CandidatSession[] {
+  const parPlace = new Map<string, EvenementExterne[]>();
+  for (const e of externes) {
+    const id = sessionDe(e.titre);
+    if (!id || e.debut <= maintenant) continue;
+    parPlace.set(id, [...(parPlace.get(id) ?? []), e]);
+  }
+  return SESSIONS_APP.filter((s) => parPlace.has(s.id)).map((s) => {
+    const evs = parPlace.get(s.id)!.sort((a, b) => a.debut - b.debut);
+    const app = ouvertures([s.id], maintenant, 7)[0];
+    return { id: s.id, nom: s.nom, nombre: evs.length, heureCalendrier: heureParis(evs[0].debut), heureApp: app ? heureParis(app.instant) : null, deja: !!suivi[s.id]?.active };
+  });
 }

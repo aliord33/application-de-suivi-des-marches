@@ -13,7 +13,8 @@ import { creerAlerte, reactiver, supprimerAlerte, verifierAlertes, type Alerte, 
 import { demanderPermission, lirePermission, notifier, synchroniserRappels, type EtatPermission } from './src/notifs';
 import { CALENDRIER } from './src/calendrier';
 import { EcranAgenda, ProchainsRendezVous, rebours, useMaintenant } from './src/Agenda';
-import { rappelsAVenir } from './src/rappels';
+import { fusionnerRappels, rappelsAVenir } from './src/rappels';
+import { rappelsSessions } from './src/sessions';
 import { finEvenement, instantEvenement, trierEvenements } from './src/core/agenda';
 import { dateLongueParis, heureParis } from './src/core/temps';
 import { montant, montantSigne, nombreFr, pourcentSigne } from './src/core/nombres';
@@ -86,8 +87,9 @@ function Atelier() {
   const evenements = useMemo(() => [...CALENDRIER, ...etat.agenda.perso], [etat.agenda.perso]);
   useEffect(() => {
     if (!charge) return;
-    synchroniserRappels(rappelsAVenir(evenements, etat.agenda.rappels, Date.now())).then(setNbRappels).catch(() => setNbRappels(null));
-  }, [charge, evenements, etat.agenda.rappels, permission]);
+    const t = Date.now();
+    synchroniserRappels(fusionnerRappels(rappelsAVenir(evenements, etat.agenda.rappels, t), rappelsSessions(etat.agenda.sessions, t))).then(setNbRappels).catch(() => setNbRappels(null));
+  }, [charge, evenements, etat.agenda.rappels, etat.agenda.sessions, permission]);
   const maintenant = useMaintenant();
   const prochain = trierEvenements(evenements).find((e) => finEvenement(e) > maintenant) ?? null;
   useEffect(() => {
@@ -329,12 +331,13 @@ function Atelier() {
 
         {tab === 'g' && (
           <EcranAgenda
-            evenements={evenements} choix={etat.agenda.rappels} permission={permission} nbRappels={nbRappels}
+            evenements={evenements} choix={etat.agenda.rappels} sessions={etat.agenda.sessions} permission={permission} nbRappels={nbRappels}
+            onSession={(id, suivi) => maj((e) => ({ ...e, agenda: { ...e.agenda, sessions: { ...e.agenda.sessions, [id]: suivi } } }))}
             onRappel={(id, minutes) => maj((e) => ({ ...e, agenda: { ...e.agenda, rappels: { ...e.agenda.rappels, [id]: minutes } } }))}
             onActiver={async () => setPermission(await demanderPermission().catch(() => 'refusee' as const))}
             onAjouter={(ev) => maj((e) => ({ ...e, agenda: { ...e.agenda, perso: [...e.agenda.perso, ev] } }))}
             onSupprimer={(id) => maj((e) => ({ ...e, agenda: { ...e.agenda, perso: e.agenda.perso.filter((x) => x.id !== id) } }))}
-            onImporter={(liste) => maj((e) => ({ ...e, agenda: { ...e.agenda, perso: [...e.agenda.perso.filter((x) => !liste.some((n) => n.id === x.id)), ...liste] } }))}
+            onImporter={(liste, places) => maj((e) => ({ ...e, agenda: { ...e.agenda, perso: [...e.agenda.perso.filter((x) => !liste.some((n) => n.id === x.id)), ...liste], sessions: { ...e.agenda.sessions, ...Object.fromEntries(places.map((id) => [id, { active: true, rappel: 15 }])) } } }))}
           />)}
         <Text style={st.note}>Ce n'est pas un conseil financier. Calculs indicatifs, à confirmer chez ton courtier.</Text>
       </ScrollView>
