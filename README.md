@@ -1,0 +1,15 @@
+# Atelier marchés (Expo / React Native) — NON TESTÉ
+
+Squelette de l'app native iOS. Écrit sans exécution: le premier travail de Claude Code est de le lancer et corriger.
+
+## Lancer
+npm install && npx expo start   (scanner le QR avec Expo Go sur iPhone)
+
+## Contenu
+- Thème sombre unique (voir section 18 du cahier des charges). 5 segments en dégradé (Accueil, Actions, Matières, Cryptos, Agenda), liste de valeurs, marge Revolut (paliers 80/60/50 %), agenda.
+- Prix en direct: API REST Twelve Data, clé saisie dans l'app (stockée localement, jamais dans le code). 3 symboles / 30 s (limite 8 crédits/min).
+
+## À faire (pour Claude Code)
+1. Lancer, corriger les erreurs. 2. Argent, Schneider, BYD via Alpha Vantage (API REST + clé). 3. Mini-courbes, pastilles %, fiche détail, notes, alertes (expo-notifications). 4. Écran marge éditable. 5. Rappels agenda. 6. Persistance AsyncStorage de tout l'état.
+Une version publiable sur l'App Store demande un compte Apple Developer et un build EAS (cloud).
+Ce n'est pas un conseil financier.
