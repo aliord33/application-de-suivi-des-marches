@@ -2,7 +2,7 @@
  * Écran Agenda : annonces en heure de Paris, compte à rebours et rappels (notifications programmées).
  */
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { finEvenement, instantEvenement, LIBELLE_CATEGORIE, trierEvenements, type Categorie, type Evenement } from './core/agenda';
 import { compteARebours, dateCourteParis, debutJourParis, heureParis } from './core/temps';
 import { delaiRappel, lireDateHeure, moisParis, rappelSuivant } from './rappels';
@@ -145,7 +145,7 @@ export function EcranAgenda({ evenements, choix, sessions, permission, nbRappels
   </>);
 }
 
-type EtatImport = { etape: 'lecture' } | { etape: 'refuse' } | { etape: 'indisponible' } | { etape: 'erreur' } | { etape: 'liste'; candidats: Candidat[]; places: CandidatSession[]; lus: number };
+type EtatImport = { etape: 'lecture' } | { etape: 'refuse'; detail: string } | { etape: 'indisponible'; detail: string } | { etape: 'erreur'; detail: string } | { etape: 'liste'; candidats: Candidat[]; places: CandidatSession[]; lus: number; calendriers: number };
 
 /** Carte des ouvertures de marché suivies : prochaine ouverture en heure de Paris, rappel réglable. */
 function Ouvertures({ sessions, maintenant, onSession }: { sessions: Record<string, SuiviSession>; maintenant: number; onSession: (id: string, s: SuiviSession) => void }) {
@@ -185,12 +185,13 @@ function FormImport({ visible, existants, sessions, onFermer, onValider }: { vis
     setEtat({ etape: 'lecture' });
     const maintenant = Date.now();
     lireCalendrierIphone(new Date(maintenant), new Date(2028, 0, 1)).then((r) => {
-      if (!r.ok) { setEtat({ etape: r.raison }); return; }
+      if (!r.ok) { setEtat({ etape: r.raison, detail: r.detail }); return; }
       const candidats = candidatsImport(r.evenements, existants, maintenant);
       const places = candidatsSessions(r.evenements, sessions, maintenant);
       setCoches(new Set([...candidats.filter((c) => !c.deja).map((c) => c.ext.id), ...places.filter((p) => !p.deja).map((p) => `session:${p.id}`)]));
-      setEtat({ etape: 'liste', candidats, places, lus: r.evenements.length });
-    }).catch(() => setEtat({ etape: 'erreur' }));
+      setEtat({ etape: 'liste', candidats, places, lus: r.evenements.length, calendriers: r.calendriers });
+    }).catch((e) => setEtat({ etape: 'erreur', detail: String(e) }));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
   const choisis = etat.etape === 'liste' ? etat.candidats.filter((c) => !c.deja && coches.has(c.ext.id)) : [];
   const placesChoisies = etat.etape === 'liste' ? etat.places.filter((p) => !p.deja && coches.has(`session:${p.id}`)).map((p) => p.id) : [];
@@ -199,12 +200,19 @@ function FormImport({ visible, existants, sessions, onFermer, onValider }: { vis
   return (
     <Feuille visible={visible} titre="Importer du Calendrier" onFermer={onFermer}>
       {etat.etape === 'lecture' ? <View style={{ alignItems: 'center', gap: 10, paddingVertical: 20 }}><ActivityIndicator color={C.texte} /><Text style={{ color: C.texte2 }}>Lecture du Calendrier…</Text></View>
-        : etat.etape === 'refuse' ? <Text style={{ color: C.alerte, lineHeight: 20 }}>Accès au Calendrier refusé. Pour l'autoriser : Réglages › Expo Go › Calendriers › Accès complet, puis réessaie.</Text>
-        : etat.etape === 'indisponible' ? <Text style={{ color: C.texte2, lineHeight: 20 }}>Le Calendrier n'est lisible que sur l'iPhone.</Text>
-        : etat.etape === 'erreur' ? <Text style={{ color: C.baisse, lineHeight: 20 }}>Lecture du Calendrier impossible. Réessaie plus tard.</Text>
+        : etat.etape === 'refuse' ? (<>
+          <Text style={{ color: C.alerte, lineHeight: 20 }}>Accès au Calendrier refusé ({etat.detail}).</Text>
+          <Text style={{ lineHeight: 20 }}>Dans Réglages › Expo Go › Calendriers, choisis « Accès complet » (pas « Ajouter des événements seulement »), puis reviens ici et réessaie.</Text>
+          <Bouton libelle="Ouvrir les Réglages d'Expo Go" onPress={() => Linking.openSettings().catch(() => {})} />
+        </>)
+        : etat.etape === 'indisponible' ? <Text style={{ color: C.texte2, lineHeight: 20 }}>Le Calendrier n'est lisible que sur l'iPhone ({etat.detail}).</Text>
+        : etat.etape === 'erreur' ? (<>
+          <Text style={{ color: C.baisse, lineHeight: 20 }}>Lecture du Calendrier impossible.</Text>
+          <Text style={{ color: C.texte2, fontSize: 13, lineHeight: 19 }}>Détail à me transmettre : {etat.detail}</Text>
+        </>)
         : (<>
           <Text style={{ color: C.texte2, fontSize: 13, lineHeight: 19 }}>
-            {etat.lus} rendez-vous lus jusqu'à fin 2027. Seuls les « Ouverture … » (Wall Street, Tokyo, Asie, Londres, Paris) et les annonces emploi et inflation US sont proposés ; le reste de ton agenda n'est pas gardé.
+            {etat.lus} rendez-vous lus dans {etat.calendriers} calendrier{etat.calendriers > 1 ? 's' : ''} jusqu'à fin 2027. Seuls les « Ouverture … » (Wall Street, Tokyo, Asie, Londres, Paris) et les annonces emploi et inflation US sont proposés ; le reste de ton agenda n'est pas gardé.
           </Text>
           {etat.places.length ? (<>
             <Text style={st.mois}>Ouvertures des marchés</Text>
