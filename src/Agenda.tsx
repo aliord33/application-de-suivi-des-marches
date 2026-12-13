@@ -1,0 +1,184 @@
+/**
+ * Écran Agenda : annonces en heure de Paris, compte à rebours et rappels (notifications programmées).
+ */
+import React, { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { finEvenement, instantEvenement, LIBELLE_CATEGORIE, trierEvenements, type Categorie, type Evenement } from './core/agenda';
+import { compteARebours, dateCourteParis, debutJourParis, heureParis } from './core/temps';
+import { delaiRappel, lireDateHeure, moisParis, rappelSuivant } from './rappels';
+import { SOURCES_CALENDRIER } from './calendrier';
+import type { EtatPermission } from './notifs';
+import { Bouton, C, Carte, Champ, CHIFFRES, Feuille, Text, Vide } from './ui';
+
+export const COULEUR_CATEGORIE: Record<Categorie, string> = {
+  fed: '#60a5fa', bce: '#fbbf24', boe: '#f472b6', boj: '#f87171', emploi_us: '#34d399', inflation_us: '#a78bfa', g20: '#9b9eab', autre: '#c9cbd4',
+};
+
+/** Heure courante, rafraîchie chaque minute (comptes à rebours). */
+export function useMaintenant() {
+  const [t, setT] = useState(Date.now());
+  useEffect(() => { const i = setInterval(() => setT(Date.now()), 60_000); return () => clearInterval(i); }, []);
+  return t;
+}
+
+/** Compte à rebours ; en jours calendaires (Paris) pour un événement sur la journée. */
+export function rebours(e: Evenement, maintenant: number): string {
+  const debut = instantEvenement(e);
+  if (debut <= maintenant) return 'en cours';
+  if (!e.journeeEntiere) return compteARebours(debut, maintenant);
+  const n = Math.round((debutJourParis(debut) - debutJourParis(maintenant)) / 86_400_000);
+  return n <= 1 ? 'demain' : `dans ${n} j`;
+}
+
+const horaire = (e: Evenement) => (e.journeeEntiere ? (e.duree && e.duree > 1 ? `${e.duree} jours` : 'journée') : `${e.heureApprox ? 'vers ' : ''}${heureParis(instantEvenement(e))}`);
+
+function Puce({ c }: { c: Categorie }) {
+  return (
+    <View style={[st.puce, { borderColor: COULEUR_CATEGORIE[c] }]}>
+      <Text style={{ color: COULEUR_CATEGORIE[c], fontSize: 11, fontWeight: '700' }}>{LIBELLE_CATEGORIE[c]}</Text>
+    </View>
+  );
+}
+
+/** Carte de l'Accueil : 4 prochains rendez-vous. */
+export function ProchainsRendezVous({ evenements, onOuvrir }: { evenements: Evenement[]; onOuvrir: () => void }) {
+  const maintenant = useMaintenant();
+  const liste = trierEvenements(evenements).filter((e) => finEvenement(e) > maintenant).slice(0, 4);
+  return (
+    <Carte titre="PROCHAINS RENDEZ-VOUS" action={{ libelle: 'Agenda', onPress: onOuvrir }}>
+      {!liste.length ? <Vide texte="Aucun rendez-vous à venir." /> : liste.map((e) => (
+        <Pressable key={e.id} onPress={onOuvrir} style={st.ligne}>
+          <View style={{ flex: 1, gap: 3 }}>
+            <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}><Puce c={e.categorie} /><Text style={{ fontWeight: '600', flexShrink: 1 }} numberOfLines={1}>{e.titre}</Text></View>
+            <Text style={{ color: C.texte2, fontSize: 12 }}>{rebours(e, maintenant)}</Text>
+          </View>
+          <View style={{ alignItems: 'flex-end' }}>
+            <Text style={[{ fontWeight: '700' }, CHIFFRES]}>{horaire(e)}</Text>
+            <Text style={{ color: C.texte2, fontSize: 12 }}>{dateCourteParis(instantEvenement(e))}</Text>
+          </View>
+        </Pressable>
+      ))}
+      <Text style={{ color: C.texte2, fontSize: 12, marginTop: 8 }}>Heures de Paris.</Text>
+    </Carte>
+  );
+}
+
+export function EcranAgenda({ evenements, choix, permission, nbRappels, onRappel, onActiver, onAjouter, onSupprimer }: {
+  evenements: Evenement[]; choix: Record<string, number | null>; permission: EtatPermission; nbRappels: number | null;
+  onRappel: (id: string, minutes: number | null) => void; onActiver: () => void; onAjouter: (e: Evenement) => void; onSupprimer: (id: string) => void;
+}) {
+  const maintenant = useMaintenant();
+  const [form, setForm] = useState(false);
+  const [aSupprimer, setASupprimer] = useState<string | null>(null);
+  const liste = trierEvenements(evenements).filter((e) => finEvenement(e) > maintenant);
+  const groupes: { mois: string; evs: Evenement[] }[] = [];
+  for (const e of liste) {
+    const m = moisParis(instantEvenement(e));
+    if (groupes[groupes.length - 1]?.mois !== m) groupes.push({ mois: m, evs: [] });
+    groupes[groupes.length - 1].evs.push(e);
+  }
+  return (<>
+    <Carte titre="RAPPELS">
+      {permission === 'accordee' ? (
+        <Text style={{ fontSize: 14, lineHeight: 20 }}>{nbRappels ?? 0} rappel{(nbRappels ?? 0) > 1 ? 's' : ''} programmé{(nbRappels ?? 0) > 1 ? 's' : ''} sur le téléphone. Ils sonnent même app fermée.</Text>
+      ) : permission === 'refusee' ? (
+        <Text style={{ fontSize: 14, lineHeight: 20, color: C.alerte }}>Notifications refusées : active-les dans Réglages › Expo Go › Notifications pour recevoir les rappels.</Text>
+      ) : (<>
+        <Text style={{ fontSize: 14, lineHeight: 20 }}>Autorise les notifications pour être prévenu avant chaque annonce.</Text>
+        <Bouton libelle="Activer les rappels" onPress={onActiver} />
+      </>)}
+      <Text style={st.petit}>Touche le délai d'une annonce pour le changer : 15 min, 30 min, 1 h ou aucun.</Text>
+    </Carte>
+
+    {groupes.map((g) => (
+      <View key={g.mois} style={{ gap: 8 }}>
+        <Text style={st.mois}>{g.mois}</Text>
+        <View style={st.carte}>
+          {g.evs.map((e, i) => {
+            const debut = instantEvenement(e);
+            const delai = delaiRappel(e, choix);
+            const proche = debut - maintenant < 7 * 24 * 3600_000;
+            return (
+              <View key={e.id} style={[st.ev, i === 0 && { borderTopWidth: 0 }]}>
+                <View style={{ width: 62 }}>
+                  <Text style={{ color: C.texte2, fontSize: 12 }}>{dateCourteParis(debut).split(' ')[0]}</Text>
+                  <Text style={[{ fontSize: 20, fontWeight: '700' }, CHIFFRES]}>{dateCourteParis(debut).split(' ')[1]}</Text>
+                </View>
+                <View style={{ flex: 1, gap: 4 }}>
+                  <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}><Puce c={e.categorie} /><Text style={[{ fontWeight: '700' }, CHIFFRES]}>{horaire(e)}</Text></View>
+                  <Text style={{ fontSize: 15, fontWeight: '600' }}>{e.titre}{e.lieu ? ` · ${e.lieu}` : ''}</Text>
+                  {e.note ? <Text style={{ color: C.texte2, fontSize: 12 }}>{e.note}</Text> : null}
+                  {proche ? <Text style={{ color: C.texte, fontSize: 12, fontWeight: '600' }}>{rebours(e, maintenant)}</Text> : null}
+                  <View style={{ flexDirection: 'row', gap: 14, marginTop: 2, alignItems: 'center' }}>
+                    {!e.journeeEntiere ? (
+                      <Pressable hitSlop={8} onPress={() => onRappel(e.id, rappelSuivant(delai))} style={[st.rappel, delai != null && { backgroundColor: '#2e2550' }]}>
+                        <Text style={{ fontSize: 12, fontWeight: '700', color: delai != null ? '#a78bfa' : C.texte2 }}>{delai == null ? 'Pas de rappel' : `Rappel ${delai >= 60 ? '1 h' : `${delai} min`} avant`}</Text>
+                      </Pressable>
+                    ) : null}
+                    {e.id.startsWith('perso-') ? (aSupprimer === e.id ? (<>
+                      <Pressable hitSlop={8} onPress={() => { onSupprimer(e.id); setASupprimer(null); }}><Text style={{ color: C.baisse, fontWeight: '700', fontSize: 12 }}>Confirmer</Text></Pressable>
+                      <Pressable hitSlop={8} onPress={() => setASupprimer(null)}><Text style={{ color: C.texte2, fontSize: 12 }}>Garder</Text></Pressable>
+                    </>) : (
+                      <Pressable hitSlop={8} onPress={() => setASupprimer(e.id)}><Text style={{ color: C.texte2, fontWeight: '600', fontSize: 12 }}>Supprimer</Text></Pressable>
+                    )) : null}
+                  </View>
+                </View>
+              </View>
+            );
+          })}
+        </View>
+      </View>
+    ))}
+
+    <Bouton libelle="Ajouter un rendez-vous" onPress={() => setForm(true)} />
+    <Text style={st.petit}>{SOURCES_CALENDRIER} Heures affichées en heure de Paris, changements d'heure compris.</Text>
+    <FormRendezVous visible={form} onFermer={() => setForm(false)} onValider={(e) => { onAjouter(e); setForm(false); }} />
+  </>);
+}
+
+const CATEGORIES_PERSO: Categorie[] = ['emploi_us', 'inflation_us', 'fed', 'bce', 'autre'];
+
+function FormRendezVous({ visible, onFermer, onValider }: { visible: boolean; onFermer: () => void; onValider: (e: Evenement) => void }) {
+  const [titre, setTitre] = useState('');
+  const [date, setDate] = useState('');
+  const [heure, setHeure] = useState('');
+  const [cat, setCat] = useState<Categorie>('emploi_us');
+  const [essai, setEssai] = useState(false);
+  useEffect(() => { if (visible) { setTitre(LIBELLE_CATEGORIE.emploi_us); setDate(''); setHeure(''); setEssai(false); setCat('emploi_us'); } }, [visible]);
+  const lu = lireDateHeure(date, heure, Date.now());
+  const erreurTitre = titre.trim() ? null : 'Donne un titre.';
+  const valider = () => {
+    setEssai(true);
+    if (erreurTitre || !lu.ok) return;
+    onValider({
+      id: `perso-${Date.now().toString(36)}`, titre: titre.trim().slice(0, 80), categorie: cat, zone: 'Europe/Paris', local: lu.local,
+      journeeEntiere: lu.journee, rappelMinutes: lu.journee ? null : 30,
+    });
+  };
+  return (
+    <Feuille visible={visible} titre="Nouveau rendez-vous" onFermer={onFermer}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        {CATEGORIES_PERSO.map((c) => (
+          <Pressable key={c} onPress={() => { setCat(c); if (!titre || CATEGORIES_PERSO.some((x) => titre === LIBELLE_CATEGORIE[x])) setTitre(LIBELLE_CATEGORIE[c]); }} style={[st.choix, cat === c && { backgroundColor: '#fff' }]}>
+            <Text style={{ fontWeight: '700', fontSize: 13, color: cat === c ? '#14151a' : C.texte }}>{LIBELLE_CATEGORIE[c]}</Text>
+          </Pressable>
+        ))}
+      </View>
+      <Champ libelle="Titre" valeur={titre} onChange={setTitre} indication="ex. Emploi US (février)" erreur={essai ? erreurTitre : null} texte />
+      <Champ libelle="Date (JJ/MM/AAAA)" valeur={date} onChange={setDate} indication="05/02/2027" erreur={essai && !lu.ok && !/Heure/.test(lu.erreur) ? lu.erreur : null} />
+      <Champ libelle="Heure de Paris (facultatif)" valeur={heure} onChange={setHeure} indication="14:30" aide="Vide = toute la journée, sans rappel. Emploi et inflation US : 14h30 à Paris en général (13h30 pendant les semaines de décalage)." erreur={essai && !lu.ok && /Heure/.test(lu.erreur) ? lu.erreur : null} />
+      <Bouton libelle="Ajouter" onPress={valider} />
+    </Feuille>
+  );
+}
+
+const st = StyleSheet.create({
+  ligne: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderTopWidth: StyleSheet.hairlineWidth, borderColor: C.sep, gap: 12 },
+  puce: { borderWidth: 1, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 1 },
+  petit: { color: C.texte2, fontSize: 12, marginTop: 8, lineHeight: 17 },
+  mois: { color: C.texte2, fontSize: 13, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1, marginTop: 6, marginLeft: 4 },
+  carte: { backgroundColor: C.carte, borderRadius: 20, paddingHorizontal: 16 },
+  ev: { flexDirection: 'row', paddingVertical: 14, borderTopWidth: StyleSheet.hairlineWidth, borderColor: C.sep, gap: 10 },
+  rappel: { backgroundColor: '#2a2b32', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  choix: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: 999, backgroundColor: '#2a2b32' },
+});

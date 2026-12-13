@@ -65,7 +65,7 @@ export function Feuille({ visible, titre, onFermer, children }: { visible: boole
   );
 }
 
-export function Champ({ libelle, valeur, onChange, indication, erreur, aide }: { libelle: string; valeur: string; onChange: (v: string) => void; indication?: string; erreur?: string | null; aide?: string }) {
+export function Champ({ libelle, valeur, onChange, indication, erreur, aide, texte }: { libelle: string; valeur: string; onChange: (v: string) => void; indication?: string; erreur?: string | null; aide?: string; texte?: boolean }) {
   return (
     <View style={{ gap: 6 }}>
       <Text style={{ color: C.texte2, fontSize: 13, fontWeight: '600' }}>{libelle}</Text>
@@ -74,9 +74,9 @@ export function Champ({ libelle, valeur, onChange, indication, erreur, aide }: {
         onChangeText={onChange}
         placeholder={indication}
         placeholderTextColor="#5d606b"
-        keyboardType="numbers-and-punctuation"
+        keyboardType={texte ? 'default' : 'numbers-and-punctuation'}
         keyboardAppearance="dark"
-        autoCorrect={false}
+        autoCorrect={!!texte}
         style={[s.in, CHIFFRES, erreur ? { borderColor: C.baisse } : null]}
       />
       {erreur ? <Text style={{ color: C.baisse, fontSize: 13 }}>{erreur}</Text> : aide ? <Text style={{ color: C.texte2, fontSize: 12 }}>{aide}</Text> : null}
