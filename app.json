@@ -9,6 +9,9 @@
       "bundleIdentifier": "com.example.ateliermarches",
       "supportsTablet": false
     },
-    "backgroundColor": "#0c0c0f"
+    "backgroundColor": "#0c0c0f",
+    "plugins": [
+      ["expo-calendar", { "calendarPermission": "L'app lit ton Calendrier seulement pour importer les annonces emploi et inflation US que tu choisis." }]
+    ]
   }
 }

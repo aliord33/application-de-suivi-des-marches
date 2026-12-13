@@ -2,12 +2,14 @@
  * Écran Agenda : annonces en heure de Paris, compte à rebours et rappels (notifications programmées).
  */
 import React, { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { finEvenement, instantEvenement, LIBELLE_CATEGORIE, trierEvenements, type Categorie, type Evenement } from './core/agenda';
 import { compteARebours, dateCourteParis, debutJourParis, heureParis } from './core/temps';
 import { delaiRappel, lireDateHeure, moisParis, rappelSuivant } from './rappels';
 import { SOURCES_CALENDRIER } from './calendrier';
 import type { EtatPermission } from './notifs';
+import { lireCalendrierIphone } from './calendrierIphone';
+import { candidatsImport, versEvenement, type Candidat } from './importAgenda';
 import { Bouton, C, Carte, Champ, CHIFFRES, Feuille, Text, Vide } from './ui';
 
 export const COULEUR_CATEGORIE: Record<Categorie, string> = {
@@ -63,12 +65,14 @@ export function ProchainsRendezVous({ evenements, onOuvrir }: { evenements: Even
   );
 }
 
-export function EcranAgenda({ evenements, choix, permission, nbRappels, onRappel, onActiver, onAjouter, onSupprimer }: {
+export function EcranAgenda({ evenements, choix, permission, nbRappels, onRappel, onActiver, onAjouter, onImporter, onSupprimer }: {
   evenements: Evenement[]; choix: Record<string, number | null>; permission: EtatPermission; nbRappels: number | null;
-  onRappel: (id: string, minutes: number | null) => void; onActiver: () => void; onAjouter: (e: Evenement) => void; onSupprimer: (id: string) => void;
+  onRappel: (id: string, minutes: number | null) => void; onActiver: () => void; onAjouter: (e: Evenement) => void;
+  onImporter: (e: Evenement[]) => void; onSupprimer: (id: string) => void;
 }) {
   const maintenant = useMaintenant();
   const [form, setForm] = useState(false);
+  const [importer, setImporter] = useState(false);
   const [aSupprimer, setASupprimer] = useState<string | null>(null);
   const liste = trierEvenements(evenements).filter((e) => finEvenement(e) > maintenant);
   const groupes: { mois: string; evs: Evenement[] }[] = [];
@@ -131,9 +135,62 @@ export function EcranAgenda({ evenements, choix, permission, nbRappels, onRappel
     ))}
 
     <Bouton libelle="Ajouter un rendez-vous" onPress={() => setForm(true)} />
+    <Bouton discret libelle="Importer depuis le Calendrier de l'iPhone" onPress={() => setImporter(true)} />
     <Text style={st.petit}>{SOURCES_CALENDRIER} Heures affichées en heure de Paris, changements d'heure compris.</Text>
+    <FormImport visible={importer} existants={evenements} onFermer={() => setImporter(false)} onValider={(l) => { onImporter(l); setImporter(false); }} />
     <FormRendezVous visible={form} onFermer={() => setForm(false)} onValider={(e) => { onAjouter(e); setForm(false); }} />
   </>);
+}
+
+type EtatImport = { etape: 'lecture' } | { etape: 'refuse' } | { etape: 'indisponible' } | { etape: 'erreur' } | { etape: 'liste'; candidats: Candidat[]; lus: number };
+
+/** Lit le Calendrier de l'iPhone, propose les annonces emploi et inflation US trouvées jusqu'à fin 2027. */
+function FormImport({ visible, existants, onFermer, onValider }: { visible: boolean; existants: Evenement[]; onFermer: () => void; onValider: (e: Evenement[]) => void }) {
+  const [etat, setEtat] = useState<EtatImport>({ etape: 'lecture' });
+  const [coches, setCoches] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    if (!visible) return;
+    setEtat({ etape: 'lecture' });
+    const maintenant = Date.now();
+    lireCalendrierIphone(new Date(maintenant), new Date(2028, 0, 1)).then((r) => {
+      if (!r.ok) { setEtat({ etape: r.raison }); return; }
+      const candidats = candidatsImport(r.evenements, existants, maintenant);
+      setCoches(new Set(candidats.filter((c) => !c.deja).map((c) => c.ext.id)));
+      setEtat({ etape: 'liste', candidats, lus: r.evenements.length });
+    }).catch(() => setEtat({ etape: 'erreur' }));
+  }, [visible]);
+  const choisis = etat.etape === 'liste' ? etat.candidats.filter((c) => !c.deja && coches.has(c.ext.id)) : [];
+  return (
+    <Feuille visible={visible} titre="Importer du Calendrier" onFermer={onFermer}>
+      {etat.etape === 'lecture' ? <View style={{ alignItems: 'center', gap: 10, paddingVertical: 20 }}><ActivityIndicator color={C.texte} /><Text style={{ color: C.texte2 }}>Lecture du Calendrier…</Text></View>
+        : etat.etape === 'refuse' ? <Text style={{ color: C.alerte, lineHeight: 20 }}>Accès au Calendrier refusé. Pour l'autoriser : Réglages › Expo Go › Calendriers › Accès complet, puis réessaie.</Text>
+        : etat.etape === 'indisponible' ? <Text style={{ color: C.texte2, lineHeight: 20 }}>Le Calendrier n'est lisible que sur l'iPhone.</Text>
+        : etat.etape === 'erreur' ? <Text style={{ color: C.baisse, lineHeight: 20 }}>Lecture du Calendrier impossible. Réessaie plus tard.</Text>
+        : (<>
+          <Text style={{ color: C.texte2, fontSize: 13, lineHeight: 19 }}>
+            {etat.lus} rendez-vous lus jusqu'à fin 2027. Seules les annonces emploi et inflation US (titres contenant Emploi, NFP, Payrolls, CPI, Inflation…) sont proposées ; le reste de ton agenda n'est pas gardé.
+          </Text>
+          {!etat.candidats.length ? <Vide texte="Aucune annonce emploi ou inflation US trouvée." /> : (
+            <View style={st.carte}>{etat.candidats.map((c, i) => {
+              const e = versEvenement(c);
+              const coche = !c.deja && coches.has(c.ext.id);
+              return (
+                <Pressable key={c.ext.id} disabled={c.deja} onPress={() => setCoches((s) => { const n = new Set(s); if (n.has(c.ext.id)) n.delete(c.ext.id); else n.add(c.ext.id); return n; })} style={[st.ev, i === 0 && { borderTopWidth: 0 }, { alignItems: 'center' }, c.deja && { opacity: 0.45 }]}>
+                  <View style={[st.case, coche && { backgroundColor: '#fff', borderColor: '#fff' }]}>{coche ? <Text style={{ color: '#14151a', fontWeight: '800', fontSize: 13 }}>✓</Text> : null}</View>
+                  <View style={{ flex: 1, gap: 3 }}>
+                    <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}><Puce c={c.categorie} /><Text style={[{ fontWeight: '700' }, CHIFFRES]}>{dateCourteParis(instantEvenement(e))} · {horaire(e)}</Text></View>
+                    <Text style={{ fontSize: 14 }} numberOfLines={1}>{c.ext.titre}</Text>
+                    {c.deja ? <Text style={{ color: C.texte2, fontSize: 12 }}>déjà dans l'agenda</Text> : null}
+                  </View>
+                </Pressable>
+              );
+            })}</View>
+          )}
+          <Bouton libelle={choisis.length ? `Importer ${choisis.length} rendez-vous` : 'Rien à importer'} onPress={() => { if (choisis.length) onValider(choisis.map(versEvenement)); else onFermer(); }} />
+          <Text style={st.petit}>Heures converties en heure de Paris. Rappel 30 min avant, modifiable ensuite.</Text>
+        </>)}
+    </Feuille>
+  );
 }
 
 const CATEGORIES_PERSO: Categorie[] = ['emploi_us', 'inflation_us', 'fed', 'bce', 'autre'];
@@ -180,5 +237,6 @@ const st = StyleSheet.create({
   carte: { backgroundColor: C.carte, borderRadius: 20, paddingHorizontal: 16 },
   ev: { flexDirection: 'row', paddingVertical: 14, borderTopWidth: StyleSheet.hairlineWidth, borderColor: C.sep, gap: 10 },
   rappel: { backgroundColor: '#2a2b32', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  case: { width: 24, height: 24, borderRadius: 7, borderWidth: 2, borderColor: C.texte2, alignItems: 'center', justifyContent: 'center' },
   choix: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: 999, backgroundColor: '#2a2b32' },
 });

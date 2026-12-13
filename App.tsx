@@ -334,6 +334,7 @@ function Atelier() {
             onActiver={async () => setPermission(await demanderPermission().catch(() => 'refusee' as const))}
             onAjouter={(ev) => maj((e) => ({ ...e, agenda: { ...e.agenda, perso: [...e.agenda.perso, ev] } }))}
             onSupprimer={(id) => maj((e) => ({ ...e, agenda: { ...e.agenda, perso: e.agenda.perso.filter((x) => x.id !== id) } }))}
+            onImporter={(liste) => maj((e) => ({ ...e, agenda: { ...e.agenda, perso: [...e.agenda.perso.filter((x) => !liste.some((n) => n.id === x.id)), ...liste] } }))}
           />)}
         <Text style={st.note}>Ce n'est pas un conseil financier. Calculs indicatifs, à confirmer chez ton courtier.</Text>
       </ScrollView>
