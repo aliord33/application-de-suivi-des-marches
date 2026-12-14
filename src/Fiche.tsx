@@ -237,6 +237,7 @@ function Alertes({ d, permission, onCreerAlerte, onReactiver, onSupprimerAlerte 
         </View>
       ) : null}
       <Bouton libelle="Créer l'alerte" onPress={creer} />
+      {permission === 'web' ? <Text style={{ color: C.texte2, fontSize: 13, marginTop: 8 }}>Version web : l'alerte s'affiche dans l'app, sans notification. Dans Expo Go, tu reçois une notification.</Text> : null}
       {permission === 'refusee' ? <Text style={{ color: C.alerte, fontSize: 13, marginTop: 8 }}>Notifications refusées : l'alerte restera visible dans l'app. Pour les recevoir, active-les dans Réglages › Expo Go › Notifications.</Text> : null}
       <Text style={st.petit}>
         L'alerte est vérifiée à chaque prix reçu{d.source === 'Alpha Vantage' && d.id === 'XAG' ? ' (cours spot, pas celui de ton courtier)' : ''} : toutes les 2 h, seulement quand l'app est ouverte. Elle sonne une fois, puis tu peux la réactiver.

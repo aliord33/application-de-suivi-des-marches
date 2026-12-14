@@ -86,6 +86,8 @@ export function EcranAgenda({ evenements, choix, sessions, permission, nbRappels
     <Carte titre="RAPPELS">
       {permission === 'accordee' ? (
         <Text style={{ fontSize: 14, lineHeight: 20 }}>{nbRappels ?? 0} rappel{(nbRappels ?? 0) > 1 ? 's' : ''} programmé{(nbRappels ?? 0) > 1 ? 's' : ''} sur le téléphone. Ils sonnent même app fermée.</Text>
+      ) : permission === 'web' ? (
+        <Text style={{ fontSize: 14, lineHeight: 20, color: C.texte2 }}>Version web : les rappels ne peuvent pas sonner ici. Ouvre l'app dans Expo Go pour les recevoir.</Text>
       ) : permission === 'refusee' ? (
         <Text style={{ fontSize: 14, lineHeight: 20, color: C.alerte }}>Notifications refusées : active-les dans Réglages › Expo Go › Notifications pour recevoir les rappels.</Text>
       ) : (<>
@@ -138,7 +140,7 @@ export function EcranAgenda({ evenements, choix, sessions, permission, nbRappels
     ))}
 
     <Bouton libelle="Ajouter un rendez-vous" onPress={() => setForm(true)} />
-    <Bouton discret libelle="Importer depuis le Calendrier de l'iPhone" onPress={() => setImporter(true)} />
+    {permission !== 'web' ? <Bouton discret libelle="Importer depuis le Calendrier de l'iPhone" onPress={() => setImporter(true)} /> : null}
     <Text style={st.petit}>{SOURCES_CALENDRIER} Heures affichées en heure de Paris, changements d'heure compris.</Text>
     <FormImport visible={importer} existants={evenements} sessions={sessions} onFermer={() => setImporter(false)} onValider={(l, ss) => { onImporter(l, ss); setImporter(false); }} />
     <FormRendezVous visible={form} onFermer={() => setForm(false)} onValider={(e) => { onAjouter(e); setForm(false); }} />
