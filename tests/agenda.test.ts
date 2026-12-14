@@ -22,6 +22,12 @@ describe('calendrier officiel en heure de Paris', () => {
     expect(paris('boe-2026-12')).toBe('jeu. 17 déc. 13h00');
     expect(paris('emploi-2027-1')).toBe('ven. 8 janv. 14h30');
   });
+  it('12 rapports emploi et 12 CPI en 2027, 14h30 à Paris', () => {
+    for (const c of ['emploi_us', 'inflation_us']) expect(CALENDRIER.filter((e) => e.categorie === c)).toHaveLength(12);
+    expect(paris('emploi-2027-4')).toBe('ven. 2 avr. 14h30');
+    expect(paris('cpi-2027-3')).toBe('mer. 10 mars 14h30'); // heure d'été US le 14 mars seulement
+    expect(paris('cpi-2027-12')).toBe('ven. 10 déc. 14h30');
+  });
   it('8 décisions Fed, BCE, BoE et BoJ en 2027, identifiants uniques', () => {
     for (const c of ['fed', 'bce', 'boe', 'boj']) expect(CALENDRIER.filter((e) => e.categorie === c && e.local.annee === 2027)).toHaveLength(8);
     expect(new Set(CALENDRIER.map((e) => e.id)).size).toBe(CALENDRIER.length);
