@@ -12,4 +12,12 @@ npm install && npx expo start   (scanner le QR avec Expo Go sur iPhone)
 ## À faire (pour Claude Code)
 1. Lancer, corriger les erreurs. 2. Argent, Schneider, BYD via Alpha Vantage (API REST + clé). 3. Mini-courbes, pastilles %, fiche détail, notes, alertes (expo-notifications). 4. Écran marge éditable. 5. Rappels agenda. 6. Persistance AsyncStorage de tout l'état.
 Une version publiable sur l'App Store demande un compte Apple Developer et un build EAS (cloud).
+
+## Installer sans Expo Go (préparé, rien de lancé)
+- `app.json` : identifiant `com.aliord.ateliermarches`, compte Expo `aliord`, chiffrement standard déclaré (`ITSAppUsesNonExemptEncryption: false`).
+- `eas.json`, deux profils :
+  - `apercu` : installation directe sur un iPhone enregistré (`npx eas-cli device:create`, puis `npx eas-cli build -p ios --profile apercu`) ;
+  - `testflight` : version privée via TestFlight (`npx eas-cli build -p ios --profile testflight --auto-submit`).
+- Prérequis : compte Apple Developer (99 $/an). Pas de Mac : EAS gère les certificats.
+- Avant le premier build : `npx eas-cli init` (lie le projet au compte Expo) et une icône 1024×1024 (`assets/icon.png`, sinon icône par défaut).
 Ce n'est pas un conseil financier.
