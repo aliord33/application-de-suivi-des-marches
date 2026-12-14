@@ -27,6 +27,7 @@
       "eas": {
         "projectId": "166be37e-edb1-46c0-84fd-c13963172cc4"
       }
-    }
+    },
+    "icon": "./assets/icon.png"
   }
 }
