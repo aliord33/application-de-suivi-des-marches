@@ -21,3 +21,8 @@ Une version publiable sur l'App Store demande un compte Apple Developer et un bu
 - Prérequis : compte Apple Developer (99 $/an). Pas de Mac : EAS gère les certificats.
 - Avant le premier build : `npx eas-cli init` (lie le projet au compte Expo) — fait. Icône : `assets/icon.png` (1024×1024, sans transparence), source `assets/icon.svg`.
 Ce n'est pas un conseil financier.
+
+## Version web (écran d'accueil de l'iPhone)
+- En ligne : https://atelier-marches.expo.app (Expo Hosting, offre gratuite). Safari › Partager › « Sur l'écran d'accueil ».
+- Mise à jour : `npx expo export -p web` puis `npx eas-cli deploy --prod`.
+- Limites : pas de notifications (rappels, alertes) ni d'import du Calendrier ; données séparées de celles d'Expo Go.

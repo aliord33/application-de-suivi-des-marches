@@ -5,8 +5,10 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 
-export type EtatPermission = 'accordee' | 'refusee' | 'inconnue';
+export type EtatPermission = 'accordee' | 'refusee' | 'inconnue' | 'web';
 const web = Platform.OS === 'web';
+/** Version web installée sur l'écran d'accueil : ni notifications locales ni Calendrier (les tests, eux, posent __notifs). */
+export const versionWeb = () => web && !(globalThis as { __notifs?: unknown }).__notifs;
 
 if (!web) {
   Notifications.setNotificationHandler({
@@ -15,12 +17,14 @@ if (!web) {
 }
 
 export async function lirePermission(): Promise<EtatPermission> {
+  if (versionWeb()) return 'web';
   if (web) return 'inconnue';
   const p = await Notifications.getPermissionsAsync();
   return p.granted ? 'accordee' : p.canAskAgain ? 'inconnue' : 'refusee';
 }
 
 export async function demanderPermission(): Promise<EtatPermission> {
+  if (versionWeb()) return 'web';
   if (web) return 'inconnue';
   const p = await Notifications.requestPermissionsAsync({ ios: { allowAlert: true, allowSound: true, allowBadge: false } });
   return p.granted ? 'accordee' : 'refusee';

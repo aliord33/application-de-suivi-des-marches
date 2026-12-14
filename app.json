@@ -28,6 +28,14 @@
         "projectId": "166be37e-edb1-46c0-84fd-c13963172cc4"
       }
     },
-    "icon": "./assets/icon.png"
+    "icon": "./assets/icon.png",
+    "web": {
+      "output": "single",
+      "favicon": "./public/favicon.png",
+      "name": "Atelier marchés",
+      "shortName": "Marchés",
+      "backgroundColor": "#0c0c0f",
+      "themeColor": "#0c0c0f"
+    }
   }
 }
