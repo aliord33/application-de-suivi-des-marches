@@ -19,5 +19,5 @@ Une version publiable sur l'App Store demande un compte Apple Developer et un bu
   - `apercu` : installation directe sur un iPhone enregistré (`npx eas-cli device:create`, puis `npx eas-cli build -p ios --profile apercu`) ;
   - `testflight` : version privée via TestFlight (`npx eas-cli build -p ios --profile testflight --auto-submit`).
 - Prérequis : compte Apple Developer (99 $/an). Pas de Mac : EAS gère les certificats.
-- Avant le premier build : `npx eas-cli init` (lie le projet au compte Expo) et une icône 1024×1024 (`assets/icon.png`, sinon icône par défaut).
+- Avant le premier build : `npx eas-cli init` (lie le projet au compte Expo) — fait. Icône : `assets/icon.png` (1024×1024, sans transparence), source `assets/icon.svg`.
 Ce n'est pas un conseil financier.
