@@ -36,11 +36,15 @@ const boj = (a: number, m: number, j: number) =>
     note: 'Pas d’heure fixe : en général fin de matinée à Tokyo, soit la nuit à Paris.',
   });
 
+// Calendrier BLS 2027, 8h30 heure de New York : [mois, jour].
+const EMPLOI_2027 = [[1, 8], [2, 5], [3, 5], [4, 2], [5, 7], [6, 4], [7, 2], [8, 6], [9, 3], [10, 8], [11, 5], [12, 3]] as const;
+const CPI_2027 = [[1, 13], [2, 11], [3, 10], [4, 13], [5, 12], [6, 10], [7, 14], [8, 11], [9, 14], [10, 14], [11, 10], [12, 10]] as const;
+
 export const CALENDRIER: Evenement[] = [
   ev('g20-2026', 'Sommet du G20', 'g20', 'America/New_York', [2026, 12, 14], null, { duree: 2, lieu: 'Miami' }),
   boe(2026, 12, 17), bce(2026, 12, 17), boj(2026, 12, 18),
-  ev('emploi-2027-1', 'Emploi US (rapport mensuel)', 'emploi_us', 'America/New_York', [2027, 1, 8], [8, 30]),
-  ev('cpi-2027-1', 'Inflation US (CPI)', 'inflation_us', 'America/New_York', [2027, 1, 13], [8, 30]),
+  ...EMPLOI_2027.map(([m, j]) => ev(`emploi-2027-${m}`, 'Emploi US (rapport mensuel)', 'emploi_us', 'America/New_York', [2027, m, j], [8, 30])),
+  ...CPI_2027.map(([m, j]) => ev(`cpi-2027-${m}`, 'Inflation US (CPI)', 'inflation_us', 'America/New_York', [2027, m, j], [8, 30])),
   fed(1, 27), fed(3, 17, true), fed(4, 28), fed(6, 9, true), fed(7, 28), fed(9, 15, true), fed(10, 27), fed(11, 17, true),
   bce(2027, 2, 4), bce(2027, 3, 18), bce(2027, 4, 29), bce(2027, 6, 10), bce(2027, 7, 22), bce(2027, 9, 9), bce(2027, 10, 28), bce(2027, 12, 16),
   boe(2027, 2, 4), boe(2027, 3, 18), boe(2027, 4, 29), boe(2027, 6, 17), boe(2027, 7, 29), boe(2027, 9, 16), boe(2027, 11, 4), boe(2027, 12, 16),
@@ -48,4 +52,4 @@ export const CALENDRIER: Evenement[] = [
 ];
 
 export const SOURCES_CALENDRIER =
-  'Dates officielles relevées le 13/12/2026 : Fed, BCE, BoE, BoJ. Emploi et inflation US : seulement janvier 2027 ; ajoute les suivantes toi-même (bls.gov).';
+  'Dates officielles relevées le 13/12/2026 : Fed, BCE, BoE, BoJ. Emploi et inflation US 2027 : calendrier du BLS (bls.gov), relevé le 14/12/2026 ; le BLS peut le modifier.';
