@@ -13,6 +13,7 @@ import { creerAlerte, reactiver, supprimerAlerte, verifierAlertes, type Alerte, 
 import { demanderPermission, lirePermission, notifier, synchroniserRappels, type EtatPermission } from './src/notifs';
 import { CALENDRIER } from './src/calendrier';
 import { EcranAgenda, ProchainsRendezVous, rebours, useMaintenant } from './src/Agenda';
+import { EvenementsMarche } from './src/Evenements';
 import { fusionnerRappels, rappelsAVenir } from './src/rappels';
 import { rappelsSessions } from './src/sessions';
 import { finEvenement, instantEvenement, trierEvenements } from './src/core/agenda';
@@ -329,6 +330,7 @@ function Atelier() {
           </View>)}
         {tab === 'm' && <EcranMarge etat={etat} argent={argent} onCompte={() => setForm('compte')} onPaliers={() => setForm('paliers')} />}
 
+        {tab === 'g' && <EvenementsMarche maintenant={maintenant} />}
         {tab === 'g' && (
           <EcranAgenda
             evenements={evenements} choix={etat.agenda.rappels} sessions={etat.agenda.sessions} permission={permission} nbRappels={nbRappels}
