@@ -278,8 +278,8 @@ function Atelier() {
         {tab === 'h' && (<>
           <Carte titre="POSITION ARGENT" action={{ libelle: etat.position ? 'Modifier' : 'Ajouter', onPress: () => setForm('position') }}>
             {!etat.position || !argent ? <Vide texte="Aucune position. Ajoute-la pour suivre ton résultat." /> : (<>
-              <Ligne g={`Achat · ${etat.position.unites} unités · levier x${etat.position.levier}`} d={`${nombreFr(etat.position.entree, 3)} $`} d2="prix d'entrée" />
-              <Ligne g="Résultat latent" d={pl == null ? 'indisponible' : montantSigne(pl, 'USD')} d2={pl == null || !argent.px ? 'saisis le prix de ton courtier' : pourcentSigne(((argent.px.v - etat.position.entree) / etat.position.entree) * 100)} couleur={tendance} />
+              <Ligne g={`${(etat.position.sens ?? 'achat') === 'vente' ? 'Vente' : 'Achat'} · ${etat.position.unites} unités · levier x${etat.position.levier}`} d={`${nombreFr(etat.position.entree, 3)} $`} d2="prix d'entrée" />
+              <Ligne g="Résultat latent" d={pl == null ? 'indisponible' : montantSigne(pl, 'USD')} d2={pl == null || !argent.px ? 'saisis le prix de ton courtier' : pourcentSigne(((argent.px.v - etat.position.entree) / etat.position.entree) * 100 * (argent.sens === 'vente' ? -1 : 1))} couleur={tendance} />
               {etat.position.stop !== null && <Ligne g={`Stop ${nombreFr(etat.position.stop, 2)} $`} d={montantSigne(-(argent.perteAuStop ?? 0), 'USD')} d2="si le stop est touché" couleur={C.baisse} />}
               {argent.objectifs.map((o, i) => (
                 <Ligne key={i} g={`Objectif ${i + 1} · ${nombreFr(o.niveau, 2)} $`} d={montantSigne(o.gain, 'USD')} d2={o.gainRisque == null ? undefined : `gain/risque ${nombreFr(o.gainRisque, 2)}`} couleur={C.hausse} />
@@ -403,7 +403,7 @@ function EcranMarge({ etat, argent, onCompte, onPaliers }: { etat: Etat; argent:
         <Ligne g={`Fermeture des positions · ${Math.round(etat.paliers.fermeture * 100)} %`} d={montant(m.seuilFermeture, 'USD')} couleur={C.baisse} />
         <Ligne g="Perte supportable avant fermeture" d={montant(m.perteSupportable, 'USD')} />
         <Text style={{ marginTop: 10, fontSize: 15, lineHeight: 21 }}>
-          Estimation : la fermeture automatique se déclencherait si l'argent descendait vers <Text style={{ fontWeight: '700', color: C.baisse }}>{nombreFr(m.prixFermeture, 2)} $</Text>
+          Estimation : la fermeture automatique se déclencherait si l'argent {argent?.sens === 'vente' ? 'montait' : 'descendait'} vers <Text style={{ fontWeight: '700', color: C.baisse }}>{nombreFr(m.prixFermeture, 2)} $</Text>
           {argent?.referenceMarge === 'entree' ? ' (calculé depuis le prix d’entrée, faute de prix actuel).' : '.'}
         </Text>
       </>)}
@@ -439,9 +439,10 @@ function Jauge({ ratio, paliers }: { ratio: number; paliers: Etat['paliers'] }) 
 function FormPosition({ visible, etat, onFermer, onValider, onSupprimer }: { visible: boolean; etat: Etat; onFermer: () => void; onValider: (p: NonNullable<Etat['position']>) => void; onSupprimer: () => void }) {
   const p = etat.position;
   const [v, setV] = useState({ unites: '', entree: '', stop: '', objectifs: '', levier: '' });
+  const [sens, setSens] = useState<'achat' | 'vente'>('achat');
   const [essai, setEssai] = useState(false);
   useEffect(() => {
-    if (visible) { setEssai(false); setV({ unites: tx(p?.unites), entree: tx(p?.entree), stop: tx(p?.stop), objectifs: p?.objectifs.map((o) => tx(o)).join(' ; ') ?? '', levier: tx(p?.levier ?? 10) }); }
+    if (visible) { setEssai(false); setSens(p?.sens ?? 'achat'); setV({ unites: tx(p?.unites), entree: tx(p?.entree), stop: tx(p?.stop), objectifs: p?.objectifs.map((o) => tx(o)).join(' ; ') ?? '', levier: tx(p?.levier ?? 10) }); }
   }, [visible]);
   const unites = lireNombre(v.unites), entree = lireNombre(v.entree), levier = lireNombre(v.levier);
   const stop = v.stop.trim() ? lireNombre(v.stop) : null;
@@ -449,21 +450,28 @@ function FormPosition({ visible, etat, onFermer, onValider, onSupprimer }: { vis
   const err = {
     unites: !unites || unites <= 0 ? 'Nombre d’unités positif.' : null,
     entree: !entree || entree <= 0 ? 'Prix d’entrée positif, par exemple 42,655.' : null,
-    stop: v.stop.trim() && (stop === null || (entree !== null && stop >= entree)) ? 'Pour un achat, le stop est sous le prix d’entrée.' : null,
+    stop: v.stop.trim() && (stop === null || (entree !== null && (sens === 'achat' ? stop >= entree : stop <= entree))) ? (sens === 'achat' ? 'Pour un achat, le stop est sous le prix d’entrée.' : 'Pour une vente, le stop est au-dessus du prix d’entrée.') : null,
     objectifs: objs.some((o) => o === null) ? 'Sépare les objectifs par « ; », par exemple 44,60 ; 47.' : null,
     levier: !levier || levier < 1 ? 'Levier d’au moins 1.' : null,
   };
   const valider = () => {
     setEssai(true);
     if (Object.values(err).some(Boolean)) return;
-    onValider({ unites: unites!, entree: entree!, stop, objectifs: objs as number[], levier: levier! });
+    onValider({ sens, unites: unites!, entree: entree!, stop, objectifs: objs as number[], levier: levier! });
   };
   return (
-    <Feuille visible={visible} titre="Position argent (achat)" onFermer={onFermer}>
+    <Feuille visible={visible} titre="Position argent" onFermer={onFermer}>
+      <View style={{ flexDirection: 'row', gap: 8, marginBottom: 10 }}>
+        {(['achat', 'vente'] as const).map((x) => (
+          <Pressable key={x} onPress={() => setSens(x)} style={{ paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, backgroundColor: sens === x ? '#fff' : 'rgba(255,255,255,.08)' }}>
+            <Text style={{ fontWeight: '700', fontSize: 13, color: sens === x ? '#14151a' : C.texte }}>{x === 'achat' ? '▲ Achat' : '▼ Vente'}</Text>
+          </Pressable>
+        ))}
+      </View>
       <Champ libelle="Unités" valeur={v.unites} onChange={(x) => setV({ ...v, unites: x })} indication="8" erreur={essai ? err.unites : null} />
       <Champ libelle="Prix d'entrée ($)" valeur={v.entree} onChange={(x) => setV({ ...v, entree: x })} indication="42,655" erreur={essai ? err.entree : null} />
-      <Champ libelle="Stop ($), facultatif" valeur={v.stop} onChange={(x) => setV({ ...v, stop: x })} indication="41,60" erreur={essai ? err.stop : null} />
-      <Champ libelle="Objectifs ($), séparés par ;" valeur={v.objectifs} onChange={(x) => setV({ ...v, objectifs: x })} indication="44,60 ; 47" erreur={essai ? err.objectifs : null} />
+      <Champ libelle="Stop ($), facultatif" valeur={v.stop} onChange={(x) => setV({ ...v, stop: x })} indication={sens === 'achat' ? '41,60' : '44,60'} erreur={essai ? err.stop : null} />
+      <Champ libelle="Objectifs ($), séparés par ;" valeur={v.objectifs} onChange={(x) => setV({ ...v, objectifs: x })} indication={sens === 'achat' ? '44,60 ; 47' : '42,50 ; 41'} erreur={essai ? err.objectifs : null} />
       <Champ libelle="Levier" valeur={v.levier} onChange={(x) => setV({ ...v, levier: x })} indication="10" erreur={essai ? err.levier : null} />
       <Bouton libelle="Enregistrer la position" onPress={valider} />
       {p ? <Bouton discret libelle="Supprimer la position" onPress={onSupprimer} /> : null}
