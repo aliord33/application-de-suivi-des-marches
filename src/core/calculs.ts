@@ -118,8 +118,10 @@ export function margeMaintenance(opts: {
   unites: number;
   prixReference: number;
   paliers?: PaliersCourtier;
+  /** Achat par défaut ; pour une vente, la fermeture arrive quand le prix monte. */
+  sens?: Sens;
 }) {
-  const { valeurCompte, margeReservee, unites, prixReference, paliers = PALIERS_PAR_DEFAUT } = opts;
+  const { valeurCompte, margeReservee, unites, prixReference, paliers = PALIERS_PAR_DEFAUT, sens = 'achat' } = opts;
   const seuilFermeture = margeReservee * paliers.fermeture;
   const seuilDeuxiemeAppel = margeReservee * paliers.deuxiemeAppel;
   const seuilPremierAppel = margeReservee * paliers.premierAppel;
@@ -131,7 +133,7 @@ export function margeMaintenance(opts: {
     seuilFermeture,
     perteSupportable,
     /** Formule du cahier des charges : prix − perte supportable ÷ unités (marge supposée fixe). */
-    prixFermeture: prixReference - perteSupportable / unites,
+    prixFermeture: sens === 'achat' ? prixReference - perteSupportable / unites : prixReference + perteSupportable / unites,
   };
 }
 

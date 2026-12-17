@@ -3,7 +3,7 @@
  * Aucune donnée personnelle dans le code : position, compte et clés sont saisis dans l'app.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { PALIERS_PAR_DEFAUT, type PaliersCourtier } from './core/calculs';
+import { PALIERS_PAR_DEFAUT, type PaliersCourtier, type Sens } from './core/calculs';
 import type { CompteurAV } from './alphaVantage';
 import type { Point } from './historique';
 import type { Note } from './notes';
@@ -15,6 +15,8 @@ import type { SuiviSession } from './sessions';
 export type Px = { v: number; t: number; pct?: number; jour?: string; veille?: number };
 
 export interface PositionArgent {
+  /** Achat ou vente (absent dans les anciennes sauvegardes : achat). */
+  sens?: Sens;
   unites: number;
   entree: number;
   stop: number | null;

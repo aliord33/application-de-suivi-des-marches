@@ -15,11 +15,12 @@ export function syntheseArgent(e: Etat) {
   const p = e.position;
   if (!p) return null;
   const px = prixArgent(e);
-  const resultat = px ? resultatPosition('achat', p.unites, p.entree, px.v) : null;
-  const perteAuStop = p.stop !== null ? perteMaximale('achat', p.unites, p.entree, p.stop) : null;
+  const sens = p.sens ?? 'achat';
+  const resultat = px ? resultatPosition(sens, p.unites, p.entree, px.v) : null;
+  const perteAuStop = p.stop !== null ? perteMaximale(sens, p.unites, p.entree, p.stop) : null;
   const objectifs = p.objectifs.map((o) => ({
     niveau: o,
-    gain: resultatPosition('achat', p.unites, p.entree, o),
+    gain: resultatPosition(sens, p.unites, p.entree, o),
     gainRisque: p.stop !== null && p.stop !== p.entree ? rapportGainRisque(p.entree, p.stop, o) : null,
   }));
   const marge = e.compte
@@ -30,7 +31,8 @@ export function syntheseArgent(e: Etat) {
         // Prix de référence : prix actuel s'il est connu, sinon prix d'entrée.
         prixReference: px?.v ?? p.entree,
         paliers: e.paliers,
+        sens,
       })
     : null;
-  return { px, resultat, perteAuStop, objectifs, marge, referenceMarge: px ? ('actuel' as const) : ('entree' as const) };
+  return { sens, px, resultat, perteAuStop, objectifs, marge, referenceMarge: px ? ('actuel' as const) : ('entree' as const) };
 }
