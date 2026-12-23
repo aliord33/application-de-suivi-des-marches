@@ -31,7 +31,7 @@ public final class SharedStore {
     private let defaults: UserDefaults
 
     /// AltStore renomme le groupe à l'installation et indique le nouveau nom dans Info.plist.
-    private static var installedGroup: String {
+    public static var installedGroup: String {
         (Bundle.main.object(forInfoDictionaryKey: "ALTAppGroups") as? [String])?.first ?? appGroup
     }
 

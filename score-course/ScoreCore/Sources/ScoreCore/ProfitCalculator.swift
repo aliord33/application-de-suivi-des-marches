@@ -54,8 +54,8 @@ public enum ProfitCalculator {
 
     public static func calculate(_ offer: RideOffer, settings: RideSettings) -> RideScore {
         let km = offer.pickup.km + offer.trip.km
-        let tripMinutes = minutes(of: offer.trip, settings)
-        let minutes = minutes(of: offer.pickup, settings) + tripMinutes + settings.fixedMarginMinutes
+        let tripMinutes = Self.minutes(of: offer.trip, settings)
+        let minutes = Self.minutes(of: offer.pickup, settings) + tripMinutes + settings.fixedMarginMinutes
         let commission = offer.isNetOfFees ? 0 : settings.commissionPercent / 100
         let net = offer.price * (1 - commission) - km * settings.costPerKm
         let hourlyRate = minutes > 0 ? net / (Double(minutes) / 60) : 0
