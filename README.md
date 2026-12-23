@@ -33,6 +33,7 @@ Ce n'est pas un conseil financier.
 |---|---|
 | `/` | App Expo / React Native « Atelier marchés » (iOS et web) |
 | `page-claude/` | Version artefact Claude de l'app (une seule page HTML, connecteurs Twelve Data et Alpha Vantage) et ses tests (`page-claude/tests/`) |
+| `docs/` | Version autonome de la page (hors Claude), à ouvrir dans Safari puis « Sur l'écran d'accueil ». Construite par `python3 page-claude/autonome/construire.py` |
 | `jalon-1/` | Première version (jalon 1 : squelette, stockage, agenda, formules testées) |
 
 Aucune clé API n'est dans le code : elles sont saisies dans l'app et stockées localement. Ce n'est pas un conseil financier.
