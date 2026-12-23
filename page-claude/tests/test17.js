@@ -1,0 +1,43 @@
+const { chromium, devices } = require('playwright');
+const fs=require('fs');
+const LWC=fs.readFileSync(__dirname+'/lwc/package/dist/lightweight-charts.standalone.production.js','utf8');
+let html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8');
+const FI={maj:'2026-12-21T05:50:00Z',items:{NVDA:{n:'Nvidia',desc:'Conçoit des processeurs graphiques et des puces pour l’IA <b>test</b>.',secteur:'Technologie',industrie:'Semi-conducteurs',pdg:'Jensen Huang',siege:'Santa Clara',site:'https://www.nvidia.com/',fonde:'1993',stats:{cap:'4 300 Md$',per:'45,2',bpa:'3,10 $',div:'0,02 %',beta:'1,7',ca:'130 Md$',rn:'72 Md$',flottant:'23,5 Md'},analystes:{note:'Achat fort',score:0.8,objectif:250,nb:60,objBas:'180',objHaut:'320'},resultats:{date:'25 févr. 2027',periode:'T4 2026',bpaEst:'1,45 $',caEst:'65 Md$'},dividende:{montant:'0,01 $',ex:'4 mars 2027',paiement:'1 avr. 2027'},sentiment:'Plutôt optimiste après les résultats.',sources:[{n:'Reuters',u:'https://www.reuters.com/x'}],d:'2026-12-21'}}};
+html=html.replace('/*FICHES-DEBUT*/const FICHES={"maj":null,"items":{}};/*FICHES-FIN*/','/*FICHES-DEBUT*/const FICHES='+JSON.stringify(FI).replace(/</g,'\\u003c')+';/*FICHES-FIN*/');
+const old=JSON.stringify({pos:{qty:8,entry:40.5,stop:false,sens:'vente'},acc:{val:100,ref:40.2,mar:30,lev:10,free:70,aVerifier:true},alerts:{SOL:{h:60,l:null}},notes:{XAG:'idée test'},ladder:[1,0,0]});
+const mock=`(()=>{
+ function ts(sym,iv,n){let p=sym.includes('BTC')?46000:sym.includes('XAU')?3650:sym==='SLV'?38.5:140;const step=iv==='1month'?2592000:iv==='1day'?86400:iv==='1week'?604800:iv==='4h'?14400:iv==='1h'?3600:iv==='15min'?900:300;let t=Date.UTC(2026,11,18,15,30)/1000-n*step;const L=['datetime;open;high;low;close;volume'];const rows=[];for(let i=0;i<n;i++){const o=p;p=p*(1+(Math.sin(i/7)+Math.random()-0.5)*0.01);const h=Math.max(o,p)*1.004,l=Math.min(o,p)*0.996;const d=new Date((t+i*step)*1000);const f=iv==='1day'||iv==='1week'||iv==='1month'?d.toISOString().slice(0,10):d.toISOString().slice(0,19).replace('T',' ');rows.push(f+';'+o.toFixed(3)+';'+h.toFixed(3)+';'+l.toFixed(3)+';'+p.toFixed(3)+';'+Math.round(1e6*Math.random()))}return L.concat(rows.reverse()).join('\\n')}
+ const mcp={callTool:async(server,tool,args)=>{window.__calls=(window.__calls||[]);window.__calls.push(server+':'+tool+':'+JSON.stringify(args));await new Promise(r=>setTimeout(r,50));
+  if(tool==='get_quote'){const o={};for(const s of args.symbol.split(',')){o[s]={symbol:s,close:String(s.includes('BTC')?46362.69:s.includes('XAU')?3653.9:s==='EUR/USD'?1.0512:141.22),percent_change:s==='NVDA'?'-2.3':'0.4',previous_close:'137.77',open:'137.69',high:'141.72',low:'134.57',volume:'377201600',fifty_two_week:{low:'118.25',high:'243.37'},is_market_open:false,last_quote_at:1797627540}}return {payload:{result:JSON.stringify(o)}}}
+  if(tool==='get_time_series'){if(args.symbol==='XAG/USD')return {payload:{result:'This symbol is available starting with the Grow plan'}};return {payload:{result:ts(args.symbol,args.interval,args.outputsize)}}}
+  if(tool==='GOLD_SILVER_SPOT')throw {code:'quota_jour'};if(0)return {payload:{nominal:'XAGUSD',timestamp:'2026-12-20',price:'42.73'}};
+  if(tool==='GOLD_SILVER_HISTORY')throw {code:'quota_jour'};if(0){const d=[];let p=43;for(let i=0;i<800;i++){const dt=new Date(Date.UTC(2026,11,19)-i*86400000).toISOString().slice(0,10);d.push({date:dt,price:String(p)});p*=1+(Math.random()-.5)*0.02}return {payload:{nominal:'XAGUSD',data:d}}}
+  if(tool==='GLOBAL_QUOTE')return {payload:{'Global Quote':{'05. price':'250.10','10. change percent':'-0.5%','08. previous close':'251.4'}}};
+  if(tool==='TIME_SERIES_DAILY'){const ts={};let p=250;for(let i=0;i<100;i++){const dt=new Date(Date.UTC(2026,11,18)-i*86400000).toISOString().slice(0,10);ts[dt]={'1. open':p,'2. high':p*1.01,'3. low':p*.99,'4. close':p,'5. volume':1000};p*=1+(Math.random()-.5)*.02}return {payload:{'Time Series (Daily)':ts}}}
+  if(tool==='search_symbol')return {payload:{result:JSON.stringify([{symbol:'AAPL',instrument_name:'Apple Inc',exchange:'NASDAQ',mic_code:'XNGS',exchange_timezone:'America/New_York',instrument_type:'Common Stock',currency:'USD'}])}};
+  throw {code:'x'}}};
+ const store=JSON.parse(sessionStorage.getItem('st')||'null')||{'data/users/u1/ajouts':{positions:[{id:'p9',a:'XAG',sens:'achat',qty:8,entry:40.3,lev:10,type:'CFD',stop:null,le:1797817200000},{id:'p10',a:'ZZZ',qty:1,entry:1}]}};const db={doc:(p)=>({get:async()=>({exists:!!store[p],data:()=>store[p]}),set:async(v)=>{store[p]=v;window.__db=v;sessionStorage.setItem('st',JSON.stringify(store))}})};
+ window.claude={use:async(n)=>n==='mcp'?mcp:n==='db'?db:n==='user'?{id:async()=>'u1'}:null};
+})();`;
+(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 15 Pro'],timezoneId:'Europe/Paris'});
+ await c.addInitScript(()=>{if(!localStorage.getItem('am7x')){localStorage.setItem('am7x','1');localStorage.setItem('am4',JSON.stringify({v:2,savedAt:1,listeV:3,list:[{id:'XAG',n:'Argent',d:'spot',seg:'m',cur:'$',unit:'onces',av:'spot'},{id:'SLV',n:'Argent en séance',d:'SLV',seg:'m',cur:'$',td:'SLV',tz:'America/New_York'},{id:'NVDA',n:'Nvidia',d:'NVDA',seg:'a',cur:'$',td:'NVDA',tz:'America/New_York'},{id:'TSLA',n:'Tesla',d:'TSLA',seg:'a',cur:'$',td:'TSLA',tz:'America/New_York'}],ui:{view:'graphique',sym:'NVDA',iv:'1day',pan:'alertes'},cfg:{},draw:{},positions:[],alerts:[],notes:{},plans:[],closed:[],q:{}}))}});
+ await c.addInitScript(mock);
+ const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.clock.install({time:new Date('2026-12-21T16:40:00+01:00')});
+ await p.route('**/lightweight-charts*',r=>r.fulfill({body:LWC,contentType:'application/javascript'}));
+ await p.route('https://fonts.googleapis.com/**',r=>r.abort());
+ await p.route('https://claude.test/',r=>r.fulfill({body:html,contentType:'text/html'}));
+ await p.goto('https://claude.test/#graphique');await p.clock.runFor(3000);await p.waitForTimeout(1500);
+ const st=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('am4')));
+ await p.clock.runFor(1500);await p.waitForTimeout(500);console.log('1er appel',JSON.stringify((await p.evaluate(()=>window.__calls||[])).filter(c=>c.includes('get_quote'))[0]));
+ for(let i=0;i<4;i++){await p.clock.runFor(31000);await p.waitForTimeout(300)}
+ const o=await st();console.log('XAG',JSON.stringify(o.q.XAG),'SLV',o.q.SLV&&o.q.SLV.p);
+ await p.goto('https://claude.test/#portefeuille');await p.clock.runFor(3000);await p.waitForTimeout(800);
+ console.log('pf',(await p.locator('section.view.on').first().innerText()).replace(/\n/g,' | ').slice(0,420));
+ await p.locator('nav.tabs button[data-v=marches]').click();
+for(let i=0;i<8;i++){await p.clock.runFor(31000);await p.waitForTimeout(250)}
+const res=await p.evaluate(()=>[...document.querySelectorAll('#m-list .it')].map(b=>{const pl=b.querySelector('polyline');const pts=pl?pl.getAttribute('points').split(' ').map(x=>+x.split(',')[1]):[];const pill=b.querySelector('.pill');return {id:b.dataset.sym,n:pts.length,plat:pts.length?Math.max(...pts)-Math.min(...pts)<0.5:true,col:pl?pl.getAttribute('stroke'):'-',pct:pill?pill.textContent.trim():''}}));
+console.log('T17',JSON.stringify(res));
+const inco=res.filter(r=>r.col!=='-'&&r.pct&&((r.pct.startsWith('−')||r.pct.startsWith('-'))!==(r.col==='#ff5c67')));console.log('T17 couleurs incohérentes',inco.length,'courbes plates',res.filter(r=>r.plat).length,'/',res.length);
+const ts=(await p.evaluate(()=>window.__calls||[])).filter(c=>c.includes('get_time_series')&&c.includes('min'));console.log('T17 appels mini-courbes',ts.length);
+ console.log('ERR',errs);await b.close()})();

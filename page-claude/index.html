@@ -480,7 +480,7 @@ const fxFerme=d=>{const w=d.getUTCDay(),h=d.getUTCHours();return w===6||(w===0&&
 function ouvertPour(a,now=new Date()){if(a.seg==='c')return true;const b=BOURSES.find(x=>x.tz===a.tz);return b?etatBourse(b,now).ouvert:!fxFerme(now)}
 const coteInutile=a=>{const q=S.q[a.id];return !!(q&&q.ouvert===false&&!ouvertPour(a))};
 function symbolesTd(){const rang=a=>a.id==='SLV'?0:S.positions.some(x=>x.a===a.id)?1:2;return S.list.filter(a=>a.td&&!coteInutile(a)).map((a,i)=>[a,i]).sort((x,y)=>rang(x[0])-rang(y[0])||x[1]-y[1]).map(x=>x[0])}
-async function tourTd(){dernierTd=Date.now();if(!mcp||document.hidden)return;const L=symbolesTd();if(!L.length)return;
+async function tourTd(){dernierTd=Date.now();if(!mcp||document.hidden)return;setTimeout(tourSpark,1500);const L=symbolesTd();if(!L.length)return;
  if(cpt().td>S.cfg.maxTd-60){etat.td='err';etat.msgTd='Twelve Data : crédits du jour presque épuisés, cours figés (60 crédits gardés pour les graphiques).';rafraichir();return}
  const g=[];for(let i=0;i<L.length;i+=3)g.push(L.slice(i,i+3));const lot=g[groupe%g.length];groupe++;dernierTd=Date.now();
  try{const r=await td('get_quote',{symbol:lot.map(a=>a.td).join(',')},lot.length);let ok=0;
@@ -522,9 +522,24 @@ let tT=null;function toast(t,ms=6000){const el=$('#toast');el.textContent=t;el.c
 function bip(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.12;o.start();o.stop(c.currentTime+.3)}catch(e){}}
 
 /* ---------- petits graphiques ---------- */
-function spark(id){const h=(S.hist[id]||[]).map(x=>x.p);const w=70,hh=30;if(h.length<2)return `<svg viewBox="0 0 ${w} ${hh}" aria-hidden="true"><line x1="0" y1="15" x2="${w}" y2="15" stroke="#3a3b45" stroke-dasharray="3 3"/></svg>`;
+// Mini-courbes : vraie séance (points de 15 min, 30 min pour les cryptos sur 24 h), chargée doucement, une valeur à la fois
+function sparkPoints(a){const q=S.q[a.id];let sp=S.sp&&S.sp[a.id],k=1;if(sp&&Date.now()-sp.t>12*3600e3&&ouvertPour(a))sp=null; // séance d'hier : pas affichée comme celle du jour
+
+ if(a.id==='XAG'&&!(sp&&sp.pts&&sp.pts.length>2)&&S.sp&&S.sp.SLV&&S.q.SLV&&q){sp=S.sp.SLV;k=q.p/S.q.SLV.p}
+ if(sp&&sp.pts&&sp.pts.length>2){let pts=sp.pts.map(x=>x*k);if(q&&q.pr>0&&a.seg!=='c')pts=[q.pr,...pts];if(q&&q.t>sp.t)pts.push(q.p);return pts}
+ if(a.tx){const sr=(TAUX[a.id]&&TAUX[a.id].serie)||[];if(sr.length>2)return sr.slice(-20).map(x=>+x[1])}
+ const h=(S.hist[a.id]||[]).map(x=>x.p);if(q&&q.pr>0&&h.length<8)return [q.pr,...(h.length?h:[q.p])];return h}
+let spOcc=false;
+async function tourSpark(){if(spOcc||!mcp||document.hidden)return;if(cpt().td>S.cfg.maxTd-150)return;const now=Date.now();S.sp=S.sp||{};
+ const a=symbolesTd().find(x=>{const v=S.sp[x.id];return !v||(ouvertPour(x)&&now-v.t>3600000)});if(!a)return;spOcc=true;
+ try{const cr=a.seg==='c';const r=await td('get_time_series',{symbol:a.td,interval:cr?'30min':'15min',outputsize:cr?48:40},1,false);
+  if(!r||(typeof r==='object'&&(r.code||r.status==='error')))throw 0;
+  let L=lignesSerie(r).map(o=>({d:String(o.datetime),c:parseN(o.close)})).filter(o=>o.c!=null).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
+  if(!cr&&a.seg!=='d'&&L.length){const j=L[L.length-1].d.slice(0,10);L=L.filter(o=>o.d.slice(0,10)===j)}
+  S.sp[a.id]={t:Date.now(),pts:L.map(o=>o.c)};save();rafraichir()}catch(e){S.sp[a.id]={t:Date.now(),pts:[]}}finally{spOcc=false}}
+function spark(id){const a=A(id)||{id};const h=sparkPoints(a);const w=70,hh=30;if(h.length<2)return `<svg viewBox="0 0 ${w} ${hh}" aria-hidden="true"><line x1="0" y1="15" x2="${w}" y2="15" stroke="#3a3b45" stroke-dasharray="3 3"/></svg>`;
  const mn=Math.min(...h),mx=Math.max(...h),r=(mx-mn)||1;const pts=h.map((p,i)=>`${(i/(h.length-1)*w).toFixed(1)},${(hh-3-(p-mn)/r*(hh-6)).toFixed(1)}`).join(' ');
- return `<svg viewBox="0 0 ${w} ${hh}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${h[h.length-1]>=h[0]?'#2fd17c':'#ff5c67'}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+ return `<svg viewBox="0 0 ${w} ${hh}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${(()=>{const v=pct(a);return (v!=null&&isFinite(v)?v>=0:h[h.length-1]>=h[0])?'#2fd17c':'#ff5c67'})()}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
 
 /* ---------- navigation ---------- */
 const VUES=['marches','graphique','actus','agenda','portefeuille','plus'];
@@ -611,7 +626,7 @@ function rPortefeuille(){const tot={};const rows=S.positions.map(p=>{const a=A(p
   <div class="acts"><button class="btn sec inl" data-courtier="${E(p.id)}">Saisir le prix du courtier</button><button class="btn sec inl" data-editpos="${E(p.id)}">Modifier</button><button class="btn sec inl" data-clore="${E(p.id)}">Clôturer</button></div></article>`});
  const totH=Object.entries(tot);
  $('#p-tot').innerHTML=S.positions.length?`<div class="card"><div class="sub">Résultat latent total</div><div class="pl ${cls(totH[0]?.[1])}" style="margin-top:4px">${totH.length?totH.map(([c,v])=>sgn(v)+' '+E(c)).join(' · '):'—'}</div>${(()=>{const eu=S.q.EURUSD?.p;if(!eu||!totH.length)return '';const t=totH.reduce((s,[c,v])=>s+(c==='$'?v/eu:c==='€'?v:NaN),0);return isFinite(t)?`<div class="sub">≈ ${sgn(t)} € au cours EUR/USD ${num(eu,4)}</div>`:''})()}<div class="sub">${S.positions.length} position${S.positions.length>1?'s':''} ouverte${S.positions.length>1?'s':''}</div></div>`:'';
- $('#p-pos').innerHTML=rows.join('')||'<div class="card"><p style="margin:0">Aucune position ouverte. Ajoute celles de ton courtier pour suivre ton résultat en clair.</p></div>';
+ $('#p-pos').innerHTML=rows.join('')||('<div class="card"><p style="margin:0">Aucune position ouverte. Ajoute celles de ton courtier pour suivre ton résultat en clair.</p>'+(window.AUTONOME?'<p class="small" style="margin:12px 0 10px">Tes positions sont dans l’app Claude ? Elles restent privées et ne passent pas par Internet : dans l’app Claude, touche ••• en haut à droite › « Réglages et données » › « Copier mes données », puis colle le texte ici.</p><button class="btn sec" data-act="restaurer">Importer mes données de l’app Claude</button>':'')+'</div>');
  // alertes
  const al=S.alerts;$('#p-alertes').innerHTML=(al.length?al.map(x=>{const a=A(x.a)||{n:x.a,cur:''};return `<div class="kv"><span>${E(a.n)} ${x.dir==='h'?'au-dessus de':'en dessous de'} <b style="color:var(--ink)">${num(x.p,dec(x.p))} ${E(a.cur)}</b>${x.fait?`<br><small style="color:var(--warn)">Déclenchée ${E(dCourt(new Date(x.fait)))} à ${E(hm(x.fait))}</small>`:''}</span><span><button class="lk" data-delal="${E(x.id)}">Supprimer</button></span></div>`}).join(''):'<p class="small" style="margin:0">Aucune alerte. Crée-en depuis le graphique d’une valeur.</p>')+'<p class="small" style="margin:10px 0 0">Vérifiées à chaque cours reçu, seulement quand la page est ouverte : un signal sonore et un bandeau s’affichent.</p>';
  rMarge();rPlans();rHist()}
