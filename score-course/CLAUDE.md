@@ -8,7 +8,8 @@ Appli iPhone (Swift, SwiftUI, iOS 16+) d'un chauffeur Uber en région parisienne
 - Vraie carte Uber : « 12,64 € », « Montant net de frais » (ne pas redéduire la commission), « 6 min • 1.2 km » ou « 9 min (2.1 km) », puis « Course de 11.2 km » SANS durée : elle est estimée par `citySpeed`/`roadSpeed`.
 - Objectif : le plus exigeant entre 30 €/h (temps total) et 1 €/min (trajet client). Orange dès 75 %. 12,64 € et 10,08 € des exemples : rouge.
 - Ignorer les bannières d'autres applis (« Netcourse »).
-- Pas de compte Apple Developer : installation par Sideloadly ou AltStore, à refaire tous les 7 jours.
+- L'utilisateur n'a qu'un iPhone : ni ordinateur ni compte Apple Developer. L'appli attend donc un compte payant (TestFlight).
+- En attendant, version gratuite dans `raccourci/` : double tap au dos, Raccourcis + Scriptable. Mêmes règles que `ScoreCore`, à garder identiques. Test : `node --test raccourci/ScoreCourse.test.js`.
 
 ## Travailler
 - `ScoreCore/` logique et tests, `Broadcast/` extension, `App/` interface, `project.yml` pour XcodeGen.
