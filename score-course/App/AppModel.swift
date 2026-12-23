@@ -8,6 +8,7 @@ final class AppModel: NSObject, ObservableObject {
         didSet { if settings != oldValue { store.settings = settings } }
     }
     @Published private(set) var history: [RideRecord]
+    @Published private(set) var measures: [TripMeasure]
     @Published private(set) var isReading = false
     @Published private(set) var notificationsAllowed = true
 
@@ -21,6 +22,7 @@ final class AppModel: NSObject, ObservableObject {
         self.store = store
         settings = store.settings
         history = store.history
+        measures = store.measures
         super.init()
         UNUserNotificationCenter.current().delegate = self
     }
@@ -34,6 +36,11 @@ final class AppModel: NSObject, ObservableObject {
             if reading != isReading { isReading = reading }
             try? await Task.sleep(nanoseconds: 1_000_000_000)
         }
+    }
+
+    func setActualTripMinutes(_ minutes: Int, for record: RideRecord) {
+        store.setActualTripMinutes(minutes, for: record)
+        measures = store.measures
     }
 
     func refreshPermission() {

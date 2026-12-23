@@ -11,7 +11,7 @@ Pas « cette course atteint-elle mon idéal ? » mais « rapporte-t-elle plus qu
 ## Référence du marché
 Point de départ, moyennes Uber 2025 [1] : 17,3 € par course, 21,8 min, 7,5 min d'attente. Avec 6 min d'approche et 12 km (hypothèses), cela fait 26 €/h après les frais au km, attente comprise.
 
-Ensuite, la référence se cale sur les offres reçues (200 dernières, un mois) : c'est le gain horaire `r` le plus élevé possible, solution de moyenne(max(0, net − r × durée)) = r × attente. La moyenne nationale pèse comme 20 offres ; plancher de 15 €/h.
+Ensuite, la référence se cale sur les offres reçues (200 dernières, un mois), dix fois plus sur celles du même moment (pointe, journée, nuit) : c'est le gain horaire `r` le plus élevé possible, solution de moyenne(max(0, net − r × durée)) = r × attente. La moyenne nationale pèse comme 20 offres ; plancher de 15 €/h.
 
 Limites : le chiffre de l'ARPE est national, et sa durée inclut l'approche quand elle est payée, ce qui rend la référence plutôt prudente.
 
@@ -24,10 +24,13 @@ Limites : le chiffre de l'ARPE est national, et sa durée inclut l'approche quan
 
 5 km en ville (8 si la course reste dans Paris), le reste sur route, 95 km/h au-delà de 35 km. La vitesse d'approche affichée par Uber reflète le trafic réel : elle corrige la vitesse au départ. Contrôle : Paris–CDG donne environ 45 min de jour, pour 35 à 60 min annoncées [3].
 
+**Apprentissage** : le chauffeur peut saisir la durée réelle d'une course. La correction vaut (60 + total réel) ÷ (60 + total estimé), entre 0,5 et 2 : quelques courses suffisent, une seule aberrante pèse peu.
+
 ## Autres hypothèses
 - **Coût au km** : 0,15 €. Énergie 0,08 à 0,13, entretien 0,04, assurance 0,02 à 0,03 ; électrique 0,09 à 0,12 au total [4]. Hors achat ou location du véhicule.
 - **Cotisations** : 0 % par défaut ; environ 21,7 % en micro-entreprise [4].
 - **Retour à vide** (**estimation**) : 5 km de Paris ou petite couronne vers la grande couronne, 70 % du trajet hors Île-de-France, rien vers un aéroport.
+- **Virgule perdue** : « 1704 € » devient 17,04 € (Uber affiche toujours les centimes) ; une approche à plus de 70 km/h est divisée par 10.
 - **Lecture douteuse** : moins de 0,30 €/km ou plus de 20 €/km.
 
 Minimums du secteur, à titre de repère : 9 € par course, 30 €/h d'activité, 1 €/km en course [5]. Les offres réelles reçues montrent parfois moins de 1 €/km.

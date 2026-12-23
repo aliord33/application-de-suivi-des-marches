@@ -4,7 +4,7 @@ import XCTest
 final class BannerAndStoreTests: XCTestCase {
     private let score = RideScore(
         price: 14.2, net: 9.5, hourlyRate: 31.7, netPerKm: 1.25, minutes: 18, km: 7.6, returnKm: 0,
-        isEstimated: true, marketRate: 26.3, meetsTarget: true, level: .green
+        isEstimated: true, rawTripMinutes: 12, marketRate: 26.3, meetsTarget: true, level: .green
     )
 
     func testTexteEtDureeDeLaBanniere() {
@@ -35,6 +35,10 @@ final class BannerAndStoreTests: XCTestCase {
         for index in 0..<25 { store.add(RideRecord(date: start.addingTimeInterval(Double(index)), score: score)) }
         XCTAssertEqual(store.history.count, 20)
         XCTAssertEqual(store.seenOffers.count, 25)
+        let ride = try XCTUnwrap(store.history.first)
+        store.setActualTripMinutes(15, for: ride)
+        store.setActualTripMinutes(18, for: ride)
+        XCTAssertEqual(store.measures, [TripMeasure(rideID: ride.id, estimated: 12, actual: 18)], "la dernière saisie remplace")
         XCTAssertEqual(store.history.first?.date, start.addingTimeInterval(24))
 
         XCTAssertFalse(store.isReading(at: start))

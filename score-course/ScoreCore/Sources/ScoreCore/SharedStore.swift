@@ -26,6 +26,7 @@ public final class SharedStore {
         static let settings = "settings"
         static let history = "history"
         static let seenOffers = "seenOffers"
+        static let measures = "measures"
         static let heartbeat = "heartbeat"
     }
 
@@ -55,6 +56,17 @@ public final class SharedStore {
     public private(set) var seenOffers: [SeenOffer] {
         get { read(Key.seenOffers) ?? [] }
         set { write(newValue, Key.seenOffers) }
+    }
+
+    /// Durées réelles saisies, les 50 dernières.
+    public private(set) var measures: [TripMeasure] {
+        get { read(Key.measures) ?? [] }
+        set { write(newValue, Key.measures) }
+    }
+
+    public func setActualTripMinutes(_ minutes: Int, for record: RideRecord) {
+        let measure = TripMeasure(rideID: record.id, estimated: record.score.rawTripMinutes, actual: minutes)
+        measures = Array((measures.filter { $0.rideID != record.id } + [measure]).suffix(50))
     }
 
     public func add(_ record: RideRecord) {

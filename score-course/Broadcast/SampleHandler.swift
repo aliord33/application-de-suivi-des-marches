@@ -34,7 +34,13 @@ final class SampleHandler: RPBroadcastSampleHandler {
         store.markReading(at: now)
         guard let lines = try? TextRecognizer.lines(in: image, orientation: orientation),
               let offer = gate.accept(ScreenReader.offer(in: lines), at: now) else { return }
-        let score = ProfitCalculator.calculate(offer, settings: store.settings, seenOffers: store.seenOffers, at: now)
+        let score = ProfitCalculator.calculate(
+            offer,
+            settings: store.settings,
+            seenOffers: store.seenOffers,
+            learnedCorrection: TripMeasure.correction(store.measures),
+            at: now
+        )
         BannerNotifier.show(BannerContent(score: score))
         store.add(RideRecord(date: now, score: score))
     }

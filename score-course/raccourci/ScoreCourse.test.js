@@ -1,7 +1,7 @@
 // node --test score-course/raccourci/ScoreCourse.test.js
 const test = require("node:test")
 const assert = require("node:assert/strict")
-const { REGLAGES, lireOffre, analyser, reference, meilleurTaux, memoriser, moment } = require("./ScoreCourse.js")
+const { REGLAGES, lireOffre, analyser, reference, meilleurTaux, memoriser, moment, correctionApprise } = require("./ScoreCourse.js")
 const { simuler, strategies, scenarios } = require("./simulation.js")
 const cas = require("../cas.json")
 
@@ -20,18 +20,28 @@ test("autres notifications ignorées", () => {
 test("lecture incomplète ou absurde : pas de score", () => {
   for (const texte of [undefined, "", "85,40 €\nVous êtes en ligne", "17 €\n9 min (2.1 km)", "17 €\nCourse de 23.8 km"])
     assert.equal(analyser(texte).message, NON_LUE)
-  for (const texte of [carte.replace("29.1", "291"), carte.replace("23,42", "2342")])
+  for (const texte of [carte.replace("29.1", "291"), carte.replace("23,42", "2")])
     assert.match(analyser(texte).message, /douteuse/)
 })
 
-test("la référence s'adapte aux offres reçues", () => {
-  const offres = (net) => Array(100).fill({ net, min: 30 })
-  const nationale = reference([], REGLAGES)
-  assert.ok(reference(offres(20), REGLAGES) > nationale)
-  assert.ok(reference(offres(8), REGLAGES) < nationale)
-  assert.equal(reference(offres(1), REGLAGES), 15, "plancher")
+test("virgule perdue à la lecture : réparée", () => {
+  // Vu sur une vraie capture : « 17,04 € » lu « 1704 € ».
+  assert.deepEqual(lireOffre(carte.replace("23,42", "2342")), lireOffre(carte))
+  assert.deepEqual(lireOffre(carte.replace("(1.3 km)", "(13 km)")), lireOffre(carte))
+  assert.equal(lireOffre("120,50 €\n9 min (6 km)\nCourse de 80 km").approche.km, 6, "valeur plausible conservée")
+})
+
+test("la référence s'adapte aux offres reçues, au même moment", () => {
+  const jour = new Date("2026-12-22T14:00")
+  const nuit = new Date("2026-12-22T23:00")
+  const offres = (net, date = jour) => Array(100).fill({ t: date.getTime(), net, min: 30 })
+  const nationale = reference([], REGLAGES, jour)
+  assert.ok(reference(offres(20), REGLAGES, jour) > nationale)
+  assert.ok(reference(offres(8), REGLAGES, jour) < nationale)
+  assert.equal(reference(offres(1), REGLAGES, jour), 15, "plancher")
+  assert.ok(reference(offres(20, nuit), REGLAGES, jour) < reference(offres(20), REGLAGES, jour))
   // Offres toutes identiques : le mieux est de toutes les prendre, soit net / (durée + attente).
-  assert.ok(Math.abs(meilleurTaux(offres(15), 7.5) - 15 / (37.5 / 60)) < 1e-6)
+  assert.ok(Math.abs(meilleurTaux(offres(15).map((o) => ({ ...o, poids: 1 })), 7.5) - 15 / (37.5 / 60)) < 1e-6)
 })
 
 test("une offre relue ne compte qu'une fois", () => {
@@ -40,6 +50,17 @@ test("une offre relue ne compte qu'une fois", () => {
   assert.equal(memoriser(une, { ...memo, t: 1e12 + 60000 }).length, 1)
   assert.equal(memoriser(une, { ...memo, t: 1e12 + 300000 }).length, 2)
   assert.equal(memoriser(une, { ...memo, t: 1e12 + 40 * 86400000 }).length, 1, "oubliée après un mois")
+})
+
+test("les durées réelles corrigent l'estimation", () => {
+  assert.equal(correctionApprise([{ brut: 30 }]), 1)
+  assert.equal(correctionApprise([{ brut: 30, reel: 45 }, { brut: 30, reel: 45 }]), 1.25)
+  assert.equal(correctionApprise(Array(50).fill({ brut: 10, reel: 100 })), 2, "bornée")
+  const options = { date: new Date("2026-12-22T14:00") }
+  const avant = analyser(carte, options).memo
+  const apres = analyser(carte, { ...options, offres: Array(20).fill({ ...avant, t: 0, reel: avant.brut * 1.5 }) }).memo
+  assert.ok(apres.min > avant.min * 1.2)
+  assert.equal(apres.brut, avant.brut, "l'estimation brute ne dérive pas")
 })
 
 test("moments de la journée", () => {

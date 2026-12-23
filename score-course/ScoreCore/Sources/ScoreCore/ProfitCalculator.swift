@@ -51,6 +51,8 @@ public struct RideScore: Codable, Equatable {
     public let returnKm: Double
     /// La durée du trajet a été estimée, faute d'être affichée par Uber.
     public let isEstimated: Bool
+    /// Durée estimée du trajet client avant correction, pour la comparer à la durée réelle.
+    public let rawTripMinutes: Int
     /// Ce que rapporte le marché, en €/h, attente comprise.
     public let marketRate: Double
     /// L'objectif personnel du chauffeur est atteint.
@@ -66,11 +68,13 @@ public enum ProfitCalculator {
         _ offer: RideOffer,
         settings: RideSettings,
         seenOffers: [SeenOffer] = [],
+        learnedCorrection: Double = 1,
         at date: Date = Date(),
         calendar: Calendar = Calendar(identifier: .gregorian)
     ) -> RideScore {
+        let correction = settings.durationFactor * learnedCorrection
         let tripMinutes = offer.trip.minutes
-            ?? DurationEstimator.tripMinutes(offer, at: date, calendar: calendar, factor: settings.durationFactor)
+            ?? DurationEstimator.tripMinutes(offer, at: date, calendar: calendar, factor: correction)
         let returnKm = DurationEstimator.returnKm(offer)
         let km = offer.pickup.km + offer.trip.km + returnKm
         let minutes = (offer.pickup.minutes ?? 0) + tripMinutes + settings.fixedMarginMinutes
@@ -79,7 +83,7 @@ public enum ProfitCalculator {
         let paid = offer.price * (offer.isNetOfFees ? 1 : 1 - settings.commissionPercent / 100)
         let net = paid * (1 - settings.contributionsPercent / 100) - km * settings.costPerKm
         let hourlyRate = minutes > 0 ? net / (Double(minutes) / 60) : 0
-        let marketRate = MarketReference.hourlyRate(offers: seenOffers, settings: settings)
+        let marketRate = MarketReference.hourlyRate(offers: seenOffers, settings: settings, at: date, calendar: calendar)
         let targetNet = max(
             settings.targetHourlyRate * Double(minutes) / 60,
             settings.targetPerTripMinute * Double(tripMinutes)
@@ -93,6 +97,7 @@ public enum ProfitCalculator {
             km: km,
             returnKm: returnKm,
             isEstimated: offer.trip.minutes == nil,
+            rawTripMinutes: offer.trip.minutes ?? Int((Double(tripMinutes) / correction).rounded()),
             marketRate: marketRate,
             meetsTarget: net >= targetNet,
             level: level(net: net, hourlyRate: hourlyRate, marketRate: marketRate)

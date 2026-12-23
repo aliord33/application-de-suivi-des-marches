@@ -23,6 +23,8 @@ public enum MarketReference {
 
     /// La référence nationale pèse comme 20 offres face à celles du chauffeur.
     private static let nationalWeight = 20.0
+    /// Une offre de nuit renseigne peu sur la pointe.
+    private static let otherPartWeight = 0.1
     /// Jamais de vert en dessous, même si toutes les offres sont mauvaises.
     private static let floor = 15.0
 
@@ -31,22 +33,44 @@ public enum MarketReference {
         return net / ((averageMinutes + settings.waitMinutes) / 60)
     }
 
-    public static func hourlyRate(offers: [SeenOffer], settings: RideSettings) -> Double {
+    /// Part de la moyenne nationale, puis se cale sur les offres reçues, surtout au même moment de la journée.
+    static func hourlyRate(offers: [SeenOffer], settings: RideSettings, at date: Date, calendar: Calendar) -> Double {
         let national = Self.national(settings)
         guard !offers.isEmpty else { return national }
-        let count = Double(offers.count)
-        let lived = bestRate(offers, waitMinutes: settings.waitMinutes)
-        return max(floor, (nationalWeight * national + count * lived) / (nationalWeight + count))
+        let now = DayPart(date, calendar: calendar)
+        let weighted = offers.map { (offer: $0, weight: DayPart($0.date, calendar: calendar) == now ? 1 : otherPartWeight) }
+        let weight = weighted.reduce(0) { $0 + $1.weight }
+        let lived = bestRate(weighted, waitMinutes: settings.waitMinutes)
+        return max(floor, (nationalWeight * national + weight * lived) / (nationalWeight + weight))
     }
 
     /// Le r tel que : moyenne(max(0, net - r × durée)) = r × attente.
-    static func bestRate(_ offers: [SeenOffer], waitMinutes: Double) -> Double {
+    private static func bestRate(_ offers: [(offer: SeenOffer, weight: Double)], waitMinutes: Double) -> Double {
+        let weight = offers.reduce(0) { $0 + $1.weight }
         var low = 0.0, high = 200.0
         for _ in 0..<50 {
             let rate = (low + high) / 2
-            let surplus = offers.reduce(0) { $0 + max(0, $1.net - rate * Double($1.minutes) / 60) } / Double(offers.count)
-            if surplus > rate * waitMinutes / 60 { low = rate } else { high = rate }
+            var surplus = 0.0
+            for (offer, weight) in offers {
+                surplus += weight * max(0, offer.net - rate * Double(offer.minutes) / 60)
+            }
+            if surplus / weight > rate * waitMinutes / 60 { low = rate } else { high = rate }
         }
         return low
+    }
+}
+
+/// Durée réelle d'un trajet, saisie par le chauffeur.
+public struct TripMeasure: Codable, Equatable {
+    public let rideID: UUID
+    public let estimated: Int
+    public let actual: Int
+
+    /// Rapport entre durées réelles et estimées ; 1 tant que rien n'est saisi.
+    public static func correction(_ measures: [TripMeasure]) -> Double {
+        let caution = 60.0
+        let actual = measures.reduce(caution) { $0 + Double($1.actual) }
+        let estimated = measures.reduce(caution) { $0 + Double($1.estimated) }
+        return min(2, max(0.5, actual / estimated))
     }
 }

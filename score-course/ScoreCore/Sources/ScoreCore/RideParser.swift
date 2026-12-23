@@ -64,9 +64,12 @@ public enum RideParser {
     /// Renvoie nil si le prix en euros ou toute durée/distance manque.
     public static func parse(_ text: String) -> RideOffer? {
         guard let priceMatch = price.matches(in: text).first,
-              let amount = decimal(priceMatch.group(1, in: text)) else { return nil }
+              let amount = readPrice(priceMatch.group(1, in: text)) else { return nil }
         var matches = Array(leg.matches(in: text).prefix(2))
         var legs = matches.compactMap { toLeg($0, in: text) }
+        if legs.count == 2 || !tripWithoutDuration.matches(in: text).isEmpty, let pickup = legs.first {
+            legs[0] = repaired(pickup)
+        }
         if let match = tripWithoutDuration.matches(in: text).first, let km = decimal(match.group(1, in: text)) {
             legs = legs.prefix(1) + [Leg(minutes: nil, km: km)]
             matches = matches.prefix(1) + [match]
@@ -91,6 +94,19 @@ public enum RideParser {
 
     private static func department(in address: String) -> String? {
         postalCode.matches(in: address).first?.group(1, in: address)
+    }
+
+    /// Uber affiche toujours les centimes : « 1704 € » est un « 17,04 € » dont la virgule n'a pas été lue.
+    private static func readPrice(_ text: String?) -> Double? {
+        guard let text, let value = decimal(text) else { return nil }
+        return text.count >= 3 && text.allSatisfy(\.isNumber) ? value / 100 : value
+    }
+
+    /// De même, « 9 min (21 km) » est une approche de 2.1 km : personne ne roule à 140 km/h en ville.
+    private static func repaired(_ pickup: Leg) -> Leg {
+        guard let minutes = pickup.minutes, pickup.km == pickup.km.rounded(),
+              pickup.km > 70 * Double(minutes) / 60 else { return pickup }
+        return Leg(minutes: minutes, km: pickup.km / 10)
     }
 
     private static func toLeg(_ match: NSTextCheckingResult, in text: String) -> Leg? {

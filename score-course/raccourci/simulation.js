@@ -35,12 +35,13 @@ const strategies = {
 
 function simuler(choisir, niveauPrix, erreurDuree, attente, heures = 3000) {
   graine = 42
+  const midi = new Date("2026-12-22T14:00") // marché constant : un seul moment
   const vues = []
   let cache = null
   const reglages = { ...REGLAGES, attenteMinutes: attente } // le chauffeur règle son attente habituelle
   const marche = {
     nationale: referenceNationale(reglages),
-    apprise: () => (cache ??= reference(vues, reglages)),
+    apprise: () => (cache ??= reference(vues, reglages, midi)),
   }
   let temps = 0, gain = 0, recues = 0, prises = 0
   while (temps < heures * 60) {
@@ -48,7 +49,7 @@ function simuler(choisir, niveauPrix, erreurDuree, attente, heures = 3000) {
     const o = offreAuHasard(niveauPrix, erreurDuree)
     recues++
     if (choisir(o, marche)) { temps += o.min; gain += o.net; prises++ }
-    vues.push({ net: o.net, min: o.minEstime })
+    vues.push({ t: midi.getTime(), net: o.net, min: o.minEstime })
     if (vues.length > 200) vues.shift()
     if (recues % 10 === 0) cache = null
   }

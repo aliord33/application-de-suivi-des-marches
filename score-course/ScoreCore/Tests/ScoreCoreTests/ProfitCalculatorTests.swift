@@ -26,13 +26,29 @@ final class ProfitCalculatorTests: XCTestCase {
     }
 
     func testReferenceSAdapteAuxOffresRecues() {
-        func rate(_ net: Double?) -> Double {
-            let offers = net.map { Array(repeating: SeenOffer(date: Date(), net: $0, minutes: 30), count: 100) } ?? []
-            return MarketReference.hourlyRate(offers: offers, settings: RideSettings())
+        let calendar = Calendar(identifier: .gregorian)
+        let day = calendar.date(from: DateComponents(year: 2026, month: 12, day: 22, hour: 14))!
+        let night = calendar.date(from: DateComponents(year: 2026, month: 12, day: 22, hour: 23))!
+        func rate(_ net: Double?, seenAt date: Date? = nil) -> Double {
+            let offer = net.map { SeenOffer(date: date ?? day, net: $0, minutes: 30) }
+            let offers = offer.map { Array(repeating: $0, count: 100) } ?? []
+            return MarketReference.hourlyRate(offers: offers, settings: RideSettings(), at: day, calendar: calendar)
         }
+        XCTAssertLessThan(rate(20, seenAt: night), rate(20))
         XCTAssertGreaterThan(rate(20), rate(nil))
         XCTAssertLessThan(rate(8), rate(nil))
         XCTAssertEqual(rate(1), 15)
+    }
+
+    func testDureesReellesCorrigentLEstimation() {
+        func measure(_ estimated: Int, _ actual: Int) -> TripMeasure { TripMeasure(rideID: UUID(), estimated: estimated, actual: actual) }
+        XCTAssertEqual(TripMeasure.correction([]), 1)
+        XCTAssertEqual(TripMeasure.correction([measure(30, 45), measure(30, 45)]), 1.25)
+        let offer = RideOffer(price: 20, pickup: Leg(minutes: 5, km: 2), trip: Leg(minutes: nil, km: 20), isNetOfFees: true)
+        let before = ProfitCalculator.calculate(offer, settings: RideSettings())
+        let after = ProfitCalculator.calculate(offer, settings: RideSettings(), learnedCorrection: 1.25)
+        XCTAssertGreaterThan(after.minutes, before.minutes)
+        XCTAssertEqual(after.rawTripMinutes, before.rawTripMinutes)
     }
 
     func testNetNegatifEtDivisionParZero() {

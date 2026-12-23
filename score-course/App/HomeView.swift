@@ -3,6 +3,8 @@ import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject private var model: AppModel
+    @State private var measuredRide: RideRecord?
+    @State private var minutesText = ""
     @State private var showsSettings = ProcessInfo.processInfo.arguments.contains("-settings")
 
     var body: some View {
@@ -27,6 +29,20 @@ struct HomeView: View {
                     .accessibilityLabel("Réglages")
             }
             .navigationDestination(isPresented: $showsSettings) { SettingsView() }
+        }
+        .alert("Durée réelle du trajet", isPresented: Binding(
+            get: { measuredRide != nil },
+            set: { if !$0 { measuredRide = nil } }
+        ), presenting: measuredRide) { record in
+            TextField("minutes", text: $minutesText).keyboardType(.numberPad)
+            Button("Enregistrer") {
+                if let minutes = Int(minutesText), (1...600).contains(minutes) {
+                    model.setActualTripMinutes(minutes, for: record)
+                }
+            }
+            Button("Annuler", role: .cancel) {}
+        } message: { _ in
+            Text("En minutes, client à bord, sans l'approche.")
         }
         .task { await model.watchStore() }
     }
@@ -53,9 +69,18 @@ struct HomeView: View {
 
     private var historyCard: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("Historique").font(.title3.bold()).padding(.bottom, 8)
+            Text("Historique").font(.title3.bold())
+            Text("Touchez une course faite pour saisir sa durée réelle.")
+                .font(.footnote).foregroundStyle(.secondary).padding(.bottom, 8)
             ForEach(model.history) { record in
-                HistoryRow(record: record)
+                Button {
+                    minutesText = ""
+                    measuredRide = record
+                } label: {
+                    HistoryRow(record: record, isMeasured: model.measures.contains { $0.rideID == record.id })
+                }
+                .buttonStyle(.plain)
+                .disabled(!record.score.isEstimated)
                 if record.id != model.history.last?.id { Divider() }
             }
         }
@@ -112,19 +137,21 @@ private struct LastRideCard: View {
 
 private struct HistoryRow: View {
     let record: RideRecord
+    let isMeasured: Bool
 
     var body: some View {
         let score = record.score
         HStack(spacing: 12) {
             Dot(color: score.level.color)
             VStack(alignment: .leading, spacing: 2) {
-                Text(Format.euros(score.price)).font(.headline)
+                Text(Format.euros(score.price) + (isMeasured ? " ✓" : "")).font(.headline)
                 Text("\(Format.euros(score.net)) net").font(.subheadline).foregroundStyle(.secondary)
             }
             Spacer()
             Text(Format.hourlyRate(score.hourlyRate)).font(.title2.bold())
         }
         .padding(.vertical, 10)
+        .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityValue(score.level.label)
     }

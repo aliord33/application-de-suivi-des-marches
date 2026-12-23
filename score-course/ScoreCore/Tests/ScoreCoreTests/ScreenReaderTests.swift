@@ -62,7 +62,13 @@ final class ScreenReaderTests: XCTestCase {
 
     func testValeursImpossiblesRefusees() {
         XCTAssertNil(ScreenReader.offer(in: realCard("17,86 €", "9 min (2.1 km)", "Course de 238 km")), "point perdu")
-        XCTAssertNil(ScreenReader.offer(in: realCard("1786 €", "9 min (2.1 km)", "Course de 23.8 km")), "virgule perdue")
+        XCTAssertNil(ScreenReader.offer(in: realCard("2 €", "9 min (2.1 km)", "Course de 23.8 km")), "prix tronqué")
+    }
+
+    func testVirgulePerdueReparee() {
+        let expected = realOffer(17.86, 9, 2.1, 23.8)
+        XCTAssertEqual(ScreenReader.offer(in: realCard("1786 €", "9 min (2.1 km)", "Course de 23.8 km")), expected)
+        XCTAssertEqual(ScreenReader.offer(in: realCard("17,86 €", "9 min (21 km)", "Course de 23.8 km")), expected)
     }
 
     func testMentionNetDeFraisClignotante() {

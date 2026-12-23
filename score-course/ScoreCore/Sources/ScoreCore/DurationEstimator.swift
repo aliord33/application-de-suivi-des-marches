@@ -1,5 +1,21 @@
 import Foundation
 
+enum DayPart {
+    case rush, day, night
+
+    init(_ date: Date, calendar: Calendar) {
+        let hour = calendar.component(.hour, from: date)
+        let isWeekday = (2...6).contains(calendar.component(.weekday, from: date))
+        if hour >= 21 || hour < 6 {
+            self = .night
+        } else if isWeekday, (7..<10).contains(hour) || (16..<20).contains(hour) {
+            self = .rush
+        } else {
+            self = .day
+        }
+    }
+}
+
 /// Estime ce qu'Uber n'affiche pas : la durée du trajet et le retour à vide. Sources : CALCULS.md.
 /// Même calcul que `raccourci/ScoreCourse.js`, vérifié par `cas.json`.
 enum DurationEstimator {
@@ -12,13 +28,11 @@ enum DurationEstimator {
     private static let outerSuburbs: Set = ["77", "78", "91", "95"]
 
     private static func speeds(at date: Date, calendar: Calendar) -> Speeds {
-        let hour = calendar.component(.hour, from: date)
-        if hour >= 21 || hour < 6 { return Speeds(paris: 20, suburb: 28, road: 70) }
-        let isWeekday = (2...6).contains(calendar.component(.weekday, from: date))
-        if isWeekday, (7..<10).contains(hour) || (16..<20).contains(hour) {
-            return Speeds(paris: 10, suburb: 17, road: 40)
+        switch DayPart(date, calendar: calendar) {
+        case .rush: return Speeds(paris: 10, suburb: 17, road: 40)
+        case .day: return Speeds(paris: 12, suburb: 22, road: 55)
+        case .night: return Speeds(paris: 20, suburb: 28, road: 70)
         }
-        return Speeds(paris: 12, suburb: 22, road: 55)
     }
 
     /// Départ et arrivée en ville, le reste sur route.
