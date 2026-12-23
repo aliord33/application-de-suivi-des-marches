@@ -451,10 +451,15 @@ async function av(tool,args){if(!mcp)throw {code:'server_not_connected'};if(cpt(
 function majCours(a,o){if(!o)return;const p=parseN(o.p);if(p==null)return;const old=S.q[a.id]||{};
  const q=Object.assign({},old,o,{p,t:o.t||Date.now()});S.q[a.id]=q;
  const h=S.hist[a.id]||(S.hist[a.id]=[]);const l=h[h.length-1];if(!l||Date.now()-l.t>120000||l.p!==p){h.push({t:Date.now(),p});if(h.length>96)h.shift()}
- verifierAlertes(a,p)}
+ verifierAlertes(a,p);
+ // Argent : si le spot Alpha Vantage manque ou date de plus de 3 h (25 requêtes/jour épuisées), estimation d'après le fonds SLV
+ if(a.id==='SLV'){const g=A('XAG'),qx=S.q.XAG;if(g&&(!qx||qx.estSlv||Date.now()-(qx.t||0)>3*3600000)){const r=(S.ratioAg&&S.ratioAg.r)||1.114;
+  majCours(g,{p:p*r,pc:o.pc!=null?o.pc:null,pr:o.pr?o.pr*r:null,src:'≈ estimé via SLV (spot indisponible)',estSlv:true,t:o.t||Date.now()})}}
+ else if(a.id==='XAG'&&!o.estSlv&&S.q.XAG){S.q.XAG.estSlv=false;if(o.pc===undefined)S.q.XAG.pc=null}}
 function pct(a){const q=S.q[a.id];if(!q)return null;if(q.pc!=null)return q.pc;if(q.pr)return (q.p-q.pr)/q.pr*100;return null}
 let groupe=0,dernierTd=0,minuteurCours=null;
-function symbolesTd(){return S.list.filter(a=>a.td)}
+// Argent d'abord (SLV sert aussi à estimer l'once), puis les valeurs avec une position ouverte, puis le reste de la liste
+function symbolesTd(){const rang=a=>a.id==='SLV'?0:S.positions.some(x=>x.a===a.id)?1:2;return S.list.filter(a=>a.td).map((a,i)=>[a,i]).sort((x,y)=>rang(x[0])-rang(y[0])||x[1]-y[1]).map(x=>x[0])}
 async function tourTd(){if(!mcp||document.hidden)return;const L=symbolesTd();if(!L.length)return;
  if(cpt().td>S.cfg.maxTd-60){etat.td='err';etat.msgTd='Twelve Data : crédits du jour presque épuisés, cours figés (60 crédits gardés pour les graphiques).';rafraichir();return}
  const g=[];for(let i=0;i<L.length;i+=3)g.push(L.slice(i,i+3));const lot=g[groupe%g.length];groupe++;dernierTd=Date.now();
