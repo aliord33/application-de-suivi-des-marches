@@ -26,3 +26,13 @@ Ce n'est pas un conseil financier.
 - En ligne : https://atelier-marches.expo.app (Expo Hosting, offre gratuite). Safari › Partager › « Sur l'écran d'accueil ».
 - Mise à jour : `npx expo export -p web` puis `npx eas-cli deploy --prod`.
 - Limites : pas de notifications (rappels, alertes) ni d'import du Calendrier ; données séparées de celles d'Expo Go.
+
+## Contenu du dépôt
+
+| Dossier | Contenu |
+|---|---|
+| `/` | App Expo / React Native « Atelier marchés » (iOS et web) |
+| `page-claude/` | Version artefact Claude de l'app (une seule page HTML, connecteurs Twelve Data et Alpha Vantage) et ses tests (`page-claude/tests/`) |
+| `jalon-1/` | Première version (jalon 1 : squelette, stockage, agenda, formules testées) |
+
+Aucune clé API n'est dans le code : elles sont saisies dans l'app et stockées localement. Ce n'est pas un conseil financier.
