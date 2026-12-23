@@ -13,4 +13,4 @@ const ecr=(f,o)=>{fs.writeFileSync(path.join(dossier,f),JSON.stringify(o,null,1)
 const N=bloc('/*GROS-TITRES-DEBUT*/','/*GROS-TITRES-FIN*/','NEWS');if(N&&Array.isArray(N.items))ecr('actus.json',N);
 const F=bloc('/*FICHES-DEBUT*/','/*FICHES-FIN*/','FICHES');if(F&&F.items)ecr('fiches.json',F);
 const P=bloc('/*PROJECTIONS-DEBUT*/','/*PROJECTIONS-FIN*/','PROJ');if(P&&P.lignes)ecr('projections.json',P);
-if(tauxF){let t=JSON.parse(fs.readFileSync(tauxF,'utf8'));if(t&&t.data)t=t.data;if(t&&t.items){ecr('taux.json',{maj:t.maj||null,items:Object.fromEntries(Object.entries(t.items).map(([k,v])=>[k,{p:v.p,pr:v.pr,date:v.date,src:v.src,serie:v.serie}]))})}}
+if(tauxF){const brut=fs.readFileSync(tauxF,'utf8');let t;try{t=JSON.parse(brut)}catch(e){const l=brut.split('\n').find(x=>x.trim().startsWith('{'));t=l?JSON.parse(l):null}if(t&&t.data)t=t.data;if(t&&t.items){ecr('taux.json',{maj:t.maj||null,items:Object.fromEntries(Object.entries(t.items).map(([k,v])=>[k,{p:v.p,pr:v.pr,date:v.date,src:v.src,serie:v.serie}]))})}}
