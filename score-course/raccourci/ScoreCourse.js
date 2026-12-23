@@ -281,8 +281,7 @@ async function principal() {
   Script.complete()
 }
 
-if (typeof Script !== "undefined") {
-  principal()
-} else {
-  module.exports = { REGLAGES, lireOffre, analyser, reference, referenceNationale, meilleurTaux, memoriser, moment, correctionApprise }
-}
+if (typeof Script !== "undefined") principal()
+else module.exports = { REGLAGES, lireOffre, analyser, reference, referenceNationale, meilleurTaux, memoriser, moment, correctionApprise }
+
+// Fin du script : si cette ligne est visible dans Scriptable, tout a été copié.
