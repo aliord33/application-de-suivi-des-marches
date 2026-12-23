@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Atelier marchés",
+    "slug": "atelier-marches",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "com.aliord.ateliermarches",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "backgroundColor": "#0c0c0f",
+    "plugins": [
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "L'app lit ton Calendrier seulement pour importer les annonces emploi et inflation US que tu choisis."
+        }
+      ]
+    ],
+    "owner": "aliord",
+    "extra": {
+      "eas": {
+        "projectId": "166be37e-edb1-46c0-84fd-c13963172cc4"
+      }
+    },
+    "icon": "./assets/icon.png",
+    "web": {
+      "output": "single",
+      "favicon": "./public/favicon.png",
+      "name": "Atelier marchés",
+      "shortName": "Marchés",
+      "backgroundColor": "#0c0c0f",
+      "themeColor": "#0c0c0f"
+    }
+  }
+}
