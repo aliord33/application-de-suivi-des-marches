@@ -76,6 +76,7 @@ extension AppModel: UNUserNotificationCenterDelegate {
 /// Données d'exemple pour les captures d'écran (argument de lancement `-demo`).
 private enum Demo {
     static func fill(_ store: SharedStore) {
+        guard store.history.isEmpty else { return }
         let rides = [(6.10, 6, 2.8, 14, 5.1), (9.80, 4, 1.5, 22, 7.9), (22.90, 5, 2.0, 25, 13.8), (14.20, 3, 1.2, 12, 6.4)]
         for (index, ride) in rides.enumerated() {
             let offer = RideOffer(

@@ -42,11 +42,14 @@ jobs:
           capture() {
             xcrun simctl ui "$ID" appearance "$2"
             xcrun simctl launch --terminate-running-process "$ID" fr.scorecourse ${@:3}
-            sleep 6
+            sleep 10
             xcrun simctl io "$ID" screenshot "build/captures/$1.png"
           }
+          # Premier lancement à blanc : sur un simulateur neuf, il est trop lent pour être photographié.
+          xcrun simctl launch "$ID" fr.scorecourse
+          sleep 45
           capture accueil-clair light -demo
-          capture accueil-sombre dark
+          capture accueil-sombre dark -demo
           capture reglages light -settings
 
       - name: Compilation pour iPhone (non signée)
