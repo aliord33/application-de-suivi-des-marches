@@ -1,36 +1,57 @@
-// node --test score-course/raccourci/
+// node --test score-course/raccourci/ScoreCourse.test.js
 const test = require("node:test")
 const assert = require("node:assert/strict")
-const { lireOffre, message } = require("./ScoreCourse.js")
+const { REGLAGES, lireOffre, analyser, reference, meilleurTaux, memoriser, moment } = require("./ScoreCourse.js")
+const { simuler, strategies, scenarios } = require("./simulation.js")
+const cas = require("../cas.json")
 
-// Présentation réelle d'Uber, adresses inventées.
-const carte = (prix, approche, trajet, plus = "") =>
-  `04:58\n5G\nParis\nUberX\nExclusivité\n${prix}\n4,86\nMontant net de frais\n${plus}${approche}\n5 Rue des Exemples, 75000, Paris\n${trajet}\nTerminal 9, 95000, Paris\nAccepter`
+const carte = cas.find((c) => c.nom === "supplément inclus").texte
+const NON_LUE = "⚪️ Offre non lue, recommencez"
 
-test("vraies cartes", () => {
-  const cas = [
-    ["12,64 €", "6 min • 1.2 km", "Course de 11.2 km", "🔴 21 €/h\n10,78 € net · ≈ 31 min · 12,4 km"],
-    ["17,86 €", "9 min (2.1 km)", "Course de 23.8 km", "🔴 17 €/h\n13,97 € net · ≈ 50 min · 25,9 km"],
-    ["23,94 €", "6 min (2.2 km)", "Course de 31.9 km", "🔴 20 €/h\n18,83 € net · ≈ 56 min · 34,1 km"],
-    ["10,08 €", "8 min (2.6 km)", "Course de 10.3 km", "🔴 15 €/h\n8,14 € net · ≈ 32 min · 12,9 km"],
-    ["17,04 €", "3 min (0.9 km)", "Course de 16.1 km", "🔴 26 €/h\n14,49 € net · ≈ 34 min · 17,0 km"],
-  ]
-  for (const [prix, approche, trajet, attendu] of cas) assert.equal(message(carte(prix, approche, trajet)), attendu)
+for (const { nom, date, texte, message } of cas) {
+  test(nom, () => assert.equal(analyser(texte, { date: new Date(date) }).message, message))
+}
+
+test("autres notifications ignorées", () => {
+  const bruit = "99,99 € · 45 min · 21,5 km\nCourse 38 min (19,4 km) · 0,83 €/km\n🔴 21 €/h (marché 26 €/h)\n10,78 € net · ≈ 31 min · 12,4 km\n"
+  assert.deepEqual(lireOffre(bruit + carte), lireOffre(carte))
 })
 
-test("supplément inclus et notifications ignorés", () => {
-  const texte = "99,99 € · 45 min · 21,5 km\nCourse 38 min (19,4 km) · 0,83 €/km\n🔴 21 €/h\n10,78 € net · ≈ 31 min · 12,4 km\n" +
-    carte("23,42 €", "4 min (1.3 km)", "Course de 29.1 km", "+4,18 € inclus pour la prise en charge pr...\n")
-  assert.deepEqual(lireOffre(texte), {
-    prix: 23.42, approche: { min: 4, km: 1.3 }, trajet: { min: null, km: 29.1 }, netDeFrais: true,
-  })
-})
-
-test("trajet avec durée, commission déduite", () => {
-  assert.equal(message("14,20 €\n3 min (1,2 km)\nTrajet de 12 min (6,4 km)"), "🟠 32 €/h\n9,51 € net · 18 min · 7,6 km")
-})
-
-test("lecture incomplète : pas de score", () => {
+test("lecture incomplète ou absurde : pas de score", () => {
   for (const texte of [undefined, "", "85,40 €\nVous êtes en ligne", "17 €\n9 min (2.1 km)", "17 €\nCourse de 23.8 km"])
-    assert.equal(message(texte), "⚪️ Offre non lue, recommencez")
+    assert.equal(analyser(texte).message, NON_LUE)
+  for (const texte of [carte.replace("29.1", "291"), carte.replace("23,42", "2342")])
+    assert.match(analyser(texte).message, /douteuse/)
+})
+
+test("la référence s'adapte aux offres reçues", () => {
+  const offres = (net) => Array(100).fill({ net, min: 30 })
+  const nationale = reference([], REGLAGES)
+  assert.ok(reference(offres(20), REGLAGES) > nationale)
+  assert.ok(reference(offres(8), REGLAGES) < nationale)
+  assert.equal(reference(offres(1), REGLAGES), 15, "plancher")
+  // Offres toutes identiques : le mieux est de toutes les prendre, soit net / (durée + attente).
+  assert.ok(Math.abs(meilleurTaux(offres(15), 7.5) - 15 / (37.5 / 60)) < 1e-6)
+})
+
+test("une offre relue ne compte qu'une fois", () => {
+  const memo = { t: 1e12, prix: 10, km: 5, net: 9, min: 20 }
+  const une = memoriser([], memo)
+  assert.equal(memoriser(une, { ...memo, t: 1e12 + 60000 }).length, 1)
+  assert.equal(memoriser(une, { ...memo, t: 1e12 + 300000 }).length, 2)
+  assert.equal(memoriser(une, { ...memo, t: 1e12 + 40 * 86400000 }).length, 1, "oubliée après un mois")
+})
+
+test("moments de la journée", () => {
+  assert.equal(moment(new Date("2026-12-22T08:00")), "pointe")
+  assert.equal(moment(new Date("2026-12-26T08:00")), "jour")
+  assert.equal(moment(new Date("2026-12-22T23:00")), "nuit")
+})
+
+test("la simulation confirme la stratégie", () => {
+  for (const [nom, params] of Object.entries(scenarios)) {
+    const gain = (strategie) => simuler(strategies[strategie], ...params).parHeure
+    assert.ok(gain("marché appris, orange et vert") >= gain("tout accepter"), nom)
+    assert.ok(gain("marché appris, orange et vert") > gain("30 €/h et 1 €/min"), nom)
+  }
 })

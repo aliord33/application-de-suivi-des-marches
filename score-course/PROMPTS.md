@@ -9,7 +9,7 @@
 > Lis score-course/CLAUDE.md. Sur la capture jointe, l'appli affiche [X], j'attendais [Y]. Ajoute un test avec des adresses inventées, corrige, pousse.
 
 **Régler les durées**
-> Lis score-course/CLAUDE.md. Mes temps réels : 10 km = [..] min, 30 km = [..] min. Ajuste citySpeed et roadSpeed par défaut, mets les tests à jour, pousse.
+> Lis score-course/CLAUDE.md. Mes temps réels : [départ] → [arrivée], [..] km, [heure], [..] min. Ajuste les vitesses (JS et Swift), régénère cas.json, pousse.
 
 **La lecture s'arrête seule**
 > Lis score-course/CLAUDE.md. La lecture s'arrête après [..] secondes sur mon [modèle d'iPhone]. Réduis la mémoire de Broadcast/SampleHandler.swift, pousse.

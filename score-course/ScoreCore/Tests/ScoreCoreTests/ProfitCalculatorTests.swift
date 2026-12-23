@@ -2,65 +2,45 @@ import XCTest
 @testable import ScoreCore
 
 final class ProfitCalculatorTests: XCTestCase {
-    /// Sans frais, sur 60 min : le taux horaire est égal au prix.
-    private let noCosts = RideSettings(commissionPercent: 0, costPerKm: 0, targetHourlyRate: 20, targetPerTripMinute: 0, fixedMarginMinutes: 0)
-
-    private func ride(_ price: Double, _ settings: RideSettings, trip: Leg = Leg(minutes: 60, km: 10)) -> RideScore {
-        ProfitCalculator.calculate(RideOffer(price: price, pickup: .none, trip: trip), settings: settings)
+    private struct SharedCase: Decodable {
+        let nom, date, texte, message: String
     }
 
-    func testReglagesParDefaut() {
-        let offer = RideOffer(price: 14.20, pickup: Leg(minutes: 3, km: 1.2), trip: Leg(minutes: 12, km: 6.4))
-        let score = ProfitCalculator.calculate(offer, settings: RideSettings())
-        XCTAssertEqual(score.km, 7.6, accuracy: 1e-9)
-        XCTAssertEqual(score.minutes, 18)
-        XCTAssertEqual(score.net, 9.51, accuracy: 1e-9)
-        XCTAssertEqual(score.hourlyRate, 31.7, accuracy: 1e-9)
-        XCTAssertEqual(score.netPerKm, 9.51 / 7.6, accuracy: 1e-9)
-        XCTAssertEqual(score.level, .orange)
-    }
-
-    func testOffreNetteDeFraisSansDuree() {
-        // Approche 6 min ; trajet estimé : 5 km à 20 km/h + 6,2 km à 50 km/h = 22 min ; marge 3 min.
-        let offer = RideOffer(price: 12.64, pickup: Leg(minutes: 6, km: 1.2), trip: Leg(minutes: nil, km: 11.2), isNetOfFees: true)
-        let score = ProfitCalculator.calculate(offer, settings: RideSettings())
-        XCTAssertTrue(score.isEstimated)
-        XCTAssertEqual(score.minutes, 31)
-        XCTAssertEqual(score.net, 12.64 - 12.4 * 0.15, accuracy: 1e-9)
-        XCTAssertEqual(score.hourlyRate, 10.78 / 31 * 60, accuracy: 1e-9)
-        XCTAssertEqual(score.level, .red)
-    }
-
-    func testLObjectifLePlusExigeantSApplique() {
-        func level(_ price: Double, pickup: Int, trip: Int) -> Level {
-            let offer = RideOffer(price: price, pickup: Leg(minutes: pickup, km: 0), trip: Leg(minutes: trip, km: 0), isNetOfFees: true)
-            return ProfitCalculator.calculate(offer, settings: RideSettings(fixedMarginMinutes: 0)).level
+    /// Mêmes cas que le raccourci : les deux versions doivent donner exactement la même notification.
+    func testCasPartagesAvecLeRaccourci() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../../cas.json")
+        let cases = try JSONDecoder().decode([SharedCase].self, from: Data(contentsOf: url))
+        XCTAssertGreaterThan(cases.count, 10)
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm"
+        for item in cases {
+            let lines = item.texte.split(separator: "\n").map {
+                ScreenLine(String($0), height: $0.hasSuffix("€") ? 5 : 2)
+            }
+            let offer = try XCTUnwrap(ScreenReader.offer(in: lines), item.nom)
+            let date = try XCTUnwrap(formatter.date(from: item.date))
+            let content = BannerContent(score: ProfitCalculator.calculate(offer, settings: RideSettings(), at: date))
+            XCTAssertEqual("\(content.title)\n\(content.details)", item.message, item.nom)
         }
-        // 30 min de trajet : 1 €/min exige 30 €, plus que 30 €/h sur 40 min (20 €).
-        XCTAssertEqual(level(30, pickup: 10, trip: 30), .green)
-        XCTAssertEqual(level(29, pickup: 10, trip: 30), .orange)
-        XCTAssertEqual(level(22, pickup: 10, trip: 30), .red)
-        // Longue approche : 30 €/h sur 40 min (20 €) exige plus que 10 min à 1 €/min.
-        XCTAssertEqual(level(20, pickup: 30, trip: 10), .green)
-        XCTAssertEqual(level(14, pickup: 30, trip: 10), .red)
     }
 
-    func testSeuils() {
-        XCTAssertEqual(ride(20, noCosts).level, .green)
-        XCTAssertEqual(ride(19.99, noCosts).level, .orange)
-        XCTAssertEqual(ride(15, noCosts).level, .orange)
-        XCTAssertEqual(ride(14.99, noCosts).level, .red)
+    func testReferenceSAdapteAuxOffresRecues() {
+        func rate(_ net: Double?) -> Double {
+            let offers = net.map { Array(repeating: SeenOffer(date: Date(), net: $0, minutes: 30), count: 100) } ?? []
+            return MarketReference.hourlyRate(offers: offers, settings: RideSettings())
+        }
+        XCTAssertGreaterThan(rate(20), rate(nil))
+        XCTAssertLessThan(rate(8), rate(nil))
+        XCTAssertEqual(rate(1), 15)
     }
 
-    func testNetNulOuNegatifEstRouge() {
-        let settings = RideSettings(commissionPercent: 0, costPerKm: 1, targetHourlyRate: 0, targetPerTripMinute: 0, fixedMarginMinutes: 0)
-        XCTAssertEqual(ride(10, settings).level, .red)
-        XCTAssertEqual(ride(5, settings).level, .red)
-    }
-
-    func testPasDeDivisionParZero() {
-        let score = ride(10, noCosts, trip: .none)
-        XCTAssertEqual(score.netPerKm, 0)
-        XCTAssertEqual(score.hourlyRate, 0)
+    func testNetNegatifEtDivisionParZero() {
+        let settings = RideSettings(costPerKm: 1, fixedMarginMinutes: 0)
+        let negative = ProfitCalculator.calculate(RideOffer(price: 5, pickup: .none, trip: Leg(minutes: 60, km: 10)), settings: settings)
+        XCTAssertEqual(negative.level, .red)
+        let empty = ProfitCalculator.calculate(RideOffer(price: 10, pickup: .none, trip: .none), settings: settings)
+        XCTAssertEqual(empty.hourlyRate, 0)
+        XCTAssertEqual(empty.netPerKm, 0)
     }
 }

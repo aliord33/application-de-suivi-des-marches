@@ -1,0 +1,74 @@
+[
+  {
+    "nom": "grande couronne, journée",
+    "date": "2026-12-22T11:48",
+    "texte": "04:58\n5G\nUberX\n12,64 €\n4,86\nMontant net de frais\n6 min • 1.2 km\n5 Rue des Exemples, 91270, Ville\nCourse de 11.2 km\nP12, 94390, Ville\nAccepter",
+    "message": "🔴 20 €/h (marché 26 €/h)\n10,78 € net · ≈ 32 min · 12,4 km"
+  },
+  {
+    "nom": "banlieue, nuit",
+    "date": "2026-12-22T23:21",
+    "texte": "04:58\n5G\nUberX\n17,86 €\n4,86\nMontant net de frais\n9 min (2.1 km)\n5 Rue des Exemples, 91270, Ville\nCourse de 23.8 km\n9 Rue des Exemples, 94500, Ville\nAccepter",
+    "message": "🔴 20 €/h (marché 26 €/h)\n13,97 € net · ≈ 41 min · 25,9 km"
+  },
+  {
+    "nom": "Paris vers aéroport, nuit",
+    "date": "2026-12-22T04:58",
+    "texte": "04:58\n5G\nUberX\n23,94 €\n4,86\nMontant net de frais\n6 min (2.2 km)\n5 Rue des Exemples, 75116, Ville\nCourse de 31.9 km\nTerminal 9, Aéroport, 95711, Ville\nAccepter",
+    "message": "🟠 25 €/h (marché 26 €/h)\n18,83 € net · ≈ 45 min · 34,1 km"
+  },
+  {
+    "nom": "Paris vers aéroport, heure de pointe",
+    "date": "2026-12-22T08:30",
+    "texte": "04:58\n5G\nUberX\n23,94 €\n4,86\nMontant net de frais\n6 min (2.2 km)\n5 Rue des Exemples, 75116, Ville\nCourse de 31.9 km\nTerminal 9, Aéroport, 95711, Ville\nAccepter",
+    "message": "🔴 17 €/h (marché 26 €/h)\n18,83 € net · ≈ 68 min · 34,1 km"
+  },
+  {
+    "nom": "Paris vers petite couronne",
+    "date": "2026-12-22T04:58",
+    "texte": "04:58\n5G\nUberX\n10,08 €\n4,86\nMontant net de frais\n8 min (2.6 km)\n5 Rue des Exemples, 75008, Ville\nCourse de 10.3 km\n9 Rue des Exemples, 93300, Ville\nAccepter",
+    "message": "🔴 17 €/h (marché 26 €/h)\n8,14 € net · ≈ 29 min · 12,9 km"
+  },
+  {
+    "nom": "Paris vers grande couronne, retour à vide",
+    "date": "2026-12-22T04:22",
+    "texte": "04:58\n5G\nUberX\n17,04 €\n4,86\nMontant net de frais\n3 min (0.9 km)\n5 Rue des Exemples, 75116, Ville\nCourse de 16.1 km\n9 Rue des Exemples, 95880, Ville\nAccepter",
+    "message": "🟠 25 €/h (marché 26 €/h)\n13,74 € net · ≈ 33 min · 22,0 km\ndont retour à vide probable : 5 km"
+  },
+  {
+    "nom": "supplément inclus",
+    "date": "2026-12-22T04:53",
+    "texte": "04:58\n5G\nUberX\n23,42 €\n4,86\nMontant net de frais\n+4,18 € inclus pour la prise en charge pr...\n4 min (1.3 km)\n5 Rue des Exemples, 75017, Ville\nCourse de 29.1 km\nAéroport, 95700, Ville\nAccepter",
+    "message": "🟠 28 €/h (marché 26 €/h)\n18,86 € net · ≈ 41 min · 30,4 km"
+  },
+  {
+    "nom": "Paris dans Paris, samedi après-midi",
+    "date": "2026-12-26T17:00",
+    "texte": "04:58\n5G\nUberX\n9,00 €\n4,86\nMontant net de frais\n4 min (0.8 km)\n5 Rue des Exemples, 75011, Ville\nCourse de 3.4 km\n9 Rue des Exemples, 75018, Paris\nAccepter",
+    "message": "🔴 21 €/h (marché 26 €/h)\n8,37 € net · ≈ 24 min · 4,2 km"
+  },
+  {
+    "nom": "hors Île-de-France, retour à vide",
+    "date": "2026-12-22T14:00",
+    "texte": "04:58\n5G\nUberX\n95,00 €\n4,86\nMontant net de frais\n5 min (2.0 km)\n5 Rue des Exemples, 75012, Ville\nCourse de 110 km\n9 Rue des Exemples, 45000, Orléans\nAccepter",
+    "message": "🔴 23 €/h (marché 26 €/h)\n66,65 € net · ≈ 171 min · 189,0 km\ndont retour à vide probable : 77 km"
+  },
+  {
+    "nom": "excellente course",
+    "date": "2026-12-22T14:00",
+    "texte": "04:58\n5G\nUberX\n38,00 €\n4,86\nMontant net de frais\n3 min (0.6 km)\n5 Rue des Exemples, 75012, Ville\nCourse de 14 km\n9 Rue des Exemples, 92100, Ville\nAccepter",
+    "message": "🟢⭐️ 60 €/h (marché 26 €/h)\n35,81 € net · ≈ 36 min · 14,6 km"
+  },
+  {
+    "nom": "durée affichée, commission à déduire",
+    "date": "2026-12-22T14:00",
+    "texte": "14,20 €\n3 min (1,2 km)\nTrajet de 12 min (6,4 km)",
+    "message": "🟢 32 €/h (marché 26 €/h)\n9,51 € net · 18 min · 7,6 km"
+  },
+  {
+    "nom": "trajet de plus d'une heure",
+    "date": "2026-12-22T14:00",
+    "texte": "80,00 €\n5 min (2,0 km)\nTrajet de 1 h 05 min (60 km)",
+    "message": "🟢 42 €/h (marché 26 €/h)\n50,70 € net · 73 min · 62,0 km"
+  }
+]

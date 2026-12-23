@@ -83,7 +83,7 @@ private enum Demo {
                 price: ride.0, pickup: Leg(minutes: ride.1, km: ride.2), trip: Leg(minutes: nil, km: ride.3), isNetOfFees: true
             )
             let date = Date().addingTimeInterval(Double(index - rides.count) * 900)
-            store.add(RideRecord(date: date, score: ProfitCalculator.calculate(offer, settings: RideSettings())))
+            store.add(RideRecord(date: date, score: ProfitCalculator.calculate(offer, settings: RideSettings(), at: date)))
         }
     }
 }

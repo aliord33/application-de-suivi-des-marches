@@ -38,7 +38,7 @@ public enum ScreenReader {
               let offer = RideParser.parse(lines[priceIndex...].map(\.text).joined(separator: "\n")),
               // Une carte montre toujours l'approche. Sans elle, la lecture est incomplète
               // et le score serait trop flatteur.
-              offer.pickup != .none else { return nil }
+              offer.pickup != .none, offer.isPlausible else { return nil }
         return offer
     }
 }
@@ -49,11 +49,6 @@ public struct OfferGate {
     private var previous: RideOffer?
     private var seen: [(offer: RideOffer, date: Date)] = []
 
-    /// La mention « net de frais » peut manquer sur une lecture : c'est la même course pour autant.
-    private static func isSameRide(_ a: RideOffer, _ b: RideOffer) -> Bool {
-        a.price == b.price && a.pickup == b.pickup && a.trip == b.trip
-    }
-
     public init(window: TimeInterval = 60) {
         self.window = window
     }
@@ -63,9 +58,9 @@ public struct OfferGate {
     /// a été vue il y a moins de `window` secondes.
     public mutating func accept(_ offer: RideOffer?, at date: Date) -> RideOffer? {
         defer { previous = offer }
-        guard let offer, offer == previous else { return nil }
+        guard let offer, let previous, offer.isSameRide(as: previous) else { return nil }
         seen.removeAll { date.timeIntervalSince($0.date) >= window }
-        if let index = seen.firstIndex(where: { Self.isSameRide($0.offer, offer) }) {
+        if let index = seen.firstIndex(where: { $0.offer.isSameRide(as: offer) }) {
             seen[index].date = date
             return nil
         }

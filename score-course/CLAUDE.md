@@ -5,11 +5,11 @@ Appli iPhone (Swift, SwiftUI, iOS 16+) d'un chauffeur Uber en région parisienne
 ## Décisions prises
 - iOS seulement, pas d'Android. Lecture par diffusion d'écran (ReplayKit + Vision), score en notification.
 - Aucun accès réseau. Le dépôt est public : jamais de vraie capture ni d'adresse de client dedans.
-- Vraie carte Uber : « 12,64 € », « Montant net de frais » (ne pas redéduire la commission), « 6 min • 1.2 km » ou « 9 min (2.1 km) », puis « Course de 11.2 km » SANS durée : elle est estimée par `citySpeed`/`roadSpeed`.
-- Objectif : le plus exigeant entre 30 €/h (temps total) et 1 €/min (trajet client). Orange dès 75 %. 12,64 € et 10,08 € des exemples : rouge.
+- Vraie carte Uber : « 12,64 € », « Montant net de frais » (ne pas redéduire la commission), « 6 min • 1.2 km » ou « 9 min (2.1 km) », puis « Course de 11.2 km » SANS durée : elle est estimée (heure, départements, vitesse de l'approche).
+- Couleur = comparaison au marché (ARPE puis offres reçues), à la demande de l'utilisateur, pas à son seul avis. Son objectif (30 €/h et 1 €/min, le plus exigeant) ne donne que ⭐️. Voir `CALCULS.md`. 12,64 € et 10,08 € des exemples : rouge.
 - Ignorer les bannières d'autres applis (« Netcourse »).
 - L'utilisateur n'a qu'un iPhone : ni ordinateur ni compte Apple Developer. L'appli attend donc un compte payant (TestFlight).
-- En attendant, version gratuite dans `raccourci/` : double tap au dos, Raccourcis + Scriptable. Mêmes règles que `ScoreCore`, à garder identiques. Test : `node --test raccourci/ScoreCourse.test.js`.
+- En attendant, version gratuite dans `raccourci/` : double tap au dos, Raccourcis + Scriptable. Mêmes règles que `ScoreCore`, à garder identiques : `cas.json` est commun aux deux. Test : `node --test raccourci/ScoreCourse.test.js`.
 
 ## Travailler
 - `ScoreCore/` logique et tests, `Broadcast/` extension, `App/` interface, `project.yml` pour XcodeGen.

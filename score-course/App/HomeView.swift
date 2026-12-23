@@ -93,7 +93,7 @@ private struct LastRideCard: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
                 Dot(color: score.level.color, size: 18)
-                Text(score.level.label).font(.headline)
+                Text(score.level.label + (score.meetsTarget ? " ⭐️" : "")).font(.headline)
                 Spacer()
                 Text(record.date, style: .time).foregroundStyle(.secondary)
             }
@@ -102,7 +102,7 @@ private struct LastRideCard: View {
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
             Text(BannerContent(score: score).details).font(.title3.weight(.semibold))
-            Text("Course à \(Format.euros(score.price)) · \(Format.euros(score.netPerKm))/km net")
+            Text("Course à \(Format.euros(score.price)) · marché \(Format.hourlyRate(score.marketRate))")
                 .foregroundStyle(.secondary)
         }
         .card()

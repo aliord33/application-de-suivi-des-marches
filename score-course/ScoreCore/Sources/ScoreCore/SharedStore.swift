@@ -25,6 +25,7 @@ public final class SharedStore {
     private enum Key {
         static let settings = "settings"
         static let history = "history"
+        static let seenOffers = "seenOffers"
         static let heartbeat = "heartbeat"
     }
 
@@ -50,8 +51,17 @@ public final class SharedStore {
         set { write(newValue, Key.history) }
     }
 
+    /// Offres du dernier mois, qui servent à la référence du marché.
+    public private(set) var seenOffers: [SeenOffer] {
+        get { read(Key.seenOffers) ?? [] }
+        set { write(newValue, Key.seenOffers) }
+    }
+
     public func add(_ record: RideRecord) {
         history = Array(([record] + history).prefix(Self.historyLimit))
+        let oldest = record.date.addingTimeInterval(-30 * 24 * 3600)
+        let seen = SeenOffer(date: record.date, net: record.score.net, minutes: record.score.minutes)
+        seenOffers = Array((seenOffers.filter { $0.date > oldest } + [seen]).suffix(200))
     }
 
     public func markReading(at date: Date?) {

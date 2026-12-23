@@ -9,7 +9,7 @@ public enum BannerNotifier {
     /// À appeler toujours depuis la même file.
     public static func show(_ content: BannerContent) {
         let notification = UNMutableNotificationContent()
-        notification.title = "\(content.level.badge) \(content.headline)"
+        notification.title = content.title
         notification.body = content.details
 
         let center = UNUserNotificationCenter.current()

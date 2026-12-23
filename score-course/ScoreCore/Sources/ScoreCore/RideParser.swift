@@ -20,12 +20,31 @@ public struct RideOffer: Equatable {
     public let trip: Leg
     /// Uber affiche « Montant net de frais » : la commission est déjà déduite du prix.
     public let isNetOfFees: Bool
+    /// Départements lus dans les adresses, nil si aucun code postal n'est visible.
+    public let pickupDepartment: String?
+    public let dropoffDepartment: String?
+    public let goesToAirport: Bool
 
-    public init(price: Double, pickup: Leg, trip: Leg, isNetOfFees: Bool = false) {
+    public init(price: Double, pickup: Leg, trip: Leg, isNetOfFees: Bool = false,
+                pickupDepartment: String? = nil, dropoffDepartment: String? = nil, goesToAirport: Bool = false) {
         self.price = price
         self.pickup = pickup
         self.trip = trip
         self.isNetOfFees = isNetOfFees
+        self.pickupDepartment = pickupDepartment
+        self.dropoffDepartment = dropoffDepartment
+        self.goesToAirport = goesToAirport
+    }
+
+    /// Même course, même si la reconnaissance a lu une adresse ou une mention différemment.
+    public func isSameRide(as other: RideOffer) -> Bool {
+        price == other.price && pickup == other.pickup && trip == other.trip
+    }
+
+    /// Une virgule perdue par la reconnaissance de texte donne des valeurs impossibles.
+    public var isPlausible: Bool {
+        let perKm = price / (pickup.km + trip.km)
+        return (0.3...20).contains(perKm) && price <= 500 && (pickup.minutes ?? 0) <= 60
     }
 }
 
@@ -38,23 +57,40 @@ public enum RideParser {
     /// Trajet sans durée : « Course de 11.2 km ».
     static let tripWithoutDuration = regex(#"\b(?:course|trajet)\s+de\s+(\d+(?:[.,]\d+)?)\s*km"#)
 
+    private static let postalCode = regex(#"\b(\d{2})\d{3}\b"#)
+    private static let airport = regex(#"a[ée]roport|\bCDG\b|\bORY\b"#)
     private static let netOfFees = regex(#"\bnet\s+de\s+frais"#)
 
     /// Renvoie nil si le prix en euros ou toute durée/distance manque.
     public static func parse(_ text: String) -> RideOffer? {
         guard let priceMatch = price.matches(in: text).first,
               let amount = decimal(priceMatch.group(1, in: text)) else { return nil }
-        var legs = leg.matches(in: text).prefix(2).compactMap { toLeg($0, in: text) }
+        var matches = Array(leg.matches(in: text).prefix(2))
+        var legs = matches.compactMap { toLeg($0, in: text) }
         if let match = tripWithoutDuration.matches(in: text).first, let km = decimal(match.group(1, in: text)) {
             legs = legs.prefix(1) + [Leg(minutes: nil, km: km)]
+            matches = matches.prefix(1) + [match]
         }
+        // Adresse de départ entre l'approche et le trajet, adresse d'arrivée après le trajet.
+        let source = text as NSString
+        let tripRange = matches.last?.range ?? NSRange(location: source.length, length: 0)
+        let pickupEnd = matches.count == 2 ? NSMaxRange(matches[0].range) : tripRange.location
+        let pickupAddress = source.substring(with: NSRange(location: pickupEnd, length: max(0, tripRange.location - pickupEnd)))
+        let dropoffAddress = source.substring(from: NSMaxRange(tripRange))
         guard let trip = legs.last else { return nil }
         return RideOffer(
             price: amount,
             pickup: legs.count == 2 ? legs[0] : .none,
             trip: trip,
-            isNetOfFees: !netOfFees.matches(in: text).isEmpty
+            isNetOfFees: !netOfFees.matches(in: text).isEmpty,
+            pickupDepartment: department(in: pickupAddress),
+            dropoffDepartment: department(in: dropoffAddress),
+            goesToAirport: !airport.matches(in: dropoffAddress).isEmpty
         )
+    }
+
+    private static func department(in address: String) -> String? {
+        postalCode.matches(in: address).first?.group(1, in: address)
     }
 
     private static func toLeg(_ match: NSTextCheckingResult, in text: String) -> Leg? {

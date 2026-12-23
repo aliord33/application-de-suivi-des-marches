@@ -16,8 +16,6 @@ public enum Format {
 
     public static func minutes(_ value: Int) -> String { "\(value) min" }
 
-    public static func speed(_ value: Double) -> String { "\(Int(value.rounded())) km/h" }
-
     public static func percent(_ value: Double) -> String {
         value == value.rounded() ? "\(Int(value)) %" : String(format: "%.1f %%", locale: french, value)
     }
