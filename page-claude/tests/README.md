@@ -20,3 +20,4 @@ Lancer un test : `node test7.js` (Playwright doit être installé).
 | test7 | alertes de baisse par paliers |
 | test8 | boîte d'arrivée des positions ajoutées depuis Claude |
 | test9 | famille Taux (OAT, BTF, US 10 ans) et palier ±0,5 % |
+| test10 | carte Projections Banque de France, filtre Taux, nouvelles sources |
