@@ -1,47 +1,26 @@
 {
- "maj": "2026-12-23T09:10:30+09:00",
- "ouverture": "Tokyo",
+ "maj": "2026-12-23T08:04:46+00:00",
+ "ouverture": "Londres",
  "items": [
   {
-   "t": "Le Bitcoin franchit 48 000 dollars après des notes d'Anthropic sur le quantique",
-   "s": "Bitcoin Magazine",
-   "d": "2026-12-22",
-   "u": "https://bitcoinmagazine.com/markets/bitcoin-price-soars-past-48000",
-   "a": "Bitcoin"
-  },
-  {
-   "t": "L'or et l'argent reculent pour la troisième séance d'affilée, les investisseurs se préparent aux chiffres clés de l'inflation PCE",
-   "s": "Kitco",
-   "d": "2026-12-22",
-   "u": "https://www.kitco.com/news/article/2026-12-22/gold-and-silver-prices-decline-third-straight-session-investors-brace-key",
+   "t": "Or et argent proches de leurs plus bas de 15 mois : le dollar fort et les paris sur une hausse de taux de la Fed pèsent",
+   "s": "Business Today",
+   "d": "2026-12-23",
+   "u": "https://businesstoday.in/markets/stocks/story/gold-silver-outlook-precious-metals-hover-near-15-month-lows-as-strong-dollar-fed-rate-hike-bets-weigh-575236-2026-12-23",
    "a": "Argent / Or"
   },
   {
-   "t": "Bourse du 22 décembre : Anthropic chute sur fond de limites plus strictes à l'exportation de puces d'IA",
-   "s": "Motley Fool",
-   "d": "2026-12-22",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-anthropic-falls-amid-tighter-ai-chip-export-limits/",
-   "a": "Anthropic"
+   "t": "L'argent cale à 41,50 dollars, les opérateurs attendent le PCE et le PIB américains",
+   "s": "FinScans",
+   "d": "2026-12-23",
+   "u": "https://finscans.com/news/2026/12/23/silver-price-stalls-at-4150-as-traders-await-us-pce-and-gdp",
+   "a": "Argent"
   },
   {
-   "t": "Les valeurs technologiques reculent et contribuent à mettre fin à la série de hausses de Wall Street",
-   "s": "BNN Bloomberg",
+   "t": "France : l'AFT publie le programme indicatif de financement de l'État pour 2027",
+   "s": "Agence France Trésor",
    "d": "2026-12-22",
-   "u": "https://www.bnnbloomberg.ca/business/international/2026/12/22/tech-stocks-fall-and-help-break-wall-streets-4-day-winning-streak/",
-   "a": "Nvidia / Wall Street"
-  },
-  {
-   "t": "S&P abaisse la note de crédit de Nvidia : possibles violations des règles d'exportation et manque de supervision de la direction",
-   "s": "CNBC",
-   "d": "2026-12-22",
-   "u": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
-   "a": "Nvidia"
-  },
-  {
-   "t": "France : l'AFT confirme un plan de financement de 340 milliards d'euros en 2027 et assouplit le calendrier des adjudications",
-   "s": "Boursorama",
-   "d": "2026-12-22T17:50:00+01:00",
-   "u": "https://www.boursorama.com/actualite-economique/actualites/france-l-aft-confirme-un-plan-de-financement-de-340-mds-en-2027-et-assouplit-le-calendrier-des-adjudications-acb7a24aa360369d38a4f54534434921",
+   "u": "https://www.aft.gouv.fr/fr/publications/communiques-presse/22-decembre-2026-programme-indicatif-financement-letat-pour-2027",
    "a": "Taux"
   },
   {
@@ -52,6 +31,41 @@
    "a": "Argent / Or"
   },
   {
+   "t": "Bourse du 22 décembre : Nvidia recule après le vote par le Congrès de règles plus strictes sur l'exportation de puces",
+   "s": "Motley Fool",
+   "d": "2026-12-22",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-nvidia-slides-after-congress-passes-tighter-chip-export-rules/",
+   "a": "Nvidia"
+  },
+  {
+   "t": "S&P abaisse la note de crédit de Nvidia : possibles violations des règles d'exportation et manque de supervision de la direction",
+   "s": "CNBC",
+   "d": "2026-12-22",
+   "u": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
+   "a": "Nvidia"
+  },
+  {
+   "t": "Bourse du 22 décembre : Anthropic chute sur fond de limites plus strictes à l'exportation de puces d'IA",
+   "s": "Motley Fool",
+   "d": "2026-12-22",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-anthropic-falls-amid-tighter-ai-chip-export-limits/",
+   "a": "Anthropic"
+  },
+  {
+   "t": "Crypto du 22 décembre : le Bitcoin grimpe de 10 %, Zcash bondit de près de 20 % après une étude d'Anthropic sur la sécurité des cryptos",
+   "s": "Motley Fool",
+   "d": "2026-12-22",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/22/crypto-market-today-dec-22-bitcoin-climbs-10-zcash-surges-nearly-20-as-anthropic-releases-new-crypto-security-research/",
+   "a": "Bitcoin"
+  },
+  {
+   "t": "Rendements du Trésor américain : les investisseurs attendent un indicateur clé de l'inflation",
+   "s": "CNBC",
+   "d": "2026-12-22",
+   "u": "https://cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "a": "Taux"
+  },
+  {
    "t": "TSMC rassure les fabricants chinois de puces automobiles et vise une coopération en N3A en 2027",
    "s": "DIGITIMES",
    "d": "2026-12-22",
@@ -59,18 +73,11 @@
    "a": "TSMC"
   },
   {
-   "t": "Rendements du Trésor américain peu changés, ceux de la zone euro en légère hausse",
-   "s": "MarketScreener",
-   "d": "2026-12-22",
-   "u": "https://marketscreener.com/news/u-s-treasury-yields-little-changed-eurozone-bond-yields-edge-higher-ce7850d3de8bf326",
-   "a": "Taux"
-  },
-  {
-   "t": "La Chambre adopte à l'unanimité la loi sur le contrôle des exportations après les auditions sur Nvidia ; le texte part sur le bureau de Trump",
-   "s": "Yahoo Finance",
-   "d": "2026-12-21T21:49:05+00:00",
-   "u": "https://finance.yahoo.com/markets/article/house-unanimously-passes-export-control-legislation-after-nvidia-hearings-bill-heads-to-trumps-desk-214905125.html",
-   "a": "Nvidia"
+   "t": "Le dollar se stabilise près d'un plus haut de 21 mois avant le test de l'inflation américaine",
+   "s": "Reuters via Investing.com",
+   "d": null,
+   "u": "https://investing.com/news/economy-news/dollar-steadies-near-21month-high-as-us-inflation-test-looms-5101801",
+   "a": "Dollar"
   }
  ]
 }
