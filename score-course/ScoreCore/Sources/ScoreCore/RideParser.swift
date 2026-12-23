@@ -72,7 +72,7 @@ public enum RideParser {
             matches = matches.prefix(1) + [match]
         }
         // Adresse de départ entre l'approche et le trajet, adresse d'arrivée après le trajet.
-        let source = text as NSString
+        let source = NSString(string: text)
         let tripRange = matches.last?.range ?? NSRange(location: source.length, length: 0)
         let pickupEnd = matches.count == 2 ? NSMaxRange(matches[0].range) : tripRange.location
         let pickupAddress = source.substring(with: NSRange(location: pickupEnd, length: max(0, tripRange.location - pickupEnd)))

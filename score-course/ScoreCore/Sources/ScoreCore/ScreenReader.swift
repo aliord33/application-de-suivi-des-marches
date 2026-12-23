@@ -1,4 +1,3 @@
-import CoreGraphics
 import Foundation
 
 /// Une ligne reconnue à l'écran. `height` est la hauteur du texte, dans une unité quelconque.

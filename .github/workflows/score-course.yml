@@ -9,6 +9,22 @@ permissions:
   contents: read
 
 jobs:
+  # Rapide et toujours disponible : tout sauf la reconnaissance de texte, propre à Apple.
+  calcul:
+    runs-on: ubuntu-latest
+    container: swift:6.1
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path score-course/ScoreCore
+
+  raccourci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test score-course/raccourci/ScoreCourse.test.js
+
   ios:
     runs-on: macos-15-intel # les Mac arm64 de GitHub sont souvent saturés
     timeout-minutes: 40

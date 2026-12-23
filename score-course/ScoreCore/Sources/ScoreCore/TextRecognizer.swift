@@ -1,3 +1,4 @@
+#if canImport(Vision)
 import CoreGraphics
 import CoreVideo
 import ImageIO
@@ -40,3 +41,4 @@ public enum TextRecognizer {
         return rows.flatMap { $0.sorted { $0.box.minX < $1.box.minX } }
     }
 }
+#endif

@@ -1,3 +1,4 @@
+#if canImport(UserNotifications)
 import Foundation
 import UserNotifications
 
@@ -22,13 +23,4 @@ public enum BannerNotifier {
         DispatchQueue.main.asyncAfter(deadline: .now() + content.duration, execute: work)
     }
 }
-
-extension Level {
-    var badge: String {
-        switch self {
-        case .green: return "🟢"
-        case .orange: return "🟠"
-        case .red: return "🔴"
-        }
-    }
-}
+#endif

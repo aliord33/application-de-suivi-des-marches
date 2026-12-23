@@ -34,3 +34,13 @@ public struct BannerContent: Equatable {
         return max(3.5, min(8, Double(words) * 0.45))
     }
 }
+
+extension Level {
+    var badge: String {
+        switch self {
+        case .green: return "🟢"
+        case .orange: return "🟠"
+        case .red: return "🔴"
+        }
+    }
+}

@@ -1,5 +1,7 @@
-import CoreText
 import XCTest
+#if canImport(CoreText)
+import CoreText
+#endif
 @testable import ScoreCore
 
 final class ScreenReaderTests: XCTestCase {
@@ -106,6 +108,7 @@ final class ScreenReaderTests: XCTestCase {
         XCTAssertEqual(gate.accept(offer, at: start.addingTimeInterval(62)), offer)
     }
 
+    #if canImport(CoreText)
     /// Bout en bout : on dessine une carte d'offre et la vraie reconnaissance d'Apple la lit.
     func testReconnaissanceSurUneImage() throws {
         let cards: [(rows: [(String, CGFloat, CGFloat)], expected: RideOffer)] = [
@@ -147,4 +150,5 @@ final class ScreenReaderTests: XCTestCase {
         }
         return try XCTUnwrap(context.makeImage())
     }
+    #endif
 }
