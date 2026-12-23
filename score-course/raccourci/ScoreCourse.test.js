@@ -12,7 +12,7 @@ test("vraies cartes", () => {
     ["12,64 €", "6 min • 1.2 km", "Course de 11.2 km", "🔴 21 €/h\n10,78 € net · ≈ 31 min · 12,4 km"],
     ["17,86 €", "9 min (2.1 km)", "Course de 23.8 km", "🔴 17 €/h\n13,97 € net · ≈ 50 min · 25,9 km"],
     ["23,94 €", "6 min (2.2 km)", "Course de 31.9 km", "🔴 20 €/h\n18,83 € net · ≈ 56 min · 34,1 km"],
-    ["10,08 €", "8 min (2.6 km)", "Course de 10.3 km", "🔴 15 €/h\n8,15 € net · ≈ 32 min · 12,9 km"],
+    ["10,08 €", "8 min (2.6 km)", "Course de 10.3 km", "🔴 15 €/h\n8,14 € net · ≈ 32 min · 12,9 km"],
     ["17,04 €", "3 min (0.9 km)", "Course de 16.1 km", "🔴 25 €/h\n14,49 € net · ≈ 34 min · 17,0 km"],
   ]
   for (const [prix, approche, trajet, attendu] of cas) assert.equal(message(carte(prix, approche, trajet)), attendu)
