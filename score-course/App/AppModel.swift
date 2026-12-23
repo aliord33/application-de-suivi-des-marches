@@ -57,7 +57,7 @@ final class AppModel: NSObject, ObservableObject {
 
     /// Affiche une course d'exemple, sans l'ajouter à l'historique.
     func testBanner() {
-        let offer = RideOffer(price: 14.20, pickup: Leg(minutes: 3, km: 1.2), trip: Leg(minutes: 12, km: 6.4))
+        let offer = RideOffer(price: 14.20, pickup: Leg(minutes: 3, km: 1.2), trip: Leg(minutes: nil, km: 6.4), isNetOfFees: true)
         BannerNotifier.show(BannerContent(score: ProfitCalculator.calculate(offer, settings: settings)))
     }
 }
@@ -77,10 +77,10 @@ extension AppModel: UNUserNotificationCenterDelegate {
 private enum Demo {
     static func fill(_ store: SharedStore) {
         guard store.history.isEmpty else { return }
-        let rides = [(6.10, 6, 2.8, 14, 5.1), (9.80, 4, 1.5, 22, 7.9), (22.90, 5, 2.0, 25, 13.8), (14.20, 3, 1.2, 12, 6.4)]
+        let rides = [(4.10, 9, 2.8, 5.1), (7.30, 8, 2.5, 7.9), (22.90, 5, 2.0, 13.8), (14.20, 3, 1.2, 6.4)]
         for (index, ride) in rides.enumerated() {
             let offer = RideOffer(
-                price: ride.0, pickup: Leg(minutes: ride.1, km: ride.2), trip: Leg(minutes: ride.3, km: ride.4)
+                price: ride.0, pickup: Leg(minutes: ride.1, km: ride.2), trip: Leg(minutes: nil, km: ride.3), isNetOfFees: true
             )
             let date = Date().addingTimeInterval(Double(index - rides.count) * 900)
             store.add(RideRecord(date: date, score: ProfitCalculator.calculate(offer, settings: RideSettings())))

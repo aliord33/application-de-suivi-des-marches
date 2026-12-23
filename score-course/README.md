@@ -26,10 +26,11 @@ La lecture est à relancer si vous l'arrêtez, si l'iPhone redémarre ou si iOS 
 
 - km = approche + trajet ; minutes = approche + trajet + marge fixe
 - net = prix × (1 − commission) − km × coût par km ; taux horaire = net ÷ heures
+- **durée du trajet** : Uber affiche « Course de 11.2 km » sans durée. Elle est alors estimée (5 premiers km à 20 km/h, le reste à 50 km/h, réglable) et signalée par « ≈ ». Le taux horaire est donc un ordre de grandeur : il ignore les bouchons.
+- **commission** : ignorée quand Uber affiche « Montant net de frais »
 - vert : objectif atteint ; orange : au moins 75 % de l'objectif ; rouge : en dessous, ou net ≤ 0
 
 Par défaut : commission 25 %, 0,15 €/km, objectif 15 €/h, marge 3 min.
-Si Uber affiche déjà le montant **après** commission, réglez la commission à 0 %.
 
 ## Compilation
 

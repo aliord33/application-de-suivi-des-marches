@@ -12,16 +12,17 @@ public struct BannerContent: Equatable {
     }
 
     public init(score: RideScore) {
+        let minutes = (score.isEstimated ? "≈ " : "") + Format.minutes(score.minutes)
         self.init(
             level: score.level,
             headline: Format.hourlyRate(score.hourlyRate),
-            details: "\(Format.euros(score.net)) net · \(Format.minutes(score.minutes)) · \(Format.km(score.km))"
+            details: "\(Format.euros(score.net)) net · \(minutes) · \(Format.km(score.km))"
         )
     }
 
-    /// max(3,5 s ; min(8 s ; nombre de mots × 450 ms)). Le séparateur « · » n'est pas un mot.
+    /// max(3,5 s ; min(8 s ; nombre de mots × 450 ms)). Les signes « · » et « ≈ » ne sont pas des mots.
     public var duration: TimeInterval {
-        let words = "\(headline) \(details)".split(separator: " ").filter { $0 != "·" }.count
+        let words = "\(headline) \(details)".split(separator: " ").filter { $0 != "·" && $0 != "≈" }.count
         return max(3.5, min(8, Double(words) * 0.45))
     }
 }

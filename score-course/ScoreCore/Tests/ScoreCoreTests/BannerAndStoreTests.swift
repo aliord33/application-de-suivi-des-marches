@@ -2,12 +2,19 @@ import XCTest
 @testable import ScoreCore
 
 final class BannerAndStoreTests: XCTestCase {
-    private let score = RideScore(price: 14.2, net: 9.5, hourlyRate: 31.7, netPerKm: 1.25, minutes: 18, km: 7.6, level: .green)
+    private let score = RideScore(price: 14.2, net: 9.5, hourlyRate: 31.7, netPerKm: 1.25, minutes: 18, km: 7.6, isEstimated: false, level: .green)
 
     func testTexteEtDureeDeLaBanniere() {
         let content = BannerContent(score: score)
         XCTAssertEqual(content.headline, "32 €/h")
         XCTAssertEqual(content.details, "9,50 € net · 18 min · 7,6 km")
+        XCTAssertEqual(content.duration, 9 * 0.45, accuracy: 1e-9)
+    }
+
+    func testDureeEstimeeSignalee() {
+        let estimated = RideScore(price: 14.2, net: 9.5, hourlyRate: 31.7, netPerKm: 1.25, minutes: 18, km: 7.6, isEstimated: true, level: .green)
+        let content = BannerContent(score: estimated)
+        XCTAssertEqual(content.details, "9,50 € net · ≈ 18 min · 7,6 km")
         XCTAssertEqual(content.duration, 9 * 0.45, accuracy: 1e-9)
     }
 

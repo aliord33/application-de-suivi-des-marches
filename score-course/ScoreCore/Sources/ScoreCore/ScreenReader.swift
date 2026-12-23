@@ -20,21 +20,26 @@ public enum ScreenReader {
     public static func offer(in lines: [ScreenLine]) -> RideOffer? {
         let lines = lines.filter { ownBanner.matches(in: $0.text).isEmpty }
         let text = lines.map(\.text).joined(separator: "\n")
-        guard let leg = RideParser.leg.matches(in: text).first,
-              let legStart = Range(leg.range, in: text)?.lowerBound else { return nil }
-        let legLine = text[..<legStart].filter { $0 == "\n" }.count
+        // Repère : la ligne du trajet, « Course de … km » ou, à défaut, la deuxième durée affichée.
+        let trip = RideParser.tripWithoutDuration.matches(in: text).last
+            ?? RideParser.leg.matches(in: text).dropFirst().first
+        guard let trip, let tripStart = Range(trip.range, in: text)?.lowerBound else { return nil }
+        let tripLine = text[..<tripStart].filter { $0 == "\n" }.count
 
-        // Un écran montre d'autres montants (gains du jour, majorations sur la carte) :
+        // Un écran montre d'autres montants (gains du jour, notification, supplément inclus) :
         // le prix de l'offre est le plus gros affiché au-dessus du trajet ou sur sa ligne.
         // À taille égale, le plus proche du trajet.
         var priceIndex: Int?
-        for index in 0...legLine where !RideParser.price.matches(in: lines[index].text).isEmpty {
+        for index in 0...tripLine where !RideParser.price.matches(in: lines[index].text).isEmpty {
             if let best = priceIndex, lines[best].height > lines[index].height { continue }
             priceIndex = index
         }
-        guard let priceIndex else { return nil }
-        let kept = (priceIndex < legLine ? [lines[priceIndex]] : []) + lines[legLine...]
-        return RideParser.parse(kept.map(\.text).joined(separator: "\n"))
+        guard let priceIndex,
+              let offer = RideParser.parse(lines[priceIndex...].map(\.text).joined(separator: "\n")),
+              // Une carte montre toujours l'approche. Sans elle, la lecture est incomplète
+              // et le score serait trop flatteur.
+              offer.pickup != .none else { return nil }
+        return offer
     }
 }
 
@@ -43,6 +48,11 @@ public struct OfferGate {
     private let window: TimeInterval
     private var previous: RideOffer?
     private var seen: [(offer: RideOffer, date: Date)] = []
+
+    /// La mention « net de frais » peut manquer sur une lecture : c'est la même course pour autant.
+    private static func isSameRide(_ a: RideOffer, _ b: RideOffer) -> Bool {
+        a.price == b.price && a.pickup == b.pickup && a.trip == b.trip
+    }
 
     public init(window: TimeInterval = 60) {
         self.window = window
@@ -55,7 +65,7 @@ public struct OfferGate {
         defer { previous = offer }
         guard let offer, offer == previous else { return nil }
         seen.removeAll { date.timeIntervalSince($0.date) >= window }
-        if let index = seen.firstIndex(where: { $0.offer == offer }) {
+        if let index = seen.firstIndex(where: { Self.isSameRide($0.offer, offer) }) {
             seen[index].date = date
             return nil
         }

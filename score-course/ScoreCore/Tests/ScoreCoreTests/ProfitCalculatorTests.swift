@@ -20,6 +20,16 @@ final class ProfitCalculatorTests: XCTestCase {
         XCTAssertEqual(score.level, .green)
     }
 
+    func testOffreNetteDeFraisSansDuree() {
+        // Approche 6 min ; trajet estimé : 5 km à 20 km/h + 6,2 km à 50 km/h = 22 min ; marge 3 min.
+        let offer = RideOffer(price: 12.64, pickup: Leg(minutes: 6, km: 1.2), trip: Leg(minutes: nil, km: 11.2), isNetOfFees: true)
+        let score = ProfitCalculator.calculate(offer, settings: RideSettings())
+        XCTAssertTrue(score.isEstimated)
+        XCTAssertEqual(score.minutes, 31)
+        XCTAssertEqual(score.net, 12.64 - 12.4 * 0.15, accuracy: 1e-9)
+        XCTAssertEqual(score.hourlyRate, 10.78 / 31 * 60, accuracy: 1e-9)
+    }
+
     func testSeuils() {
         XCTAssertEqual(ride(20, noCosts).level, .green)
         XCTAssertEqual(ride(19.99, noCosts).level, .orange)
