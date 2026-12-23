@@ -3,7 +3,7 @@ import XCTest
 
 final class ProfitCalculatorTests: XCTestCase {
     /// Sans frais, sur 60 min : le taux horaire est égal au prix.
-    private let noCosts = RideSettings(commissionPercent: 0, costPerKm: 0, targetHourlyRate: 20, fixedMarginMinutes: 0)
+    private let noCosts = RideSettings(commissionPercent: 0, costPerKm: 0, targetHourlyRate: 20, targetPerTripMinute: 0, fixedMarginMinutes: 0)
 
     private func ride(_ price: Double, _ settings: RideSettings, trip: Leg = Leg(minutes: 60, km: 10)) -> RideScore {
         ProfitCalculator.calculate(RideOffer(price: price, pickup: .none, trip: trip), settings: settings)
@@ -17,7 +17,7 @@ final class ProfitCalculatorTests: XCTestCase {
         XCTAssertEqual(score.net, 9.51, accuracy: 1e-9)
         XCTAssertEqual(score.hourlyRate, 31.7, accuracy: 1e-9)
         XCTAssertEqual(score.netPerKm, 9.51 / 7.6, accuracy: 1e-9)
-        XCTAssertEqual(score.level, .green)
+        XCTAssertEqual(score.level, .orange)
     }
 
     func testOffreNetteDeFraisSansDuree() {
@@ -28,6 +28,21 @@ final class ProfitCalculatorTests: XCTestCase {
         XCTAssertEqual(score.minutes, 31)
         XCTAssertEqual(score.net, 12.64 - 12.4 * 0.15, accuracy: 1e-9)
         XCTAssertEqual(score.hourlyRate, 10.78 / 31 * 60, accuracy: 1e-9)
+        XCTAssertEqual(score.level, .red)
+    }
+
+    func testLObjectifLePlusExigeantSApplique() {
+        func level(_ price: Double, pickup: Int, trip: Int) -> Level {
+            let offer = RideOffer(price: price, pickup: Leg(minutes: pickup, km: 0), trip: Leg(minutes: trip, km: 0), isNetOfFees: true)
+            return ProfitCalculator.calculate(offer, settings: RideSettings(fixedMarginMinutes: 0)).level
+        }
+        // 30 min de trajet : 1 €/min exige 30 €, plus que 30 €/h sur 40 min (20 €).
+        XCTAssertEqual(level(30, pickup: 10, trip: 30), .green)
+        XCTAssertEqual(level(29, pickup: 10, trip: 30), .orange)
+        XCTAssertEqual(level(22, pickup: 10, trip: 30), .red)
+        // Longue approche : 30 €/h sur 40 min (20 €) exige plus que 10 min à 1 €/min.
+        XCTAssertEqual(level(20, pickup: 30, trip: 10), .green)
+        XCTAssertEqual(level(14, pickup: 30, trip: 10), .red)
     }
 
     func testSeuils() {
@@ -38,7 +53,7 @@ final class ProfitCalculatorTests: XCTestCase {
     }
 
     func testNetNulOuNegatifEstRouge() {
-        let settings = RideSettings(commissionPercent: 0, costPerKm: 1, targetHourlyRate: 0, fixedMarginMinutes: 0)
+        let settings = RideSettings(commissionPercent: 0, costPerKm: 1, targetHourlyRate: 0, targetPerTripMinute: 0, fixedMarginMinutes: 0)
         XCTAssertEqual(ride(10, settings).level, .red)
         XCTAssertEqual(ride(5, settings).level, .red)
     }

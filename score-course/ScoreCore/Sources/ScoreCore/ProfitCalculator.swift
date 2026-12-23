@@ -3,7 +3,10 @@ import Foundation
 public struct RideSettings: Codable, Equatable {
     public var commissionPercent: Double
     public var costPerKm: Double
+    /// Objectif sur le temps total (approche, trajet et marge).
     public var targetHourlyRate: Double
+    /// Objectif par minute de trajet client.
+    public var targetPerTripMinute: Double
     public var fixedMarginMinutes: Int
     /// Vitesses servant à estimer la durée du trajet quand Uber ne l'affiche pas.
     public var citySpeed: Double
@@ -12,7 +15,8 @@ public struct RideSettings: Codable, Equatable {
     public init(
         commissionPercent: Double = 25,
         costPerKm: Double = 0.15,
-        targetHourlyRate: Double = 15,
+        targetHourlyRate: Double = 30,
+        targetPerTripMinute: Double = 1,
         fixedMarginMinutes: Int = 3,
         citySpeed: Double = 20,
         roadSpeed: Double = 50
@@ -20,6 +24,7 @@ public struct RideSettings: Codable, Equatable {
         self.commissionPercent = commissionPercent
         self.costPerKm = costPerKm
         self.targetHourlyRate = targetHourlyRate
+        self.targetPerTripMinute = targetPerTripMinute
         self.fixedMarginMinutes = fixedMarginMinutes
         self.citySpeed = citySpeed
         self.roadSpeed = roadSpeed
@@ -49,10 +54,16 @@ public enum ProfitCalculator {
 
     public static func calculate(_ offer: RideOffer, settings: RideSettings) -> RideScore {
         let km = offer.pickup.km + offer.trip.km
-        let minutes = minutes(of: offer.pickup, settings) + minutes(of: offer.trip, settings) + settings.fixedMarginMinutes
+        let tripMinutes = minutes(of: offer.trip, settings)
+        let minutes = minutes(of: offer.pickup, settings) + tripMinutes + settings.fixedMarginMinutes
         let commission = offer.isNetOfFees ? 0 : settings.commissionPercent / 100
         let net = offer.price * (1 - commission) - km * settings.costPerKm
         let hourlyRate = minutes > 0 ? net / (Double(minutes) / 60) : 0
+        // Le plus exigeant des deux objectifs s'applique.
+        let targetNet = max(
+            settings.targetHourlyRate * Double(minutes) / 60,
+            settings.targetPerTripMinute * Double(tripMinutes)
+        )
         return RideScore(
             price: offer.price,
             net: net,
@@ -61,7 +72,7 @@ public enum ProfitCalculator {
             minutes: minutes,
             km: km,
             isEstimated: offer.pickup.minutes == nil || offer.trip.minutes == nil,
-            level: level(net: net, hourlyRate: hourlyRate, target: settings.targetHourlyRate)
+            level: level(net: net, target: targetNet)
         )
     }
 
@@ -71,10 +82,10 @@ public enum ProfitCalculator {
         return Int((hours * 60).rounded())
     }
 
-    private static func level(net: Double, hourlyRate: Double, target: Double) -> Level {
+    private static func level(net: Double, target: Double) -> Level {
         if net <= 0 { return .red }
-        if hourlyRate >= target { return .green }
-        if hourlyRate >= orangeRatio * target { return .orange }
+        if net >= target { return .green }
+        if net >= orangeRatio * target { return .orange }
         return .red
     }
 }

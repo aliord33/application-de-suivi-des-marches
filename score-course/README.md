@@ -28,9 +28,10 @@ La lecture est à relancer si vous l'arrêtez, si l'iPhone redémarre ou si iOS 
 - net = prix × (1 − commission) − km × coût par km ; taux horaire = net ÷ heures
 - **durée du trajet** : Uber affiche « Course de 11.2 km » sans durée. Elle est alors estimée (5 premiers km à 20 km/h, le reste à 50 km/h, réglable) et signalée par « ≈ ». Le taux horaire est donc un ordre de grandeur : il ignore les bouchons.
 - **commission** : ignorée quand Uber affiche « Montant net de frais »
-- vert : objectif atteint ; orange : au moins 75 % de l'objectif ; rouge : en dessous, ou net ≤ 0
+- objectif = le plus élevé entre 30 €/h sur le temps total et 1 € par minute de trajet client
+- vert : net ≥ objectif ; orange : au moins 75 % ; rouge : en dessous, ou net ≤ 0
 
-Par défaut : commission 25 %, 0,15 €/km, objectif 15 €/h, marge 3 min.
+Par défaut : commission 25 %, 0,15 €/km, marge 3 min.
 
 ## Compilation
 
@@ -44,7 +45,7 @@ xcodegen generate && open ScoreCourse.xcodeproj
 
 Choisissez votre équipe de signature pour les deux cibles, puis lancez sur l'iPhone. Les identifiants `fr.scorecourse` et `group.fr.scorecourse` doivent être disponibles sur votre compte ; sinon changez-les dans `project.yml` et `SharedStore.swift`.
 
-Sans Mac, GitHub Actions (`.github/workflows/score-course.yml`) lance les tests, compile l'appli et fournit les captures ainsi qu'un `.ipa` **non signé**. Il ne s'installe pas tel quel : il doit d'abord être signé avec un compte Apple.
+Sans Mac, GitHub Actions (`.github/workflows/score-course.yml`) lance les tests, compile l'appli et fournit les captures ainsi qu'un `.ipa` **non signé**. Il ne s'installe pas tel quel : un outil comme Sideloadly ou AltStore doit le signer avec un Apple ID. Avec un compte gratuit, l'installation expire au bout de 7 jours et il faut la refaire.
 
 ## Organisation
 

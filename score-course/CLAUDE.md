@@ -1,0 +1,16 @@
+# Score Course : mémo pour Claude Code
+
+Appli iPhone (Swift, SwiftUI, iOS 16+) d'un chauffeur Uber en région parisienne. Lit les offres à l'écran, affiche leur rentabilité. Répondre en français, court.
+
+## Décisions prises
+- iOS seulement, pas d'Android. Lecture par diffusion d'écran (ReplayKit + Vision), score en notification.
+- Aucun accès réseau. Le dépôt est public : jamais de vraie capture ni d'adresse de client dedans.
+- Vraie carte Uber : « 12,64 € », « Montant net de frais » (ne pas redéduire la commission), « 6 min • 1.2 km » ou « 9 min (2.1 km) », puis « Course de 11.2 km » SANS durée : elle est estimée par `citySpeed`/`roadSpeed`.
+- Objectif : le plus exigeant entre 30 €/h (temps total) et 1 €/min (trajet client). Orange dès 75 %. 12,64 € et 10,08 € des exemples : rouge.
+- Ignorer les bannières d'autres applis (« Netcourse »).
+- Pas de compte Apple Developer : installation par Sideloadly ou AltStore, à refaire tous les 7 jours.
+
+## Travailler
+- `ScoreCore/` logique et tests, `Broadcast/` extension, `App/` interface, `project.yml` pour XcodeGen.
+- Pas de Swift dans le conteneur Linux : pousser lance `.github/workflows/score-course.yml` (15 à 20 min, Mac Intel). Regrouper les changements en un seul envoi.
+- Jamais testé sur un vrai iPhone : mémoire de l'extension (limite d'environ 50 Mo), notification pendant la diffusion.

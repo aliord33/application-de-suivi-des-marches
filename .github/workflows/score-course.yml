@@ -59,6 +59,10 @@ jobs:
             -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
           mkdir -p build/ipa/Payload
           cp -R build/Build/Products/Release-iphoneos/ScoreCourse.app build/ipa/Payload/
+          # Signature locale : elle inscrit l'App Group dans l'appli, que l'outil d'installation doit retrouver.
+          APP=build/ipa/Payload/ScoreCourse.app
+          codesign -f -s - --entitlements Generated/Broadcast.entitlements "$APP/PlugIns/ScoreCourseBroadcast.appex"
+          codesign -f -s - --entitlements Generated/App.entitlements "$APP"
           (cd build/ipa && zip -qry ../ScoreCourse-non-signee.ipa Payload)
 
       - uses: actions/upload-artifact@v4

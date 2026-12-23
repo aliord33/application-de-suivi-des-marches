@@ -13,8 +13,15 @@ struct SettingsView: View {
                 SettingCard(title: "Coût par km", value: Format.euros(model.settings.costPerKm)) {
                     Stepper("Coût par km", value: $model.settings.costPerKm, in: 0...2, step: 0.01)
                 }
-                SettingCard(title: "Objectif", value: Format.hourlyRate(model.settings.targetHourlyRate)) {
+                SettingCard(title: "Objectif horaire", value: Format.hourlyRate(model.settings.targetHourlyRate)) {
                     Stepper("Objectif", value: $model.settings.targetHourlyRate, in: 0...100, step: 1)
+                }
+                SettingCard(
+                    title: "Objectif par minute de trajet",
+                    note: "Le plus exigeant des deux objectifs s'applique.",
+                    value: "\(Format.euros(model.settings.targetPerTripMinute))/min"
+                ) {
+                    Stepper("Objectif par minute", value: $model.settings.targetPerTripMinute, in: 0...5, step: 0.05)
                 }
                 SettingCard(title: "Marge fixe", value: Format.minutes(model.settings.fixedMarginMinutes)) {
                     Stepper("Marge fixe", value: $model.settings.fixedMarginMinutes, in: 0...30)
