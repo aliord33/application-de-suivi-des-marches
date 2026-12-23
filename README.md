@@ -34,5 +34,6 @@ Ce n'est pas un conseil financier.
 | `/` | App Expo / React Native « Atelier marchés » (iOS et web) |
 | `page-claude/` | Version artefact Claude de l'app (une seule page HTML, connecteurs Twelve Data et Alpha Vantage) et ses tests (`page-claude/tests/`) |
 | `jalon-1/` | Première version (jalon 1 : squelette, stockage, agenda, formules testées) |
+| `score-course/` | Appli iPhone « Score Course » (Swift) : rentabilité des courses Uber, indépendante des autres dossiers |
 
 Aucune clé API n'est dans le code : elles sont saisies dans l'app et stockées localement. Ce n'est pas un conseil financier.

@@ -1,0 +1,62 @@
+name: ScoreCourse
+options:
+  bundleIdPrefix: fr.scorecourse
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+packages:
+  ScoreCore:
+    path: ScoreCore
+targets:
+  ScoreCourse:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - target: ScoreCourseBroadcast
+      - package: ScoreCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.scorecourse
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Generated/App-Info.plist
+      properties:
+        CFBundleDisplayName: Score Course
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: fr
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+    entitlements:
+      path: Generated/App.entitlements
+      properties: &group
+        com.apple.security.application-groups: [group.fr.scorecourse]
+  ScoreCourseBroadcast:
+    type: app-extension
+    platform: iOS
+    sources: [Broadcast]
+    dependencies:
+      - package: ScoreCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.scorecourse.broadcast
+    info:
+      path: Generated/Broadcast-Info.plist
+      properties:
+        CFBundleDisplayName: Score Course
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+    entitlements:
+      path: Generated/Broadcast.entitlements
+      properties: *group

@@ -1,0 +1,68 @@
+import Foundation
+
+public struct RideRecord: Codable, Equatable, Identifiable {
+    public let id: UUID
+    public let date: Date
+    public let score: RideScore
+
+    public init(date: Date, score: RideScore) {
+        id = UUID()
+        self.date = date
+        self.score = score
+    }
+}
+
+/// Réglages, historique et état de la lecture, partagés entre l'appli et l'extension.
+/// Tout reste dans le conteneur de l'App Group, sur l'appareil.
+public final class SharedStore {
+    public static let appGroup = "group.fr.scorecourse"
+    public static let historyLimit = 20
+
+    /// L'extension signale qu'elle vit à chaque lecture ; au-delà de ce délai, on la considère arrêtée
+    /// (iOS peut la tuer sans prévenir).
+    private static let heartbeatTimeout: TimeInterval = 10
+
+    private enum Key {
+        static let settings = "settings"
+        static let history = "history"
+        static let heartbeat = "heartbeat"
+    }
+
+    private let defaults: UserDefaults
+
+    public init(defaults: UserDefaults? = UserDefaults(suiteName: SharedStore.appGroup)) {
+        self.defaults = defaults ?? .standard
+    }
+
+    public var settings: RideSettings {
+        get { read(Key.settings) ?? RideSettings() }
+        set { write(newValue, Key.settings) }
+    }
+
+    /// Du plus récent au plus ancien.
+    public private(set) var history: [RideRecord] {
+        get { read(Key.history) ?? [] }
+        set { write(newValue, Key.history) }
+    }
+
+    public func add(_ record: RideRecord) {
+        history = Array(([record] + history).prefix(Self.historyLimit))
+    }
+
+    public func markReading(at date: Date?) {
+        defaults.set(date, forKey: Key.heartbeat)
+    }
+
+    public func isReading(at date: Date) -> Bool {
+        guard let last = defaults.object(forKey: Key.heartbeat) as? Date else { return false }
+        return date.timeIntervalSince(last) < Self.heartbeatTimeout
+    }
+
+    private func read<T: Decodable>(_ key: String) -> T? {
+        defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(T.self, from: $0) }
+    }
+
+    private func write<T: Encodable>(_ value: T, _ key: String) {
+        defaults.set(try? JSONEncoder().encode(value), forKey: key)
+    }
+}
