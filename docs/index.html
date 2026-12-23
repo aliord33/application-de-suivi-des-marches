@@ -430,8 +430,9 @@ const DEFAUT=[
  {id:'TTE',n:'TotalEnergies',d:'TTE · certificat NYSE (en $)',seg:'a',cur:'$',td:'TTE:NYSE',tz:NY},
  {id:'BYD',n:'BYD',d:'BYDDY · certificat US',seg:'a',cur:'$',av:'BYDDY',tz:NY},
  {id:'EURUSD',n:'Euro / Dollar',d:'EUR/USD',seg:'d',cur:'$',td:'EUR/USD',tz:'UTC'},
- {id:'OAT10',n:'OAT 10 ans',d:'Taux France 10 ans (TEC 10, Banque de France) · fin de journée',seg:'o',cur:'%',tx:1},
- {id:'BTF',n:'BTF · taux 1 an',d:'Taux France 1 an (TEC 1, Banque de France) · fin de journée',seg:'o',cur:'%',tx:1},
+ {id:'OAT10',n:'OAT 10 ans (mensuel)',d:'Taux France 10 ans, moyenne du mois (BCE) · publié une fois par mois',seg:'o',cur:'%',tx:1},
+ {id:'EU10Y',n:'Taux 10 ans zone euro',d:'Courbe des États AAA de la zone euro (BCE) · fin de journée',seg:'o',cur:'%',tx:1},
+ {id:'BTF',n:'Taux 3 mois zone euro',d:'Remplace le BTF en attendant une clé Banque de France : courbe AAA zone euro, 3 mois (BCE) · fin de journée',seg:'o',cur:'%',tx:1},
  {id:'US10Y',n:'Taux US 10 ans',d:'Treasury 10 ans (Fed H.15) · fin de journée',seg:'o',cur:'%',tx:1}
 ];
 
@@ -455,13 +456,14 @@ function migrerAncien(){ // depuis la version 1 de la page (clé am3)
 // Nouvelles valeurs par défaut ajoutées aux listes déjà enregistrées (une seule fois : si tu la retires, elle ne revient pas).
 function migrerListe(){if((S.listeV||0)<2){if(!S.list.some(x=>x.id==='TTE')){const t=DEFAUT.find(x=>x.id==='TTE');const i=S.list.findIndex(x=>x.id==='SU');S.list.splice(i<0?S.list.length:i+1,0,{...t})}S.listeV=2}
  if(S.listeV<3){if(!S.list.some(x=>x.id==='ANT')){const t=DEFAUT.find(x=>x.id==='ANT');const i=S.list.findIndex(x=>x.id==='NVDA');S.list.splice(i<0?S.list.length:i+1,0,{...t})}S.listeV=3}
- if(S.listeV<4){for(const id of ['OAT10','BTF','US10Y'])if(!S.list.some(x=>x.id===id))S.list.push({...DEFAUT.find(x=>x.id===id)});S.listeV=4}}
+ if(S.listeV<4){for(const id of ['OAT10','BTF','US10Y'])if(!S.list.some(x=>x.id===id))S.list.push({...DEFAUT.find(x=>x.id===id)});S.listeV=4}
+ if(S.listeV<5){for(const id of ['OAT10','BTF']){const a=S.list.find(x=>x.id===id),t=DEFAUT.find(x=>x.id===id);if(a){a.n=t.n;a.d=t.d}}if(!S.list.some(x=>x.id==='EU10Y')){const i=S.list.findIndex(x=>x.id==='OAT10');S.list.splice(i<0?S.list.length:i+1,0,{...DEFAUT.find(x=>x.id==='EU10Y')})}S.listeV=5}}
 try{const r=JSON.parse(localStorage.getItem(SK)||'null');if(r&&r.v===2)S=Object.assign(ETAT0(),r,{cfg:Object.assign(ETAT0().cfg,r.cfg),ui:Object.assign(ETAT0().ui,r.ui)});else migrerAncien()}catch(e){migrerAncien()}
 migrerListe();
 const H=window.claude?.hot;
 let db=null,dbDoc=null,dbPret=false,dbT=null;
 // Boîte d’arrivée : positions ajoutées depuis Claude (data/users/<id>/ajouts), fusionnées une seule fois chacune, sans écraser le reste
-// Taux (OAT 10 ans, BTF, US 10 ans) : écrits une fois par jour par la tâche programmée dans data/users/<id>/taux
+// Taux (OAT 10 ans mensuel BCE, 10 ans et 3 mois zone euro BCE, US 10 ans Fed) : écrits une fois par jour par la tâche programmée dans data/users/<id>/taux
 let TAUX={};
 async function lireTaux(uid){try{const sn=await Promise.race([db.doc(`data/users/${uid}/taux`).get(),new Promise(r=>setTimeout(()=>r(null),8000))]);if(!sn||!sn.exists)return;
  appliquerTaux(((sn.data()||{}).items)||{})}catch(e){}}
@@ -917,7 +919,7 @@ function poserSerie(){if(!chart)return;const g=cfgG();const [UP,DN,,LN]=coul();c
  if(n){chart.timeScale().fitContent();const vis=visN();if(n>vis)chart.timeScale().setVisibleLogicalRange({from:n-vis,to:n+4})}
  lignesFixes();legende();
  const a=A(S.ui.sym);const iv=(IVS.find(x=>x[0]===S.ui.iv)||['',''])[1];
- $('#g-src').textContent=n?barres.estime?`Argent ${iv} · bougies ESTIMÉES d’après le fonds SLV (séance de New York, 1 part ≈ ${num(1/barres.estime,3)} once), converties en prix de l’once. Pour le cours spot exact (1 point par jour), choisis Ligne ou Aire en 1 J.`:a.id==='XAG'?`Argent · cours spot exact (Alpha Vantage), un point par jour · ${iv}. Choisis Bougies pour un graphique estimé d’après le fonds SLV`:`${a.tx?(a.id==='US10Y'?'Taux officiel US (Fed H.15)':'Banque de France')+', un point par jour':a.td?'Twelve Data':'Alpha Vantage'} · ${iv}${noteG.length?' · '+noteG.join(' · '):''} · heures de Paris${typ==='heikin'?' · Heikin Ashi : prix lissés':''}${a.id==='SLV'?' · SLV suit le cours de l’argent (1 part ≈ 0,9 once), sans être le prix de ton CFD.':''}`:'';
+ $('#g-src').textContent=n?barres.estime?`Argent ${iv} · bougies ESTIMÉES d’après le fonds SLV (séance de New York, 1 part ≈ ${num(1/barres.estime,3)} once), converties en prix de l’once. Pour le cours spot exact (1 point par jour), choisis Ligne ou Aire en 1 J.`:a.id==='XAG'?`Argent · cours spot exact (Alpha Vantage), un point par jour · ${iv}. Choisis Bougies pour un graphique estimé d’après le fonds SLV`:`${a.tx?(a.id==='US10Y'?'Taux officiel US (Fed H.15)':'Banque centrale européenne')+(a.id==='OAT10'?', un point par mois':', un point par jour'):a.td?'Twelve Data':'Alpha Vantage'} · ${iv}${noteG.length?' · '+noteG.join(' · '):''} · heures de Paris${typ==='heikin'?' · Heikin Ashi : prix lissés':''}${a.id==='SLV'?' · SLV suit le cours de l’argent (1 part ≈ 0,9 once), sans être le prix de ton CFD.':''}`:'';
  if(S.ui.pan==='tech'&&S.ui.view==='graphique')rDetail();
  requestAnimationFrame(dessiner)}
 function lignesFixes(){if(!serie)return;for(const l of priceLines)try{serie.removePriceLine(l)}catch(e){}priceLines=[];const id=S.ui.sym;const [UP,DN]=coul();
