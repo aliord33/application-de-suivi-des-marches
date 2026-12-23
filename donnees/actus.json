@@ -1,0 +1,76 @@
+{
+ "maj": "2026-12-23T09:10:30+09:00",
+ "ouverture": "Tokyo",
+ "items": [
+  {
+   "t": "Le Bitcoin franchit 48 000 dollars après des notes d'Anthropic sur le quantique",
+   "s": "Bitcoin Magazine",
+   "d": "2026-12-22",
+   "u": "https://bitcoinmagazine.com/markets/bitcoin-price-soars-past-48000",
+   "a": "Bitcoin"
+  },
+  {
+   "t": "L'or et l'argent reculent pour la troisième séance d'affilée, les investisseurs se préparent aux chiffres clés de l'inflation PCE",
+   "s": "Kitco",
+   "d": "2026-12-22",
+   "u": "https://www.kitco.com/news/article/2026-12-22/gold-and-silver-prices-decline-third-straight-session-investors-brace-key",
+   "a": "Argent / Or"
+  },
+  {
+   "t": "Bourse du 22 décembre : Anthropic chute sur fond de limites plus strictes à l'exportation de puces d'IA",
+   "s": "Motley Fool",
+   "d": "2026-12-22",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-anthropic-falls-amid-tighter-ai-chip-export-limits/",
+   "a": "Anthropic"
+  },
+  {
+   "t": "Les valeurs technologiques reculent et contribuent à mettre fin à la série de hausses de Wall Street",
+   "s": "BNN Bloomberg",
+   "d": "2026-12-22",
+   "u": "https://www.bnnbloomberg.ca/business/international/2026/12/22/tech-stocks-fall-and-help-break-wall-streets-4-day-winning-streak/",
+   "a": "Nvidia / Wall Street"
+  },
+  {
+   "t": "S&P abaisse la note de crédit de Nvidia : possibles violations des règles d'exportation et manque de supervision de la direction",
+   "s": "CNBC",
+   "d": "2026-12-22",
+   "u": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
+   "a": "Nvidia"
+  },
+  {
+   "t": "France : l'AFT confirme un plan de financement de 340 milliards d'euros en 2027 et assouplit le calendrier des adjudications",
+   "s": "Boursorama",
+   "d": "2026-12-22T17:50:00+01:00",
+   "u": "https://www.boursorama.com/actualite-economique/actualites/france-l-aft-confirme-un-plan-de-financement-de-340-mds-en-2027-et-assouplit-le-calendrier-des-adjudications-acb7a24aa360369d38a4f54534434921",
+   "a": "Taux"
+  },
+  {
+   "t": "L'or passe sous 3 600 dollars, l'argent perd 2,5 % : les rendements du Trésor américain montent, les paris sur une hausse de taux de la Fed persistent",
+   "s": "Kitco",
+   "d": "2026-12-22",
+   "u": "https://www.kitco.com/news/article/2026-12-22/gold-breaks-below-3600-silver-sheds-25-treasury-yields-climb-fed-rate-hike",
+   "a": "Argent / Or"
+  },
+  {
+   "t": "TSMC rassure les fabricants chinois de puces automobiles et vise une coopération en N3A en 2027",
+   "s": "DIGITIMES",
+   "d": "2026-12-22",
+   "u": "https://www.digitimes.com/news/a20261222PD218/tsmc-china-automotive-chipmakers-production-2027.html",
+   "a": "TSMC"
+  },
+  {
+   "t": "Rendements du Trésor américain peu changés, ceux de la zone euro en légère hausse",
+   "s": "MarketScreener",
+   "d": "2026-12-22",
+   "u": "https://marketscreener.com/news/u-s-treasury-yields-little-changed-eurozone-bond-yields-edge-higher-ce7850d3de8bf326",
+   "a": "Taux"
+  },
+  {
+   "t": "La Chambre adopte à l'unanimité la loi sur le contrôle des exportations après les auditions sur Nvidia ; le texte part sur le bureau de Trump",
+   "s": "Yahoo Finance",
+   "d": "2026-12-21T21:49:05+00:00",
+   "u": "https://finance.yahoo.com/markets/article/house-unanimously-passes-export-control-legislation-after-nvidia-hearings-bill-heads-to-trumps-desk-214905125.html",
+   "a": "Nvidia"
+  }
+ ]
+}

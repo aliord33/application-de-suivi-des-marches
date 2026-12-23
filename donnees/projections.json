@@ -1,0 +1,63 @@
+{
+ "maj": "2026-12-23",
+ "titre": "Projections macroéconomiques – Décembre 2026",
+ "date": "2026-12-18",
+ "source": "Banque de France",
+ "u": "https://www.banque-france.fr/",
+ "annees": [
+  2025,
+  2026,
+  2027,
+  2028,
+  2029
+ ],
+ "lignes": [
+  [
+   "Croissance du PIB",
+   [
+    0.9,
+    0.2,
+    0.5,
+    1,
+    1.2
+   ]
+  ],
+  [
+   "Inflation totale",
+   [
+    null,
+    2.5,
+    2.9,
+    2.1,
+    1.8
+   ]
+  ],
+  [
+   "Inflation hors énergie et alimentation",
+   [
+    null,
+    1.5,
+    2.6,
+    2.4,
+    2.2
+   ]
+  ],
+  [
+   "Déficit public (% du PIB)",
+   [
+    null,
+    5.5,
+    5.4,
+    null,
+    null
+   ]
+  ]
+ ],
+ "points": [
+  "Hypothèses arrêtées fin novembre 2026 : pétrole et gaz nettement révisés à la hausse et plus persistants, taux d'intérêt de long terme revus à la hausse.",
+  "Coup d'arrêt de la croissance en 2026 (0,2 %), reprise décalée en 2028-2029, portée par la consommation et l'investissement.",
+  "Inflation tirée par le choc énergétique en 2027 (2,9 %), puis reflux net (1,8 % en 2029).",
+  "Ratio de dette en hausse sur tout l'horizon ; incertitude politique à l'approche des échéances de 2027.",
+  "Scénarios alternatifs selon le prix de l'énergie (conflit au Moyen-Orient)."
+ ]
+}

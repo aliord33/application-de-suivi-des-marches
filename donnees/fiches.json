@@ -1,0 +1,820 @@
+{
+ "maj": "2026-12-22T05:54:49+00:00",
+ "items": {
+  "NVDA": {
+   "n": "Nvidia",
+   "desc": "Nvidia conçoit des processeurs graphiques (GPU), des accélérateurs pour centres de données, des réseaux et des logiciels (CUDA) utilisés pour l'IA, le jeu vidéo et l'automobile. Le groupe investit massivement dans les plateformes de calcul pour l'IA (architectures Blackwell et successeurs), l'interconnexion et l'écosystème logiciel.",
+   "secteur": "Technologie",
+   "industrie": "Semi-conducteurs",
+   "pdg": "Jensen Huang",
+   "siege": "Santa Clara, Californie (États-Unis)",
+   "site": "https://www.nvidia.com",
+   "fonde": "1993",
+   "employes": "42 000",
+   "stats": {
+    "cap": "3 400 Md$",
+    "per": "15,2",
+    "bpa": "9,31 $",
+    "ca": "215,9 Md$",
+    "rn": "120,1 Md$",
+    "div": "0,71 %"
+   },
+   "analystes": {
+    "note": "Achat",
+    "score": 0.5,
+    "nb": 65,
+    "objectif": 231.21
+   },
+   "resultats": {
+    "date": "24 févr. 2027 (estimée)",
+    "iso": "2027-02-24",
+    "periode": "T4 exercice 2027",
+    "bpaEst": "2,87 $",
+    "caEst": "130,3 Md$"
+   },
+   "dividende": {
+    "montant": "0,25 $",
+    "rendement": "0,71 %",
+    "ex": "2 déc. 2026",
+    "paiement": "23 déc. 2026"
+   },
+   "sentiment": "Le titre a clôturé le 21 décembre en légère hausse pour la quatrième séance de suite, alors que la presse met en avant de nouvelles restrictions américaines sur l'exportation de puces.",
+   "sources": [
+    {
+     "n": "StockAnalysis",
+     "u": "https://stockanalysis.com/stocks/nvda/"
+    },
+    {
+     "n": "Nvidia (résultats T3, SEC)",
+     "u": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27pr.htm"
+    },
+    {
+     "n": "Gotrade",
+     "u": "https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-22-2026/"
+    },
+    {
+     "n": "ChartMill",
+     "u": "https://www.chartmill.com/stock/quote/NVDA/estimates"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "ANT": {
+   "n": "Anthropic",
+   "desc": "Anthropic développe les modèles d'intelligence artificielle Claude, vendus aux entreprises, aux développeurs et aux particuliers. La société investit surtout dans la puissance de calcul : son dossier d'introduction en Bourse fait état d'environ 900 Md$ d'engagements de long terme, principalement en calcul et infrastructures.",
+   "secteur": "Technologie",
+   "industrie": "Logiciels et intelligence artificielle",
+   "pdg": "Dario Amodei",
+   "siege": "San Francisco, Californie (États-Unis)",
+   "site": "https://www.anthropic.com",
+   "fonde": "2021",
+   "employes": "environ 5 300",
+   "ipo": "19 nov. 2026 à 83 $",
+   "stats": {
+    "cap": "1 985 Md$",
+    "ca": "4,59 Md$ (2025)",
+    "rn": "-41,97 Md$ (2025, surtout des charges comptables)"
+   },
+   "analystes": {
+    "note": "Achat fort",
+    "score": 1,
+    "nb": 46,
+    "objectif": 149.06
+   },
+   "resultats": {
+    "date": "non annoncée",
+    "periode": "T4 et exercice 2026",
+    "bpaEst": "-0,14 $ (ajusté)",
+    "caEst": "21,5 Md$"
+   },
+   "sentiment": "L'action a perdu 4,2 % le 21 décembre pour son entrée dans le Nasdaq 100, après un record de clôture à 155,07 $ ; la presse évoque des prises de bénéfices et la fin partielle du blocage des titres dès le 5 janvier.",
+   "sources": [
+    {
+     "n": "StockAnalysis",
+     "u": "https://stockanalysis.com/stocks/ant/"
+    },
+    {
+     "n": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/quote/ANT/"
+    },
+    {
+     "n": "The Next Web",
+     "u": "https://thenextweb.com/news/anthropic-ipo-prospectus-42bn-loss-518bn-compute"
+    },
+    {
+     "n": "Kalshi (estimations)",
+     "u": "https://kalshi.com/perps/kxantperp"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "TSM": {
+   "n": "TSMC",
+   "desc": "TSMC est le premier fondeur mondial de semi-conducteurs, fabriquant à façon des puces pour Apple, Nvidia, AMD et de nombreux autres concepteurs. L'entreprise investit dans les procédés de gravure les plus avancés (2 nm et au-delà), l'encapsulation avancée et de nouvelles usines à Taïwan, aux États-Unis (Arizona), au Japon et en Allemagne.",
+   "secteur": "Technologie",
+   "industrie": "Semi-conducteurs",
+   "pdg": "C. C. Wei",
+   "siege": "Hsinchu (Taïwan)",
+   "site": "https://www.tsmc.com",
+   "fonde": "1987",
+   "stats": {
+    "cap": "1 840 Md$",
+    "per": "21,6",
+    "beta": "1,24 (sur 5 ans)",
+    "ca": "122,4 Md$",
+    "rn": "55,2 Md$"
+   },
+   "analystes": {
+    "note": "Achat fort",
+    "score": 1,
+    "nb": 21,
+    "objectif": 592,
+    "objBas": "440",
+    "objHaut": "1 000"
+   },
+   "resultats": {
+    "date": "21 janv. 2027 (estimée)",
+    "iso": "2027-01-21",
+    "periode": "T4 2026",
+    "bpaEst": "5,06 $",
+    "caEst": "52,3 à 54,3 Md$ (prévision de la société)"
+   },
+   "dividende": {
+    "montant": "7 NT$ par action (35 NT$ par ADR)",
+    "ex": "10 déc. 2026"
+   },
+   "sentiment": "L'ADR évolue autour de 355 $, bien en dessous de son record de clôture du 5 octobre (485,80 $), tandis que la société prévoit une croissance d'environ 44 % de ses ventes 2026 en dollars.",
+   "sources": [
+    {
+     "n": "StockAnalysis",
+     "u": "https://stockanalysis.com/stocks/tsm/forecast/"
+    },
+    {
+     "n": "TSMC (résultats T3 2026)",
+     "u": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26presentatione.htm"
+    },
+    {
+     "n": "TipRanks",
+     "u": "https://www.tipranks.com/stocks/tsm/earnings/q3-2026-report"
+    },
+    {
+     "n": "Morningstar",
+     "u": "https://www.morningstar.com/stocks/xnys/tsm/quote"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "TSLA": {
+   "n": "Tesla",
+   "desc": "Tesla conçoit et vend des véhicules électriques ainsi que des solutions de stockage d'énergie (Megapack, Powerwall) et de production solaire. Le groupe investit dans la conduite autonome, les robotaxis, le robot humanoïde Optimus, l'IA et l'expansion de ses capacités de batteries et de stockage.",
+   "secteur": "Consommation discrétionnaire",
+   "industrie": "Constructeurs automobiles",
+   "pdg": "Elon Musk",
+   "siege": "Austin, Texas (États-Unis)",
+   "site": "https://www.tesla.com",
+   "fonde": "2003",
+   "stats": {
+    "cap": "1 560 Md$",
+    "per": "433",
+    "div": "0 %",
+    "ca": "94,8 Md$",
+    "rn": "3,8 Md$"
+   },
+   "analystes": {
+    "note": "Conserver",
+    "score": 0,
+    "objectif": 421.63
+   },
+   "resultats": {
+    "date": "27 janv. 2027 (estimée)",
+    "iso": "2027-01-27",
+    "periode": "T4 2026",
+    "bpaEst": "0,46 $",
+    "caEst": "29,6 Md$"
+   },
+   "dividende": {
+    "montant": "Aucun dividende versé"
+   },
+   "sentiment": "L'action a gagné plus de 10 % en une semaine, la presse citant les avancées de la conduite assistée FSD en Europe et en Corée du Sud, tandis que le consensus des analystes reste à « Conserver ».",
+   "sources": [
+    {
+     "n": "StockAnalysis",
+     "u": "https://stockanalysis.com/stocks/tsla/statistics/"
+    },
+    {
+     "n": "MarketBeat",
+     "u": "https://www.marketbeat.com/stocks/NASDAQ/TSLA/"
+    },
+    {
+     "n": "24/7 Wall St.",
+     "u": "https://247wallst.com/investing/2026/12/21/tesla-is-up-13-in-a-week-as-fsd-wins-in-europe-and-draws-a-new-review-in-south-korea-what-will-it-take-to-get-tsla-stock-back-to-450/"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "GOOGL": {
+   "n": "Alphabet",
+   "desc": "Alphabet est la maison mère de Google, dont les revenus proviennent surtout de la publicité (Search, YouTube), du cloud (Google Cloud) et des abonnements et appareils. Le groupe investit massivement dans l'IA (modèles Gemini, puces TPU) et les centres de données, ainsi que dans des paris de long terme comme Waymo.",
+   "secteur": "Services de communication",
+   "industrie": "Contenus et information sur Internet",
+   "pdg": "Sundar Pichai",
+   "siege": "Mountain View, Californie (États-Unis)",
+   "site": "https://abc.xyz",
+   "fonde": "2015 (Google : 1998)",
+   "employes": "190 820",
+   "stats": {
+    "cap": "3 570 Md$",
+    "per": "15,1",
+    "bpa": "19,15 $",
+    "div": "0,3 %",
+    "beta": "1,19 (sur 5 ans)",
+    "ca": "402,8 Md$",
+    "rn": "132,2 Md$"
+   },
+   "analystes": {
+    "note": "Achat fort",
+    "score": 1,
+    "nb": 61,
+    "objectif": 391.76,
+    "objBas": "300",
+    "objHaut": "500"
+   },
+   "resultats": {
+    "date": "3 févr. 2027 (estimée)",
+    "periode": "T4 2026",
+    "bpaEst": "3,21 $",
+    "caEst": "138,9 Md$",
+    "iso": "2027-02-03"
+   },
+   "dividende": {
+    "montant": "0,22 $",
+    "rendement": "0,3 %",
+    "ex": "7 déc. 2026",
+    "paiement": "14 déc. 2026"
+   },
+   "sentiment": "Le titre a gagné 2,7 % le 21 décembre mais reste en baisse depuis janvier, les commentaires opposant la forte croissance du cloud au poids des investissements dans l'IA.",
+   "sources": [
+    {
+     "n": "StockAnalysis",
+     "u": "https://stockanalysis.com/stocks/googl/forecast/"
+    },
+    {
+     "n": "MarketBeat",
+     "u": "https://www.marketbeat.com/instant-alerts/price-alphabet-nasdaq-googl-shares-up-27-time-to-buy-2026-12-21/"
+    },
+    {
+     "n": "Yahoo Finance",
+     "u": "https://uk.finance.yahoo.com/quote/GOOGL/"
+    },
+    {
+     "n": "Motley Fool",
+     "u": "https://www.fool.com/investing/2026/12/21/alphabet-shares-down-16-2026-analyst-thinks-stock-has-upside-time-to-buy/"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "BABA": {
+   "n": "Alibaba",
+   "desc": "Alibaba exploite les plateformes de commerce en ligne chinoises Taobao et Tmall, ainsi que des activités de commerce rapide, de logistique et de commerce international. Le groupe investit massivement dans l'intelligence artificielle et son cloud (Alibaba Cloud), dont les revenus ont progressé de 53 % au trimestre de septembre 2026, avec des dépenses d'investissement de 50,5 Md RMB sur ce trimestre.",
+   "secteur": "Consommation discrétionnaire",
+   "industrie": "Commerce en ligne et cloud",
+   "pdg": "Eddie Wu (Wu Yongming)",
+   "siege": "Hangzhou, Chine",
+   "site": "https://www.alibabagroup.com",
+   "fonde": "1999",
+   "stats": {
+    "cap": "211,5 Md$",
+    "ca": "148,4 Md$ (exercice clos fin mars 2026)",
+    "rn": "14,8 Md$ (exercice clos fin mars 2026)",
+    "div": "1,2 %",
+    "per": "12,6",
+    "beta": "0,43 (sur 5 ans)"
+   },
+   "analystes": {
+    "note": "Achat fort",
+    "score": 1,
+    "nb": 40,
+    "objectif": 153.59
+   },
+   "resultats": {
+    "date": "févr.-mars 2027 (estimée)",
+    "periode": "T3 exercice 2027 (trimestre de décembre 2026)"
+   },
+   "dividende": {
+    "montant": "1,05 $ par ADS (annuel)",
+    "rendement": "1,2 %"
+   },
+   "sentiment": "Le titre a pris 1,3 % le 21 décembre, la presse citant l'accord de l'UE sur les engagements d'AliExpress, mais il reste proche de son plus bas sur un an après un bénéfice trimestriel inférieur aux attentes.",
+   "sources": [
+    {
+     "n": "StockAnalysis",
+     "u": "https://stockanalysis.com/stocks/baba/"
+    },
+    {
+     "n": "MarketBeat",
+     "u": "https://www.marketbeat.com/instant-alerts/price-alibaba-group-nyse-baba-stock-jumps-14-whats-next-2026-12-21/"
+    },
+    {
+     "n": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/alibaba-stocks-rise-eu-accepts-174725289.html"
+    },
+    {
+     "n": "Business Wire (exercice 2026)",
+     "u": "https://secure.businesswire.com/news/home/20260512841182/en/Alibaba-Group-Announces-March-Quarter-2026-and-Fiscal-Year-2026-Results"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "NVO": {
+   "n": "Novo Nordisk",
+   "desc": "Novo Nordisk est un laboratoire pharmaceutique danois spécialisé dans le diabète et l'obésité (Ozempic, Wegovy, Rybelsus), ainsi que dans les maladies rares comme l'hémophilie. Le groupe investit dans de nouveaux traitements de l'obésité, notamment la pilule Wegovy et CagriSema (Glemway), autorisé aux États-Unis en décembre 2026 avec un lancement prévu début 2027.",
+   "secteur": "Santé",
+   "industrie": "Pharmaceutique",
+   "pdg": "Maziar Mike Doustdar",
+   "siege": "Bagsværd, Danemark",
+   "site": "https://www.novonordisk.com",
+   "fonde": "1923",
+   "employes": "69 505",
+   "stats": {
+    "per": "9,7",
+    "ca": "309,1 Md DKK",
+    "rn": "102,4 Md DKK",
+    "cap": "171,3 Md$",
+    "div": "4,5 %"
+   },
+   "analystes": {
+    "note": "Conserver",
+    "score": 0,
+    "objectif": 44.84,
+    "objBas": "38,34",
+    "objHaut": "62,30"
+   },
+   "resultats": {
+    "date": "3 févr. 2027 (estimée)",
+    "periode": "T4 et exercice 2026",
+    "iso": "2027-02-03"
+   },
+   "dividende": {
+    "montant": "3,75 DKK (acompte)",
+    "ex": "17 août 2026",
+    "paiement": "25 août 2026"
+   },
+   "sentiment": "CagriSema a été autorisé aux États-Unis sous le nom Glemway et la pilule Wegovy est arrivée au Danemark le 21 décembre, mais la réaction du titre est restée mitigée face à la concurrence d'Eli Lilly.",
+   "sources": [
+    {
+     "n": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/quote/NVO/"
+    },
+    {
+     "n": "Copenhagen Post",
+     "u": "https://cphpost.dk/2026-12-18/news/round-up/novo-shares-rise-after-us-approves-new-weight-loss-drug/"
+    },
+    {
+     "n": "Novo Nordisk – dividendes",
+     "u": "https://www.novonordisk.com/content/nncorp/global/en/investors/stock-information/dividend.html"
+    },
+    {
+     "n": "Baseball News Source (MarketBeat)",
+     "u": "https://baseballnewssource.com/2026/12/21/pharmaceutical-stocks-worth-watching-december-21st/11388610.html"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "LULU": {
+   "n": "Lululemon",
+   "desc": "Lululemon conçoit et vend des vêtements techniques de sport et de loisirs, principalement via ses magasins en propre et son site en ligne. L'entreprise mise sur l'expansion internationale, en forte croissance, tout en se recentrant sur l'habillement avec une sortie de la chaussure prévue au premier semestre 2027.",
+   "secteur": "Consommation discrétionnaire",
+   "industrie": "Habillement et accessoires",
+   "pdg": "Heidi O'Neill",
+   "siege": "Vancouver, Canada",
+   "site": "https://corporate.lululemon.com",
+   "fonde": "1998",
+   "stats": {
+    "cap": "9,8 Md$",
+    "div": "Aucun",
+    "ca": "11,1 Md$",
+    "per": "7,9",
+    "beta": "0,84 (sur 5 ans)"
+   },
+   "analystes": {
+    "note": "Conserver",
+    "score": 0,
+    "nb": 36,
+    "objectif": 95
+   },
+   "resultats": {
+    "date": "mars 2027 (estimée)",
+    "periode": "T4 exercice 2026",
+    "bpaEst": "3,03 à 3,29 $ (prévision de la société)",
+    "caEst": "3,03 à 3,13 Md$ (prévision de la société)"
+   },
+   "sentiment": "Le titre évolue près de son plus bas sur un an ; les articles de décembre retiennent des ventes trimestrielles en baisse de 9 % et des objectifs d'analystes abaissés avant une année 2027 de transition.",
+   "sources": [
+    {
+     "n": "StockAnalysis",
+     "u": "https://stockanalysis.com/stocks/lulu/"
+    },
+    {
+     "n": "Kalshi (consensus)",
+     "u": "https://kalshi.com/stocks/lulu"
+    },
+    {
+     "n": "Defense World",
+     "u": "https://www.defenseworld.net/2026/12/10/lululemon-athletica-nasdaqlulu-stock-price-target-lowered-at-piper-sandler.html"
+    },
+    {
+     "n": "Quiver Quantitative",
+     "u": "https://quiverquant.com/news/Lululemon+Q3+Revenue+Falls+9%25+to+%242.3+Billion+as+Footwear+Exit+Planned"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "T": {
+   "n": "AT&T",
+   "desc": "AT&T est un opérateur de télécommunications américain qui fournit des services mobiles 5G et d'internet haut débit aux particuliers et aux entreprises. Le groupe concentre ses investissements sur le déploiement de la fibre optique et de son réseau 5G, en misant sur les offres convergentes.",
+   "secteur": "Services de communication",
+   "industrie": "Télécommunications",
+   "pdg": "John Stankey",
+   "siege": "Dallas, Texas, États-Unis",
+   "site": "https://www.att.com",
+   "fonde": "1983",
+   "stats": {
+    "cap": "158,8 Md$",
+    "per": "12,7",
+    "div": "4,7 %",
+    "ca": "125,6 Md$",
+    "rn": "21,9 Md$"
+   },
+   "analystes": {
+    "note": "Achat",
+    "score": 0.5,
+    "nb": 23,
+    "objectif": 27.5
+   },
+   "resultats": {
+    "date": "27 janv. 2027",
+    "iso": "2027-01-27",
+    "periode": "T4 2026"
+   },
+   "dividende": {
+    "montant": "0,2775 $",
+    "rendement": "4,7 %",
+    "ex": "11 janv. 2027",
+    "paiement": "1 févr. 2027"
+   },
+   "sentiment": "L'action a peu varié le 21 décembre (23,57 $) ; les titres récents évoquent le maintien du dividende trimestriel et des avis d'analystes révisés, dont un relèvement de Wells Fargo à neutre.",
+   "sources": [
+    {
+     "n": "StockAnalysis",
+     "u": "https://stockanalysis.com/stocks/t/"
+    },
+    {
+     "n": "AT&T – communiqué dividende",
+     "u": "https://about.att.com/story/2026/february-stock-dividend-2027.html"
+    },
+    {
+     "n": "AT&T – date des résultats T4 2026",
+     "u": "https://about.att.com/story/2026/q4-earnings-reminder.html"
+    },
+    {
+     "n": "Finviz",
+     "u": "https://finviz.com/stock?t=T"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "RIVN": {
+   "n": "Rivian",
+   "desc": "Rivian conçoit et fabrique des véhicules électriques (pick-up R1T, SUV R1S, R2 lancé en 2026) ainsi que des fourgons de livraison électriques, et vend des logiciels et services via sa coentreprise avec le groupe Volkswagen. Le groupe investit dans la montée en cadence du R2, sa puce maison et l'autonomie de conduite, dont un véhicule de VTC sans chauffeur développé avec Uber.",
+   "secteur": "Consommation cyclique",
+   "industrie": "Constructeurs automobiles",
+   "pdg": "RJ Scaringe",
+   "siege": "Irvine, Californie (États-Unis)",
+   "site": "https://rivian.com",
+   "fonde": "2009",
+   "employes": "15 232",
+   "stats": {
+    "cap": "20,2 Md$",
+    "bpa": "-2,25 $",
+    "ca": "5,38 Md$",
+    "rn": "-3,64 Md$"
+   },
+   "analystes": {
+    "note": "Achat",
+    "score": 0.5,
+    "nb": 26,
+    "objectif": 17.79,
+    "objBas": "10",
+    "objHaut": "25"
+   },
+   "resultats": {
+    "date": "févr. 2027 (estimée)",
+    "periode": "T4 exercice 2026"
+   },
+   "sentiment": "Le titre a bondi d'environ 10 % le 21 décembre (13,86 $), porté selon la presse par l'autonomie, le partenariat avec Uber et la hausse générale du marché, mais il reste en net recul sur l'année.",
+   "sources": [
+    {
+     "n": "Motley Fool",
+     "u": "https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-today-dec-21-rivian-jumps-amid-autonomy-and-santa-claus-rally-optimism/"
+    },
+    {
+     "n": "MarketBeat",
+     "u": "https://www.marketbeat.com/instant-alerts/price-rivian-automotive-nasdaq-rivn-shares-up-103-heres-why-2026-12-21/"
+    },
+    {
+     "n": "StockAnalysis",
+     "u": "https://stockanalysis.com/stocks/rivn/forecast/"
+    },
+    {
+     "n": "Business Wire (résultats 2025)",
+     "u": "https://www.businesswire.com/news/home/20260212515244/en/Rivian-Releases-Fourth-Quarter-and-Full-Year-2025-Financial-Results"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "SU": {
+   "n": "Schneider Electric",
+   "desc": "Schneider Electric fournit des équipements et logiciels de gestion de l'énergie et d'automatisation industrielle (distribution électrique, refroidissement et alimentation des centres de données, bâtiments). Le groupe investit dans les infrastructures pour centres de données et le logiciel, avec le rachat annoncé de l'éditeur américain PTC pour 22,6 Md$ (finalisation attendue au T3 2027) et une offre sur Shelly Group.",
+   "secteur": "Industrie",
+   "industrie": "Équipements électriques",
+   "pdg": "Olivier Blum",
+   "siege": "Rueil-Malmaison (France)",
+   "site": "https://www.se.com",
+   "fonde": "1836",
+   "employes": "160 000",
+   "stats": {
+    "ca": "40,15 Md€",
+    "rn": "4,2 Md€",
+    "cap": "129,5 Md€ (27 nov. 2026)",
+    "per": "27,5 (6 nov. 2026)",
+    "bpa": "8,31 €",
+    "beta": "1,14 (sur 5 ans)"
+   },
+   "analystes": {
+    "note": "Achat",
+    "score": 0.5,
+    "nb": 24,
+    "objectif": 325.04,
+    "objBas": "262",
+    "objHaut": "370"
+   },
+   "resultats": {
+    "date": "18 févr. 2027 (estimée)",
+    "periode": "Exercice 2026 (résultats annuels)",
+    "iso": "2027-02-18"
+   },
+   "dividende": {
+    "montant": "4,20 €",
+    "ex": "11 mai 2026",
+    "paiement": "13 mai 2026"
+   },
+   "sentiment": "Le titre reste pénalisé depuis l'annonce en octobre du rachat de PTC, jugé cher par une partie du marché, et l'objectif médian des analystes a encore reculé en décembre selon Boursorama.",
+   "sources": [
+    {
+     "n": "Boursorama",
+     "u": "https://www.boursorama.com/cours/consensus/1rPSU/"
+    },
+    {
+     "n": "Zonebourse",
+     "u": "https://www.zonebourse.com/cours/action/SCHNEIDER-ELECTRIC-SE-4000662/notations/"
+    },
+    {
+     "n": "StockAnalysis",
+     "u": "https://stockanalysis.com/quote/epa/SU/statistics/"
+    },
+    {
+     "n": "Investing.com",
+     "u": "https://www.investing.com/equities/schneider-electr-earnings"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "TTE": {
+   "n": "TotalEnergies",
+   "desc": "TotalEnergies est une compagnie multi-énergies qui produit et commercialise pétrole, gaz naturel, GNL, électricité et carburants ; l'action principale est cotée à Paris (Euronext) en euros, la cotation TTE à New York étant en dollars. Le groupe investit dans l'amont pétrolier et gazier, le GNL et sa branche Integrated Power (renouvelables et électricité).",
+   "secteur": "Énergie",
+   "industrie": "Pétrole et gaz intégrés",
+   "pdg": "Patrick Pouyanné",
+   "siege": "Courbevoie, Paris La Défense (France)",
+   "site": "https://totalenergies.com",
+   "fonde": "1924",
+   "stats": {
+    "cap": "181,5 Md$",
+    "per": "8,3",
+    "div": "4,75 %",
+    "ca": "182,3 Md$",
+    "rn": "13,1 Md$",
+    "bpa": "10,02 $"
+   },
+   "analystes": {
+    "note": "Achat",
+    "score": 0.5,
+    "nb": 11,
+    "objectif": 100.32
+   },
+   "resultats": {
+    "date": "10 févr. 2027 (estimée)",
+    "periode": "T4 et exercice 2026",
+    "iso": "2027-02-10"
+   },
+   "dividende": {
+    "montant": "0,90 €",
+    "rendement": "4,75 %",
+    "ex": "31 déc. 2026",
+    "paiement": "22 janv. 2027"
+   },
+   "sentiment": "Le certificat a clôturé à 83,24 $ le 21 décembre, en hausse par rapport au 18 décembre, les pages de marché mettant en avant un multiple de bénéfices modeste et le prochain acompte sur dividende.",
+   "sources": [
+    {
+     "n": "Yahoo Finance",
+     "u": "https://sg.finance.yahoo.com/quote/TTE/"
+    },
+    {
+     "n": "StockAnalysis",
+     "u": "https://stockanalysis.com/stocks/tte/"
+    },
+    {
+     "n": "TotalEnergies (résultats 2025)",
+     "u": "https://totalenergies.com/system/files/documents/totalenergies_pr-results-q4-2025_2026_en.pdf"
+    },
+    {
+     "n": "Idéal Investisseur",
+     "u": "https://www.ideal-investisseur.fr/en/stock-news/totalenergies-pays-a-third-interim-dividend-of-eur0-90-per-share-up-5-9/28298.html"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "BYD": {
+   "n": "BYD",
+   "desc": "BYD est le premier constructeur mondial de véhicules électriques et hybrides rechargeables, également fabricant de batteries (Blade), d'électronique et de bus. Le groupe investit massivement en R&D (63,4 Md de yuans en 2025) et dans son expansion internationale, avec des usines et des exportations vers plus de 100 pays.",
+   "secteur": "Consommation cyclique",
+   "industrie": "Constructeurs automobiles",
+   "pdg": "Wang Chuanfu",
+   "siege": "Shenzhen (Chine)",
+   "site": "https://www.byd.com",
+   "fonde": "1995",
+   "employes": "869 622",
+   "stats": {
+    "cap": "65 à 66 Md$ (au cours de l'ADR)",
+    "per": "14,7",
+    "bpa": "0,52 $",
+    "beta": "0,35 (sur 5 ans)",
+    "ca": "116 Md$",
+    "rn": "4,72 Md$",
+    "div": "0,7 %"
+   },
+   "resultats": {
+    "date": "fin mars 2027 (estimée)",
+    "periode": "Exercice 2026 (résultats annuels)"
+   },
+   "dividende": {
+    "montant": "0,358 CNY par action",
+    "taux": "30 %"
+   },
+   "sentiment": "Les ventes de novembre ont dépassé 500 000 véhicules (+4,2 % sur un an), mais le titre a reculé après une décision provisoire d'un tribunal néerlandais sur un SUV contesté par Jaguar Land Rover, avant un léger rebond.",
+   "sources": [
+    {
+     "n": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/quote/BYDDY/"
+    },
+    {
+     "n": "StockAnalysis",
+     "u": "https://stockanalysis.com/quote/otc/BYDDY/statistics/"
+    },
+    {
+     "n": "Börse Express",
+     "u": "https://boerse-express.com/news/articles/byd-akteie-neue-hoffnung-973526"
+    },
+    {
+     "n": "CnEVPost",
+     "u": "https://cnevpost.com/2026/12/01/byd-nev-sales-nov-2026/"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "XAG": {
+   "n": "Argent métal",
+   "desc": "L'argent est un métal précieux coté en dollars par once, utilisé à la fois comme valeur refuge et comme matière première industrielle (électronique, panneaux solaires). Son cours dépend des taux d'intérêt réels, du dollar, de la demande industrielle et des flux d'investissement, avec une volatilité plus forte que l'or.",
+   "sentiment": "L'argent a cédé près de 2 % le 21 décembre, un repli attribué au rendement du Trésor américain à 10 ans passé au-dessus de 5 %.",
+   "sources": [
+    {
+     "n": "Kitco",
+     "u": "https://kitco.com/news/article/2026-12-21/gold-falls-toward-3600-silver-loses-nearly-2-treasury-yields-breach-5-wall"
+    },
+    {
+     "n": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/personal-finance/investing/article/silver-prices-today-monday-december-21-2026-silver-price-sliding-ahead-of-holiday-shortened-week-123940259.html"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "XAU": {
+   "n": "Or",
+   "desc": "L'or est un métal précieux coté en dollars par once, détenu comme réserve de valeur par les investisseurs et les banques centrales. Son prix réagit surtout aux taux d'intérêt réels, à la force du dollar, aux achats des banques centrales et aux tensions géopolitiques.",
+   "sentiment": "L'or a reculé vers 3 600 $ l'once le 21 décembre, pénalisé par la hausse des taux américains, dans l'attente de l'indice d'inflation PCE.",
+   "sources": [
+    {
+     "n": "Kitco",
+     "u": "https://kitco.com/news/article/2026-12-21/gold-falls-toward-3600-silver-loses-nearly-2-treasury-yields-breach-5-wall"
+    },
+    {
+     "n": "Investing.com",
+     "u": "https://uk.investing.com/analysis/golds-215-billion-etf-exodus-highlights-the-cost-of-higher-rates-200629803"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "SLV": {
+   "n": "iShares Silver Trust (SLV)",
+   "desc": "SLV est un fonds coté (ETF) géré par BlackRock/iShares qui détient de l'argent physique et vise à refléter le cours de l'argent (LBMA Silver Price), avec des frais annuels de 0,50 %. Sa valeur suit donc directement le prix de l'argent métal, ainsi que les flux de souscriptions et de rachats des investisseurs.",
+   "sentiment": "Le fonds suit le repli de l'argent du 21 décembre ; un article de mi-décembre relève qu'il perd environ 40 % depuis janvier.",
+   "sources": [
+    {
+     "n": "iShares",
+     "u": "https://www.ishares.com/us/products/239855/ishares-silver-trust-slv"
+    },
+    {
+     "n": "Kitco",
+     "u": "https://kitco.com/news/article/2026-12-21/gold-falls-toward-3600-silver-loses-nearly-2-treasury-yields-breach-5-wall"
+    },
+    {
+     "n": "24/7 Wall St.",
+     "u": "https://247wallst.com/investing/2026/12/15/silver-prices-today-what-investors-need-to-know-about-silvers-latest-move-2/"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "BTC": {
+   "n": "Bitcoin",
+   "desc": "Le bitcoin est la première cryptomonnaie par capitalisation, un actif numérique décentralisé à offre limitée à 21 millions d'unités. Son cours dépend de l'appétit pour le risque, des flux vers les ETF, de la politique monétaire américaine et de l'évolution de la réglementation.",
+   "sentiment": "Le bitcoin est repassé sous 46 000 $, la presse citant environ 902 M$ de sorties hebdomadaires des ETF américains et une prudence générale avant les chiffres d'inflation.",
+   "sources": [
+    {
+     "n": "Cointelegraph",
+     "u": "https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows"
+    },
+    {
+     "n": "crypto.news",
+     "u": "https://crypto.news/bitcoin-price-45000-etf-outflows-market-bottom/"
+    },
+    {
+     "n": "TMGM",
+     "u": "https://tmgm.com/en/analysis/market-news/article/crypto-today-bitcoin-ethereum-xrp-trade-under-pressure-amid-mixed-etf-inflows-202612211048"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "ETH": {
+   "n": "Ethereum",
+   "desc": "Ethereum est une blockchain programmable dont la cryptomonnaie, l'ether, sert à payer les transactions et à sécuriser le réseau par le staking. Son prix dépend de l'activité sur le réseau (finance décentralisée, tokenisation), des flux vers les ETF et du climat général du marché crypto.",
+   "sentiment": "L'ether évolue autour de 1 500 $ dans un marché prudent, alors que ses ETF au comptant ont enregistré 47,8 M$ d'entrées nettes après onze semaines de sorties.",
+   "sources": [
+    {
+     "n": "Cointelegraph",
+     "u": "https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows"
+    },
+    {
+     "n": "TMGM",
+     "u": "https://tmgm.com/en/analysis/market-news/article/crypto-today-bitcoin-ethereum-xrp-trade-under-pressure-amid-mixed-etf-inflows-202612211048"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "SOL": {
+   "n": "Solana",
+   "desc": "Solana est une blockchain à haut débit et faibles frais, dont le jeton SOL sert au paiement des transactions et au staking. Son cours dépend de l'activité des applications sur le réseau, des flux vers les ETF Solana au comptant et du sentiment global sur les cryptomonnaies.",
+   "sentiment": "Le SOL évolue près de 58 $, en léger recul, et les analyses surveillent son plus bas de début décembre (environ 53 $) dans un climat toujours baissier.",
+   "sources": [
+    {
+     "n": "FXStreet",
+     "u": "https://fxstreet.com/cryptocurrencies/news/top-altcoins-price-forecast-ripple-cardano-and-solana-risk-extending-their-downtrend-202612220323"
+    },
+    {
+     "n": "TMGM",
+     "u": "https://tmgm.com/en/analysis/market-news/article/crypto-today-bitcoin-ethereum-xrp-trade-under-pressure-amid-mixed-etf-inflows-202612211048"
+    }
+   ],
+   "d": "2026-12-22"
+  },
+  "EURUSD": {
+   "n": "Euro / dollar (EUR/USD)",
+   "desc": "EUR/USD est le taux de change entre l'euro et le dollar américain, la paire de devises la plus échangée au monde. Il dépend principalement de l'écart de taux et de politique monétaire entre la BCE et la Fed, ainsi que des perspectives de croissance et d'inflation des deux zones.",
+   "sentiment": "L'euro évolue juste sous 1,07 $, près d'un plus bas de 21 mois, les analyses citant l'écart de taux avec les États-Unis malgré la hausse de la BCE à 2,75 % en décembre.",
+   "sources": [
+    {
+     "n": "Forex.com",
+     "u": "https://www.forex.com/en/news-and-analysis/euro-2027-outlook-eur-usd-near-21-month-lows-as-fed-eyes-two-more-hikes-12-18-2026/"
+    },
+    {
+     "n": "Admiral Markets",
+     "u": "https://admiralmarkets.com/analytics/traders-blog/eur-usd-today-21-december-2026"
+    },
+    {
+     "n": "FinScans",
+     "u": "https://finscans.com/news/2026/12/18/eurusd-trades-near-10730-as-ecb-hikes-rates-to-275-amid-fed"
+    }
+   ],
+   "d": "2026-12-22"
+  }
+ }
+}

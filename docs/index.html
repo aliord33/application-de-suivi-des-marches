@@ -464,10 +464,20 @@ let db=null,dbDoc=null,dbPret=false,dbT=null;
 // Taux (OAT 10 ans, BTF, US 10 ans) : écrits une fois par jour par la tâche programmée dans data/users/<id>/taux
 let TAUX={};
 async function lireTaux(uid){try{const sn=await Promise.race([db.doc(`data/users/${uid}/taux`).get(),new Promise(r=>setTimeout(()=>r(null),8000))]);if(!sn||!sn.exists)return;
- const it=((sn.data()||{}).items)||{};TAUX=it;let k=0;
+ appliquerTaux(((sn.data()||{}).items)||{})}catch(e){}}
+function appliquerTaux(it){try{TAUX=it;let k=0;
  for(const a of S.list.filter(x=>x.tx)){const o=it[a.id];if(!o)continue;const p=+o.p,pr=+o.pr;if(!(p>0))continue;
   majCours(a,{p,pr:pr>0?pr:null,pc:pr>0?(p-pr)/pr*100:null,src:String(o.src||'')+(o.date?' · '+o.date:''),t:Date.parse(o.date)||Date.now()});k++}
  if(k){save();rafraichir()}}catch(e){}}
+// Version autonome (hors Claude) : actus, fiches, projections et taux publiés par les tâches programmées dans le dépôt GitHub public
+const DEPOT='https://raw.githubusercontent.com/aliord33/application-de-suivi-des-marches/main/donnees/';
+async function lireDepot(){if(!window.AUTONOME)return;const get=async f=>{try{const r=await fetch(DEPOT+f+'?t='+Math.floor(Date.now()/300000),{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}};
+ const [n,f,p,t]=await Promise.all(['actus.json','fiches.json','projections.json','taux.json'].map(get));let k=0;
+ if(n&&Array.isArray(n.items)&&n.items.length){NEWS.items=n.items;NEWS.maj=n.maj||NEWS.maj;NEWS.ouverture=n.ouverture||NEWS.ouverture;k++}
+ if(f&&f.items&&typeof f.items==='object'){FICHES.items=f.items;FICHES.maj=f.maj||FICHES.maj;k++}
+ if(p&&Array.isArray(p.lignes)&&Array.isArray(p.annees)){Object.assign(PROJ,p);k++}
+ if(t&&t.items&&typeof t.items==='object'){appliquerTaux(t.items);k++}
+ if(k)rendre()}
 async function lireAjouts(uid){try{const sn=await Promise.race([db.doc(`data/users/${uid}/ajouts`).get(),new Promise(r=>setTimeout(()=>r(null),8000))]);if(!sn||!sn.exists)return;
  const L=((sn.data()||{}).positions)||[];const vus=S.ajVus||(S.ajVus=[]);let k=0;
  for(const p of L){if(!p||typeof p.id!=='string'||vus.includes(p.id))continue;vus.push(p.id);
@@ -1248,6 +1258,7 @@ H&&H.snapshot&&H.snapshot(()=>({view:S.ui.view,sym:S.ui.sym,iv:S.ui.iv}));
   if(db&&u){try{const uid=await u.id();if(uid){dbDoc=db.doc(`data/users/${uid}/etat`);const to=new Promise(r=>setTimeout(()=>r('to'),10000));const snap=await Promise.race([dbDoc.get(),to]);
    if(snap!=='to'){if(snap.exists){const dta=snap.data();if(dta&&dta.json&&dta.t>S.savedAt){try{const o=JSON.parse(dta.json);if(o.v===2){const hist=S.hist,q=S.q;S=Object.assign(ETAT0(),o,{hist,q,ui:S.ui});migrerListe();try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}}}catch(e){}}}dbPret=true;if(!snap.exists||snap.data().t<S.savedAt)save();await lireAjouts(uid);await lireTaux(uid)}}}catch(e){}}}}catch(e){}
  rendre();if(S.ui.view==='graphique')chargerSerie();
+ lireDepot();
  if(window.AUTONOME&&window.clesOk&&!window.clesOk()){xPage='reglages';aller('plus');toast('Version hors Claude : saisis ta clé Twelve Data (et Alpha Vantage) pour charger les cours.',9000)}
  if(mcp){tourAv(false);veilleArgent();await tourTd();planifier()}else rendre()})();
 }
