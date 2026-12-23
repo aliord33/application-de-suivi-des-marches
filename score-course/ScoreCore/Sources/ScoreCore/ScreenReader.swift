@@ -14,7 +14,7 @@ public struct ScreenLine: Equatable {
 /// Retrouve une offre de course dans les lignes d'un écran, données de haut en bas.
 public enum ScreenReader {
     /// Nos propres bannières passent aussi à l'écran : les relire créerait de fausses courses.
-    private static let ownBanner = regex(#"€\s*/\s*h|\bnet\b.*\d\s*min.*km"#)
+    private static let ownBanner = regex(#"€\s*/\s*h|€\s*net\b(?!\s+de)"#)
 
     public static func offer(in lines: [ScreenLine]) -> RideOffer? {
         let lines = lines.filter { ownBanner.matches(in: $0.text).isEmpty }

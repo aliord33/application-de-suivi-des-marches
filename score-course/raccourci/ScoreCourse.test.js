@@ -13,7 +13,7 @@ for (const { nom, date, texte, message } of cas) {
 }
 
 test("autres notifications ignorées", () => {
-  const bruit = "99,99 € · 45 min · 21,5 km\nCourse 38 min (19,4 km) · 0,83 €/km\n🔴 21 €/h (marché 26 €/h)\n10,78 € net · ≈ 31 min · 12,4 km\n"
+  const bruit = "99,99 € · 45 min · 21,5 km\nCourse 38 min (19,4 km) · 0,83 €/km\n🔴 21 €/h (marché 26 €/h)\n10,78 € net\n"
   assert.deepEqual(lireOffre(bruit + carte), lireOffre(carte))
 })
 
@@ -22,6 +22,15 @@ test("lecture incomplète ou absurde : pas de score", () => {
     assert.equal(analyser(texte).message, NON_LUE)
   for (const texte of [carte.replace("29.1", "291"), carte.replace("23,42", "2")])
     assert.match(analyser(texte).message, /douteuse/)
+})
+
+test("arrêts et course longue allongent le trajet estimé", () => {
+  const date = new Date("2026-12-22T14:00")
+  const minutes = (ajout) => Number(analyser(carte + ajout, { date }).message.match(/(\d+) min/)[1])
+  assert.equal(minutes("\n2 arrêts\n"), minutes("") + 6)
+  assert.equal(minutes("\nCourse longue (+90 min)"), 90)
+  assert.equal(minutes("\nCourse longue (+5 min)"), minutes(""))
+  assert.equal(minutes("\n2 Arrêt des Exemples"), minutes(""), "une adresse n'est pas un arrêt")
 })
 
 test("virgule perdue à la lecture : réparée", () => {

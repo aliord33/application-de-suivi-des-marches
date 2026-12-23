@@ -24,6 +24,10 @@ Limites : le chiffre de l'ARPE est national, et sa durée inclut l'approche quan
 
 5 km en ville (8 si la course reste dans Paris), le reste sur route, 95 km/h au-delà de 35 km. La vitesse d'approche affichée par Uber reflète le trafic réel : elle corrige la vitesse au départ. Contrôle : Paris–CDG donne environ 45 min de jour, pour 35 à 60 min annoncées [3].
 
+« 1 arrêt » ajoute 3 min par arrêt (**estimation**). « Course longue (+45 min) » fixe un minimum de 45 min.
+
+La notification affiche ce temps seul, client à bord. Le €/h, lui, compte tout le temps passé.
+
 **Apprentissage** : le chauffeur peut saisir la durée réelle d'une course. La correction vaut (60 + total réel) ÷ (60 + total estimé), entre 0,5 et 2 : quelques courses suffisent, une seule aberrante pèse peu.
 
 ## Autres hypothèses

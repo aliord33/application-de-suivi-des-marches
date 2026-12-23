@@ -24,6 +24,7 @@ const MINUTES_AVANT_CORRECTION = 60 // plus haut = correction des durées plus p
 const REFERENCE_MIN = 15     // €/h : jamais de vert en dessous, même si toutes les offres sont mauvaises
 const VERT = 1.1             // 10 % au-dessus de la référence
 const ORANGE = 0.9
+const MINUTES_PAR_ARRET = 3   // détour et attente à chaque arrêt demandé par le client
 
 // km/h selon le moment. Estimations : voir CALCULS.md.
 const VITESSES = {
@@ -36,6 +37,8 @@ const AUTOROUTE = 95        // au-delà de 35 km de route
 
 const DUREE = /(?:(\d+)\s*h\s*)?(\d+)\s*min[^\d(]*\(?\s*(\d+(?:[.,]\d+)?)\s*km/gi
 const TRAJET = /(?:course|trajet)\s+de\s+(\d+(?:[.,]\d+)?)\s*km/gi
+const ARRETS = /^\s*(\d)\s*arr[êe]ts?\s*$/im                // « 1 arrêt »
+const DUREE_MINI = /course\s+longue\s*\(?\s*\+\s*(\d+)\s*min/i // « Course longue (+45 min) »
 const PRIX = /(\d+(?:[.,]\d{1,2})?)\s*€(?!\s*\/)/g
 const ILE_DE_FRANCE = ["75", "77", "78", "91", "92", "93", "94", "95"]
 const GRANDE_COURONNE = ["77", "78", "91", "95"]
@@ -66,7 +69,7 @@ function departement(texte) {
 
 function lireOffre(brut) {
   // On retire nos propres notifications, si l'une d'elles est encore à l'écran.
-  const texte = brut.split("\n").filter((l) => !/€\s*\/\s*h|\bnet\b.*\d\s*min.*km/i.test(l)).join("\n")
+  const texte = brut.split("\n").filter((l) => !/€\s*\/\s*h|€\s*net\b(?!\s+de)/i.test(l)).join("\n")
   const durees = [...texte.matchAll(DUREE)]
   const sansDuree = [...texte.matchAll(TRAJET)].pop()
   const trajet = sansDuree || durees[1]
@@ -85,6 +88,8 @@ function lireOffre(brut) {
     prix: lirePrix(prix[1]),
     approche: { min: minutes(approche), km: lireKmApproche(approche[3], minutes(approche)) },
     trajet: sansDuree ? { min: null, km: nombre(sansDuree[1]) } : { min: minutes(trajet), km: nombre(trajet[3]) },
+    arrets: Number((texte.match(ARRETS) || [0, 0])[1]),
+    dureeMini: Number((texte.match(DUREE_MINI) || [0, 0])[1]),
     netDeFrais: /net\s+de\s+frais/i.test(texte),
     depart: departement(texte.slice(approche.index + approche[0].length, trajet.index)),
     arrivee: departement(arrivee),
@@ -122,7 +127,8 @@ function estimerTrajet(offre, date, reglages) {
   }
   const heures = (kmVille * 0.6) / vitesseDepart + (kmVille * 0.4) / enVille(offre.arrivee) +
     Math.min(km - kmVille, 35) / vitesses.route + Math.max(0, km - kmVille - 35) / AUTOROUTE
-  return Math.round(heures * 60 * reglages.correctionDuree)
+  const minutes = (heures * 60 + offre.arrets * MINUTES_PAR_ARRET) * reglages.correctionDuree
+  return Math.max(offre.dureeMini, Math.round(minutes))
 }
 
 /** Kilomètres à vide probables pour retrouver des clients après la dépose. */
@@ -204,18 +210,15 @@ function analyser(texte, { date = new Date(), offres = [], reglages = REGLAGES }
   const ref = reference(offres, reglages, date)
   const rapport = s.tauxHoraire / ref
   const pastille = s.net <= 0 || rapport < ORANGE ? "🔴" : rapport < VERT ? "🟠" : "🟢"
-  const lignes = [
-    `${pastille}${s.objectifAtteint ? "⭐️" : ""} ${Math.round(s.tauxHoraire)} €/h (marché ${Math.round(ref)} €/h)`,
-    `${virgule(s.net, 2)} € net · ${s.estime ? "≈ " : ""}${s.min} min · ${virgule(s.km, 1)} km`,
-  ]
-  if (s.retour > 0) lignes.push(`dont retour à vide probable : ${Math.round(s.retour)} km`)
   return {
-    message: lignes.join("\n"),
+    // Minutes affichées : client à bord seulement. Le €/h compte aussi l'approche, la marge et le retour à vide.
+    message: `${pastille}${s.objectifAtteint ? "⭐️" : ""} ${virgule(s.net, 2)} € net\n` +
+      `${Math.round(s.tauxHoraire)} €/h · ${s.estime ? "≈ " : ""}${s.minTrajet} min`,
     pastille,
     // Ni adresse ni texte de l'offre : seulement les chiffres utiles à la référence.
     memo: {
       t: date.getTime(), prix: offre.prix, km: offre.trajet.km, net: s.net, min: s.min,
-      brut: s.estime ? Math.round(s.minTrajet / correction) : null, // durée estimée avant correction
+      brut: s.estime ? Math.max(offre.dureeMini, Math.round(s.minTrajet / correction)) : null, // durée estimée avant correction
     },
   }
 }

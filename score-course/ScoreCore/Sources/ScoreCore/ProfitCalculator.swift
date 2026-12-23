@@ -45,7 +45,10 @@ public struct RideScore: Codable, Equatable {
     public let net: Double
     public let hourlyRate: Double
     public let netPerKm: Double
+    /// Temps total : approche, trajet, marge et retour à vide.
     public let minutes: Int
+    /// Client à bord seulement.
+    public let tripMinutes: Int
     public let km: Double
     /// Part de `km` à vide après la dépose.
     public let returnKm: Double
@@ -94,10 +97,12 @@ public enum ProfitCalculator {
             hourlyRate: hourlyRate,
             netPerKm: km > 0 ? net / km : 0,
             minutes: minutes,
+            tripMinutes: tripMinutes,
             km: km,
             returnKm: returnKm,
             isEstimated: offer.trip.minutes == nil,
-            rawTripMinutes: offer.trip.minutes ?? Int((Double(tripMinutes) / correction).rounded()),
+            rawTripMinutes: offer.trip.minutes 
+                ?? max(offer.minimumTripMinutes, Int((Double(tripMinutes) / correction).rounded())),
             marketRate: marketRate,
             meetsTarget: net >= targetNet,
             level: level(net: net, hourlyRate: hourlyRate, marketRate: marketRate)

@@ -14,13 +14,12 @@ public struct BannerContent: Equatable {
     }
 
     public init(score: RideScore) {
-        let minutes = (score.isEstimated ? "≈ " : "") + Format.minutes(score.minutes)
-        var lines = ["\(Format.euros(score.net)) net · \(minutes) · \(Format.km(score.km))"]
-        if score.returnKm > 0 { lines.append("dont retour à vide probable : \(Int(score.returnKm.rounded())) km") }
+        // Minutes affichées : client à bord seulement. Le €/h compte tout le temps passé.
+        let minutes = (score.isEstimated ? "≈ " : "") + Format.minutes(score.tripMinutes)
         self.init(
             level: score.level,
-            headline: "\(Format.hourlyRate(score.hourlyRate)) (marché \(Format.hourlyRate(score.marketRate)))",
-            details: lines.joined(separator: "\n"),
+            headline: "\(Format.euros(score.net)) net",
+            details: "\(Format.hourlyRate(score.hourlyRate)) · \(minutes)",
             isStarred: score.meetsTarget
         )
     }

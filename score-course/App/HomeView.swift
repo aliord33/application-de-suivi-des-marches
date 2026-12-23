@@ -122,12 +122,12 @@ private struct LastRideCard: View {
                 Spacer()
                 Text(record.date, style: .time).foregroundStyle(.secondary)
             }
-            Text(Format.hourlyRate(score.hourlyRate))
+            Text(Format.euros(score.net))
                 .font(.system(size: 72, weight: .bold))
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
             Text(BannerContent(score: score).details).font(.title3.weight(.semibold))
-            Text("Course à \(Format.euros(score.price)) · marché \(Format.hourlyRate(score.marketRate))")
+            Text("Course à \(Format.euros(score.price)) · \(Format.km(score.km)) · marché \(Format.hourlyRate(score.marketRate))")
                 .foregroundStyle(.secondary)
         }
         .card()

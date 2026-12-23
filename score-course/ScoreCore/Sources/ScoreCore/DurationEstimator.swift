@@ -24,6 +24,8 @@ enum DurationEstimator {
     }
 
     private static let motorwaySpeed = 95.0
+    /// Détour et attente à chaque arrêt demandé par le client.
+    private static let minutesPerStop = 3.0
     private static let ileDeFrance: Set = ["75", "77", "78", "91", "92", "93", "94", "95"]
     private static let outerSuburbs: Set = ["77", "78", "91", "95"]
 
@@ -51,7 +53,8 @@ enum DurationEstimator {
         }
         let hours = cityKm * 0.6 / startSpeed + cityKm * 0.4 / citySpeed(offer.dropoffDepartment)
             + roadHours(km - cityKm, speed: speeds.road)
-        return Int((hours * 60 * factor).rounded())
+        let minutes = (hours * 60 + Double(offer.stops) * minutesPerStop) * factor
+        return max(offer.minimumTripMinutes, Int(minutes.rounded()))
     }
 
     /// Kilomètres à vide probables pour retrouver des clients après la dépose.

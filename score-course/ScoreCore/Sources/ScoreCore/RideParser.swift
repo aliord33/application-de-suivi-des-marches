@@ -24,9 +24,14 @@ public struct RideOffer: Equatable {
     public let pickupDepartment: String?
     public let dropoffDepartment: String?
     public let goesToAirport: Bool
+    /// Arrêts demandés par le client (« 1 arrêt »).
+    public let stops: Int
+    /// Durée minimale du trajet, d'après « Course longue (+45 min) » ; 0 sans cette mention.
+    public let minimumTripMinutes: Int
 
     public init(price: Double, pickup: Leg, trip: Leg, isNetOfFees: Bool = false,
-                pickupDepartment: String? = nil, dropoffDepartment: String? = nil, goesToAirport: Bool = false) {
+                pickupDepartment: String? = nil, dropoffDepartment: String? = nil, goesToAirport: Bool = false,
+                stops: Int = 0, minimumTripMinutes: Int = 0) {
         self.price = price
         self.pickup = pickup
         self.trip = trip
@@ -34,6 +39,8 @@ public struct RideOffer: Equatable {
         self.pickupDepartment = pickupDepartment
         self.dropoffDepartment = dropoffDepartment
         self.goesToAirport = goesToAirport
+        self.stops = stops
+        self.minimumTripMinutes = minimumTripMinutes
     }
 
     /// Même course, même si la reconnaissance a lu une adresse ou une mention différemment.
@@ -60,6 +67,9 @@ public enum RideParser {
     private static let postalCode = regex(#"\b(\d{2})\d{3}\b"#)
     private static let airport = regex(#"a[ée]roport|\bCDG\b|\bORY\b"#)
     private static let netOfFees = regex(#"\bnet\s+de\s+frais"#)
+
+    private static let stops = regex(#"(?m)^\s*(\d)\s*arr[êe]ts?\s*$"#)
+    private static let longTrip = regex(#"course\s+longue\s*\(?\s*\+\s*(\d+)\s*min"#)
 
     /// Renvoie nil si le prix en euros ou toute durée/distance manque.
     public static func parse(_ text: String) -> RideOffer? {
@@ -88,8 +98,14 @@ public enum RideParser {
             isNetOfFees: !netOfFees.matches(in: text).isEmpty,
             pickupDepartment: department(in: pickupAddress),
             dropoffDepartment: department(in: dropoffAddress),
-            goesToAirport: !airport.matches(in: dropoffAddress).isEmpty
+            goesToAirport: !airport.matches(in: dropoffAddress).isEmpty,
+            stops: integer(stops, in: text),
+            minimumTripMinutes: integer(longTrip, in: text)
         )
+    }
+
+    private static func integer(_ pattern: NSRegularExpression, in text: String) -> Int {
+        pattern.matches(in: text).first?.group(1, in: text).flatMap { Int($0) } ?? 0
     }
 
     private static func department(in address: String) -> String? {
