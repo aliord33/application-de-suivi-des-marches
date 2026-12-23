@@ -60,7 +60,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(confirm('Effacer les clés API de cet appareil ?')){localStorage.removeItem(CLE);location.reload()}},true);
 })();
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:dark;--bg:#0b0b0e;--s1:#15161b;--s2:#1e1f26;--s3:#272832;--line:#2a2b33;--ink:#f4f4f6;--mute:#9a9caa;--faint:#6d7080;
  --up:#2fd17c;--upbg:rgba(47,209,124,.14);--dn:#ff5c67;--dnbg:rgba(255,92,103,.14);--acc:#6f95ff;--accbg:rgba(111,149,255,.14);--warn:#f5b942;--warnbg:rgba(245,185,66,.12);--vio:#b38cff;
@@ -82,7 +82,7 @@ p{margin:0 0 10px}
 .ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--s2);display:grid;place-items:center;cursor:pointer;flex:none}
 .ib svg{width:22px;height:22px}
 .card{background:var(--s1);border-radius:20px;padding:16px;margin-bottom:12px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:0;border-radius:999px;padding:9px 15px;background:var(--s2);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
 .chip[aria-pressed=true]{background:var(--ink);color:#111}
@@ -114,7 +114,7 @@ nav.tabs button{flex:1;border:0;background:none;color:var(--mute);border-radius:
 nav.tabs svg{width:22px;height:22px}
 nav.tabs button[aria-selected=true]{background:var(--s3);color:var(--ink)}
 /* marchés */
-.sess{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px 0 14px}
+.sess{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px 0 14px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .sess::-webkit-scrollbar{display:none}
 .ses{flex:none;background:var(--s1);border-radius:14px;padding:9px 12px;font-size:13px;line-height:1.3}
 .ses b{display:flex;align-items:center;gap:6px;font-size:14px}
@@ -460,7 +460,7 @@ function migrerListe(){if((S.listeV||0)<2){if(!S.list.some(x=>x.id==='TTE')){con
  if(S.listeV<4){for(const id of ['OAT10','BTF','US10Y'])if(!S.list.some(x=>x.id===id))S.list.push({...DEFAUT.find(x=>x.id===id)});S.listeV=4}
  if(S.listeV<5){for(const id of ['OAT10','BTF']){const a=S.list.find(x=>x.id===id),t=DEFAUT.find(x=>x.id===id);if(a){a.n=t.n;a.d=t.d}}if(!S.list.some(x=>x.id==='EU10Y')){const i=S.list.findIndex(x=>x.id==='OAT10');S.list.splice(i<0?S.list.length:i+1,0,{...DEFAUT.find(x=>x.id==='EU10Y')})}S.listeV=5}}
 try{const r=JSON.parse(localStorage.getItem(SK)||'null');if(r&&r.v===2)S=Object.assign(ETAT0(),r,{cfg:Object.assign(ETAT0().cfg,r.cfg),ui:Object.assign(ETAT0().ui,r.ui)});else migrerAncien()}catch(e){migrerAncien()}
-migrerListe();const T_LOCAL=S.savedAt||0; // horodatage local AVANT que l'interface ne réenregistre (sinon la base distante n'était jamais appliquée)
+migrerListe();const T_LOCAL=S.savedAt||0;let T_USER=0;['submit','change'].forEach(ev=>document.addEventListener(ev,()=>{T_USER=Date.now()},true)); // horodatage local AVANT que l'interface ne réenregistre (sinon la base distante n'était jamais appliquée)
 const H=window.claude?.hot;
 let db=null,dbDoc=null,dbPret=false,dbT=null;
 // Boîte d’arrivée : positions ajoutées depuis Claude (data/users/<id>/ajouts), fusionnées une seule fois chacune, sans écraser le reste
@@ -517,11 +517,12 @@ async function av(tool,args){if(!mcp)throw {code:'server_not_connected'};if(cpt(
 /* ---------- cours ---------- */
 function majCours(a,o){if(!o)return;const p=parseN(o.p);if(p==null)return;const old=S.q[a.id]||{};
  const q=Object.assign({},old,o,{p,t:o.t||Date.now()});S.q[a.id]=q;
+ if(a.id==='XAG'&&!o.estSlv){q.estSlv=false;if(o.pc===undefined)q.pc=null;if(q.prJour!==jourDe(PARIS))q.pr=null}
  const h=S.hist[a.id]||(S.hist[a.id]=[]);const l=h[h.length-1];if(!l||Date.now()-l.t>120000||l.p!==p){h.push({t:Date.now(),p});if(h.length>96)h.shift()}
  verifierAlertes(a,p);
  // Argent : si le spot Alpha Vantage manque ou date de plus de 3 h (25 requêtes/jour épuisées), estimation d'après le fonds SLV
  if(a.id==='SLV'){const g=A('XAG'),qx=S.q.XAG;if(g&&(!qx||qx.estSlv||Date.now()-(qx.t||0)>3*3600000)){const r=(S.ratioAg&&S.ratioAg.r)||1.114;
-  majCours(g,{p:p*r,pc:o.pc!=null?o.pc:null,pr:qx&&!qx.estSlv&&qx.prJour===jourDe(PARIS)&&qx.pr?qx.pr:(o.pr?o.pr*r:null),src:'≈ estimé via SLV (spot indisponible)',estSlv:true,t:o.t||Date.now()})}}
+  majCours(g,{p:p*r,pc:o.pc!=null?o.pc:null,pr:qx&&qx.prJour===jourDe(PARIS)&&qx.pr?qx.pr:(o.pr?o.pr*r:null),src:'≈ estimé via SLV (spot indisponible)',estSlv:true,t:o.t||Date.now()})}}
  else if(a.id==='XAG'&&!o.estSlv&&S.q.XAG){S.q.XAG.estSlv=false;if(o.pc===undefined)S.q.XAG.pc=null}}
 function pct(a){const q=S.q[a.id];if(!q)return null;if(q.pc!=null)return q.pc;if(q.pr)return (q.p-q.pr)/q.pr*100;return null}
 let groupe=0,dernierTd=0,minuteurCours=null;
@@ -550,7 +551,7 @@ async function tourAv(force){if(!mcp)return;if(Date.now()-(S.avT||0)<(force?9000
   if(a.av==='spot'){const p=await av('GOLD_SILVER_SPOT',{symbol:a.id==='XAU'?'XAU':'XAG'});const v=parseN(p&&(p.price??p.nominal_price));if(v){majCours(a,{p:v,pr:S.q[a.id]?.pr??null,src:'Alpha Vantage (spot)'});ok++}}
   else{const p=await av('GLOBAL_QUOTE',{symbol:a.av,datatype:'json'});const g=p&&p['Global Quote'];if(g&&g['05. price']){majCours(a,{p:g['05. price'],pc:parseN(String(g['10. change percent']||'').replace('%','')),pr:parseN(g['08. previous close']),o:parseN(g['02. open']),h:parseN(g['03. high']),l:parseN(g['04. low']),v:parseN(g['06. volume']),src:'Alpha Vantage'});ok++}}
  }catch(e){last=e;if(e&&['needs_reauth','server_not_connected','consent_required','approval_required','not_in_manifest','quota_jour'].includes(e.code))break}}
- if(!ok&&last&&last.code==='cle')S.avT=0;
+ if(!ok&&last&&last.code!=='quota_jour')S.avT=0;
  etat.av=ok?'ok':'err';etat.msgAv=ok?'':last?(last.code==='quota_jour'?'Alpha Vantage : 25 requêtes du jour utilisées.':erreurTxt(last,'Alpha Vantage')):'Alpha Vantage : aucune valeur reçue.';
  save();rafraichir()}
 // Veille de l'argent : clôture quotidienne précédente (une requête par jour).
@@ -590,7 +591,7 @@ function rMarches(){const now=new Date();
  $('#m-sess').innerHTML=BOURSES.map(b=>{const e=etatBourse(b,now);return `<div class="ses"><b><span class="dot ${e.ouvert?'on':''}"></span>${E(b.n)}</b>${e.ouvert?'Ouverte · ':'Fermée · '}${E(e.txt)}</div>`}).join('')+`<div class="ses"><b><span class="dot on"></span>Cryptos</b>Ouvert 24 h/24</div>`;
  $('#m-seg').innerHTML=Object.entries(SEGS).map(([k,v])=>`<button class="chip" data-seg="${k}" aria-pressed="${S.ui.seg===k}">${v}</button>`).join('')+'<span style="flex:none;width:1px;background:var(--line);margin:4px 2px"></span>'+[['perso','Mon ordre'],['hausse','▲ Hausses'],['baisse','▼ Baisses']].map(([k,v])=>`<button class="chip" data-tri="${k}" aria-pressed="${(S.ui.tri||'perso')===k}">${v}</button>`).join('');
  const L=S.list.filter(a=>S.ui.seg==='tout'||a.seg===S.ui.seg);if(S.ui.tri&&S.ui.tri!=='perso'){const k=S.ui.tri==='hausse'?-1:1;L.sort((x,y)=>{const a=pct(x),b=pct(y);if(a==null)return 1;if(b==null)return -1;return k*(a-b)})}
- $('#m-list').innerHTML=L.length?L.map(a=>{const q=S.q[a.id];const v=pct(a);return `<button class="it" data-sym="${E(a.id)}" aria-label="${E(a.n+', '+(q?num(q.p,dec(q.p))+' '+a.cur+(v!=null&&isFinite(v)?', '+(v>=0?'en hausse de ':'en baisse de ')+num(Math.abs(v),2)+' %':''):'cours en attente'))}"><div><div class="n">${E(a.n)}</div><div class="d">${E(a.d)}</div></div>${spark(a.id)}<div class="p">${q?num(q.p,dec(q.p))+' '+E(a.cur):'—'}<br>${pillH(v)}</div></button>`}).join(''):'<p class="small" style="padding:14px 0">Aucune valeur dans cette catégorie.</p>';
+ $('#m-list').innerHTML=L.length?L.map(a=>{const q=S.q[a.id];const v=pct(a);return `<button class="it" data-sym="${E(a.id)}" aria-label="${E(a.n+', '+(q?num(q.p,dec(q.p))+' '+a.cur+(v!=null&&isFinite(v)?', '+(v>=0?'en hausse de ':'en baisse de ')+num(Math.abs(v),2)+' %':''):'cours en attente'))}"><div><div class="n">${E(a.n)}</div><div class="d">${E(a.d)}</div></div>${spark(a.id)}<div class="p">${q?num(q.p,dec(q.p))+' '+E(a.cur):'<span class="small">en attente…</span>'}<br>${pillH(v)}</div></button>`}).join(''):'<p class="small" style="padding:14px 0">Aucune valeur dans cette catégorie.</p>';
  const bits=[];const td=S.list.some(a=>a.td),avn=S.list.some(a=>a.av);
  if(!mcp)bits.push('<span class="dot"></span>Cours en direct indisponibles ici : ouvre la page dans l’app Claude, connecteurs Twelve Data et Alpha Vantage connectés.');
  else{if(td)bits.push(etat.td==='err'?`<span class="dot" style="background:var(--dn)"></span>${E(etat.msgTd)}`:`<span class="dot ${etat.td==='ok'?'on':''}"></span>Twelve Data ${etat.td==='ok'?'à jour':'…'} · ${S.cfg.freq?`toutes les ${S.cfg.freq} min`:'manuel'}`);
@@ -795,7 +796,10 @@ function tdTz(a){return a.tz||(a.td&&a.td.includes('/')?'UTC':NY)}
 function toUtc(s,tz){const m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/);if(!m)return null;const [_,y,mo,d,h,mi]=m;if(h==null)return Date.UTC(+y,+mo-1,+d)/1000;if(tz==='UTC')return Date.UTC(+y,+mo-1,+d,+h,+mi)/1000;return zoned(tz,+y,+mo,+d,+h,+mi).getTime()/1000}
 function lignesSerie(p){if(p==null)return [];if(typeof p==='string'){const s=p.trim();if(/^datetime[;,]/i.test(s)){const L=s.split(/\r?\n/).filter(Boolean);const sep=L[0].includes(';')?';':',';const h=L[0].split(sep);return L.slice(1).map(l=>{const c=l.split(sep);const o={};h.forEach((k,i)=>o[k.trim()]=c[i]);return o})}return []}
  if(Array.isArray(p))return p;if(p.values)return p.values;if(p.result)return lignesSerie(p.result);const k=Object.keys(p)[0];if(k&&p[k]&&p[k].values)return p[k].values;return []}
-async function serieTd(a,iv){const r=await td('get_time_series',{symbol:a.td,interval:iv,outputsize:iv==='1month'?120:iv==='1week'?260:iv==='1day'?400:300},1,true);
+const enVol={};const une=(k,f)=>enVol[k]||(enVol[k]=f().finally(()=>delete enVol[k]));
+function serieTd(a,iv){return une('td|'+a.td+'|'+iv,()=>serieTd0(a,iv))}
+function serieAv(id,iv){return une('av|'+id+'|'+iv,()=>serieAv0(id,iv))}
+async function serieTd0(a,iv){const r=await td('get_time_series',{symbol:a.td,interval:iv,outputsize:iv==='1month'?120:iv==='1week'?260:iv==='1day'?400:300},1,true);
  if(r&&typeof r==='object'&&(r.code||r.status==='error'))throw {code:'td',message:r.message||'indisponible'};
  if(typeof r==='string'&&!/^datetime/i.test(r.trim()))throw {code:'td',message:r.slice(0,200)};
  const tz=ivJour(iv)?'UTC':tdTz(a);
@@ -804,7 +808,7 @@ function regrouper(b,cle){const out=[];for(const x of b){const t=cle(new Date(x.
  if(l&&l.time===t){l.high=Math.max(l.high,x.high);l.low=Math.min(l.low,x.low);l.close=x.close;l.volume=(l.volume||0)+(x.volume||0)}else out.push({...x,time:t})}return out}
 const semaines=b=>regrouper(b,d=>{const l=new Date(d);l.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return Date.UTC(l.getUTCFullYear(),l.getUTCMonth(),l.getUTCDate())/1000});
 const moisDe=b=>regrouper(b,d=>Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1)/1000);
-async function serieAv(id,iv){const a=A(id);let bars=[];
+async function serieAv0(id,iv){const a=A(id);let bars=[];
  if(a.av==='spot'){const r=await av('GOLD_SILVER_HISTORY',{symbol:id==='XAU'?'XAU':'XAG',interval:'daily',datatype:'json',return_full_data:true});const data=(r&&r.data)||(r&&r.sample_data?(JSON.parse(r.sample_data).data||[]):[]);
   bars=data.slice(0,700).map(o=>{const v=parseN(o.price);return {time:toUtc(o.date,'UTC'),open:v,high:v,low:v,close:v}}).filter(b=>b.time&&b.close!=null).sort((x,y)=>x.time-y.time);bars.ligneSeule=true}
  else{const r=await av('TIME_SERIES_DAILY',{symbol:a.av,outputsize:'compact',datatype:'json'});const ts=r&&r['Time Series (Daily)']||{};bars=Object.entries(ts).map(([d,o])=>({time:toUtc(d,'UTC'),open:parseN(o['1. open']),high:parseN(o['2. high']),low:parseN(o['3. low']),close:parseN(o['4. close']),volume:parseN(o['5. volume'])})).filter(b=>b.close!=null).sort((x,y)=>x.time-y.time)}
@@ -1266,7 +1270,7 @@ H&&H.snapshot&&H.snapshot(()=>({view:S.ui.view,sym:S.ui.sym,iv:S.ui.iv}));
 (async()=>{
  try{const c=window.claude;if(c&&c.use){const [m,d,u]=await Promise.all([c.use('mcp').catch(()=>null),c.use('db').catch(()=>null),c.use('user').catch(()=>null)]);mcp=m;db=d;
   if(db&&u){try{const uid=await u.id();if(uid){dbDoc=db.doc(`data/users/${uid}/etat`);const to=new Promise(r=>setTimeout(()=>r('to'),10000));const snap=await Promise.race([dbDoc.get(),to]);
-   if(snap!=='to'){if(snap.exists){const dta=snap.data();if(dta&&dta.json&&dta.t>T_LOCAL){try{const o=JSON.parse(dta.json);if(o.v===2){const hist=S.hist,q=S.q;S=Object.assign(ETAT0(),o,{hist,q,ui:S.ui});migrerListe();try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}}}catch(e){}}}dbPret=true;if(!snap.exists||snap.data().t<T_LOCAL)save();await lireAjouts(uid);await lireTaux(uid)}}}catch(e){}}}}catch(e){}
+   if(snap!=='to'){if(snap.exists){const dta=snap.data();if(dta&&dta.json&&dta.t>Math.max(T_LOCAL,T_USER)){try{const o=JSON.parse(dta.json);if(o.v===2){const hist=S.hist,q=S.q;S=Object.assign(ETAT0(),o,{hist,q,ui:S.ui});migrerListe();try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}}}catch(e){}}}dbPret=true;if(!snap.exists||snap.data().t<T_LOCAL)save();await lireAjouts(uid);await lireTaux(uid)}}}catch(e){}}}}catch(e){}
  rendre();if(S.ui.view==='graphique')chargerSerie();
  lireDepot();
  if(window.AUTONOME&&window.clesOk&&!window.clesOk()){xPage='reglages';aller('plus');toast('Version hors Claude : saisis ta clé Twelve Data (et Alpha Vantage) pour charger les cours.',9000)}
