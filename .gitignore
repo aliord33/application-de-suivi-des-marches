@@ -2,3 +2,7 @@ node_modules/
 dist/
 .expo/
 *.zip
+
+# tests de la page Claude
+page-claude/tests/lwc/
+page-claude/tests/*.png
