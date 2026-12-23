@@ -6,3 +6,5 @@ dist/
 # tests de la page Claude
 page-claude/tests/lwc/
 page-claude/tests/*.png
+.local/
+.env*

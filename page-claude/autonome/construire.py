@@ -13,10 +13,19 @@ tete='''<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0b0e">
 <script>'''+shim+'''</script>
 '''
+# Bibliothèque de graphiques servie depuis le site lui-même (pas de CDN tiers) + politique de sécurité (CSP)
+CDN='https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js'
+assert src.count(CDN)==1
+src=src.replace(CDN,'lightweight-charts-4.2.0.js')
+CSP=("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+     "font-src https://fonts.gstatic.com; connect-src 'self' https://api.twelvedata.com https://www.alphavantage.co https://raw.githubusercontent.com; "
+     "img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'")
+tete='<meta http-equiv="Content-Security-Policy" content="'+CSP+'">\n'+tete
 i=src.index('<link rel="stylesheet"')
 out=src[:i]+tete+src[i:]
 d=os.path.join(R,'docs');os.makedirs(d,exist_ok=True)
 open(os.path.join(d,'index.html'),'w',encoding='utf8').write(out)
+shutil.copy(os.path.join(R,'page-claude','autonome','vendor','lightweight-charts-4.2.0.js'),os.path.join(d,'lightweight-charts-4.2.0.js'))
 for f in ['icon-180.png','icon-192.png','icon-512.png','favicon.png']:
     shutil.copy(os.path.join(R,'public',f),os.path.join(d,f))
 open(os.path.join(d,'manifest.json'),'w',encoding='utf8').write('''{

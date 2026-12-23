@@ -2,7 +2,7 @@ const { chromium, devices } = require('playwright');
 const fs=require('fs');
 const LWC=fs.readFileSync(__dirname+'/lwc/package/dist/lightweight-charts.standalone.production.js','utf8');
 const html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8');
-const old=JSON.stringify({pos:{qty:8,entry:43.538,stop:false,sens:'vente'},acc:{val:109.22,ref:43.304,mar:34.64,lev:10,free:74.16,aVerifier:true},alerts:{SOL:{h:60,l:null}},notes:{XAG:'idée test'},ladder:[1,0,0]});
+const old=JSON.stringify({pos:{qty:8,entry:40.5,stop:false,sens:'vente'},acc:{val:100,ref:40.2,mar:30,lev:10,free:70,aVerifier:true},alerts:{SOL:{h:60,l:null}},notes:{XAG:'idée test'},ladder:[1,0,0]});
 const mock=`(()=>{
  function ts(sym,iv,n){let p=sym.includes('BTC')?46000:sym.includes('XAU')?3650:sym==='SLV'?38.5:140;const step=iv==='1day'?86400:iv==='1week'?604800:iv==='4h'?14400:iv==='1h'?3600:iv==='15min'?900:300;let t=Date.UTC(2026,11,18,15,30)/1000-n*step;const L=['datetime;open;high;low;close;volume'];const rows=[];for(let i=0;i<n;i++){const o=p;p=p*(1+(Math.sin(i/7)+Math.random()-0.5)*0.01);const h=Math.max(o,p)*1.004,l=Math.min(o,p)*0.996;const d=new Date((t+i*step)*1000);const f=iv==='1day'||iv==='1week'?d.toISOString().slice(0,10):d.toISOString().slice(0,19).replace('T',' ');rows.push(f+';'+o.toFixed(3)+';'+h.toFixed(3)+';'+l.toFixed(3)+';'+p.toFixed(3)+';'+Math.round(1e6*Math.random()))}return L.concat(rows.reverse()).join('\\n')}
  const mcp={callTool:async(server,tool,args)=>{window.__calls=(window.__calls||[]);window.__calls.push(server+':'+tool+':'+JSON.stringify(args));await new Promise(r=>setTimeout(r,50));
