@@ -1,47 +1,47 @@
 {
- "maj": "2026-12-23T08:04:46+00:00",
- "ouverture": "Londres",
+ "maj": "2026-12-23T13:05:33+00:00",
+ "ouverture": "New York",
  "items": [
   {
-   "t": "Or et argent proches de leurs plus bas de 15 mois : le dollar fort et les paris sur une hausse de taux de la Fed pèsent",
-   "s": "Business Today",
+   "t": "Prévision argent (XAG) : les paris sur les taux de la Fed gardent dollar et rendements fermes avant le PCE",
+   "s": "FXEmpire",
    "d": "2026-12-23",
-   "u": "https://businesstoday.in/markets/stocks/story/gold-silver-outlook-precious-metals-hover-near-15-month-lows-as-strong-dollar-fed-rate-hike-bets-weigh-575236-2026-12-23",
-   "a": "Argent / Or"
-  },
-  {
-   "t": "L'argent cale à 41,50 dollars, les opérateurs attendent le PCE et le PIB américains",
-   "s": "FinScans",
-   "d": "2026-12-23",
-   "u": "https://finscans.com/news/2026/12/23/silver-price-stalls-at-4150-as-traders-await-us-pce-and-gdp",
+   "u": "https://fxempire.com/forecasts/article/silver-xag-forecast-fed-rate-bets-keep-dollar-and-yields-firm-ahead-of-pce-1654642",
    "a": "Argent"
   },
   {
-   "t": "France : l'AFT publie le programme indicatif de financement de l'État pour 2027",
-   "s": "Agence France Trésor",
-   "d": "2026-12-22",
-   "u": "https://www.aft.gouv.fr/fr/publications/communiques-presse/22-decembre-2026-programme-indicatif-financement-letat-pour-2027",
+   "t": "Cours de l'argent aujourd'hui : en baisse le 23 décembre",
+   "s": "FXStreet",
+   "d": "2026-12-23",
+   "u": "https://www.fxstreet.com/news/silver-price-today-silver-falls-according-to-fxstreet-data-202612230933",
+   "a": "Argent"
+  },
+  {
+   "t": "Les rendements du Trésor américain restent stables avant les données d'inflation de novembre",
+   "s": "TokenPost",
+   "d": "2026-12-23",
+   "u": "https://www.tokenpost.com/news/investing/81088",
    "a": "Taux"
   },
   {
-   "t": "L'or passe sous 3 600 dollars, l'argent perd 2,5 % : les rendements du Trésor américain montent, les paris sur une hausse de taux de la Fed persistent",
-   "s": "Kitco",
-   "d": "2026-12-22",
-   "u": "https://www.kitco.com/news/article/2026-12-22/gold-breaks-below-3600-silver-sheds-25-treasury-yields-climb-fed-rate-hike",
-   "a": "Argent / Or"
+   "t": "Pourquoi le cours du Bitcoin monte-t-il aujourd'hui, 23 décembre ?",
+   "s": "crypto.news",
+   "d": "2026-12-23",
+   "u": "https://crypto.news/why-is-bitcoin-price-up-today-anthropic-quantum/",
+   "a": "Bitcoin"
   },
   {
-   "t": "Bourse du 22 décembre : Nvidia recule après le vote par le Congrès de règles plus strictes sur l'exportation de puces",
-   "s": "Motley Fool",
-   "d": "2026-12-22",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-nvidia-slides-after-congress-passes-tighter-chip-export-rules/",
-   "a": "Nvidia"
+   "t": "Novo Nordisk A/S : programme de rachat d'actions",
+   "s": "GlobeNewswire",
+   "d": "2026-12-23",
+   "u": "https://globenewswire.com/news-release/2026/12/23/3426610/0/en/novo-nordisk-a-s-share-repurchase-programme.html",
+   "a": "Novo Nordisk"
   },
   {
-   "t": "S&P abaisse la note de crédit de Nvidia : possibles violations des règles d'exportation et manque de supervision de la direction",
-   "s": "CNBC",
-   "d": "2026-12-22",
-   "u": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
+   "t": "Le S&P 500 et le Nasdaq finissent en baisse : restrictions sur l'exportation de puces et note de Nvidia abaissée",
+   "s": "Free Malaysia Today",
+   "d": "2026-12-23",
+   "u": "https://www.freemalaysiatoday.com/category/business/2026/12/23/s-p-500-nasdaq-end-lower-after-nvidia-downgrade",
    "a": "Nvidia"
   },
   {
@@ -52,32 +52,32 @@
    "a": "Anthropic"
   },
   {
-   "t": "Crypto du 22 décembre : le Bitcoin grimpe de 10 %, Zcash bondit de près de 20 % après une étude d'Anthropic sur la sécurité des cryptos",
-   "s": "Motley Fool",
+   "t": "S&P abaisse la note de crédit de Nvidia",
+   "s": "NewsBytes",
    "d": "2026-12-22",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/22/crypto-market-today-dec-22-bitcoin-climbs-10-zcash-surges-nearly-20-as-anthropic-releases-new-crypto-security-research/",
-   "a": "Bitcoin"
+   "u": "https://www.newsbytesapp.com/news/business/s-p-downgrades-nvidia-amid-governance-and-export-control-concerns/story",
+   "a": "Nvidia"
   },
   {
-   "t": "Rendements du Trésor américain : les investisseurs attendent un indicateur clé de l'inflation",
-   "s": "CNBC",
-   "d": "2026-12-22",
-   "u": "https://cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+   "t": "France : l'AFT confirme un plan de financement de 340 milliards d'euros en 2027 et assouplit le calendrier des adjudications",
+   "s": "Boursorama",
+   "d": "2026-12-22T17:50:00+01:00",
+   "u": "https://www.boursorama.com/actualite-economique/actualites/france-l-aft-confirme-un-plan-de-financement-de-340-mds-en-2027-et-assouplit-le-calendrier-des-adjudications-acb7a24aa360369d38a4f54534434921",
    "a": "Taux"
   },
   {
-   "t": "TSMC rassure les fabricants chinois de puces automobiles et vise une coopération en N3A en 2027",
-   "s": "DIGITIMES",
+   "t": "Les rendements obligataires de la zone euro montent, sur des anticipations de hausse des taux de la BCE",
+   "s": "Investing.com via Yahoo Finance",
    "d": "2026-12-22",
-   "u": "https://www.digitimes.com/news/a20261222PD218/tsmc-china-automotive-chipmakers-production-2027.html",
-   "a": "TSMC"
+   "u": "https://finance.yahoo.com/economy/policy/articles/eurozone-bond-yields-climb-amid-121713928.html",
+   "a": "Taux"
   },
   {
-   "t": "Le dollar se stabilise près d'un plus haut de 21 mois avant le test de l'inflation américaine",
-   "s": "Reuters via Investing.com",
-   "d": null,
-   "u": "https://investing.com/news/economy-news/dollar-steadies-near-21month-high-as-us-inflation-test-looms-5101801",
-   "a": "Dollar"
+   "t": "L'or au plus bas depuis près de trois semaines : l'inflation américaine peut-elle accentuer la baisse ?",
+   "s": "Invezz",
+   "d": "2026-12-22",
+   "u": "https://invezz.com/news/2026/12/22/gold-price-today-near-three-week-low-us-core-pce-preview/",
+   "a": "Or"
   }
  ]
 }
