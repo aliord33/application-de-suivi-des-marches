@@ -1,27 +1,34 @@
 {
- "maj": "2026-12-23T13:05:33+00:00",
- "ouverture": "New York",
+ "maj": "2026-12-23T14:35:53+00:00",
+ "ouverture": "Wall Street",
  "items": [
   {
-   "t": "Prévision argent (XAG) : les paris sur les taux de la Fed gardent dollar et rendements fermes avant le PCE",
-   "s": "FXEmpire",
+   "t": "Les contrats à terme sur les actions américaines réduisent leurs gains : l'inflation PCE de novembre dépasse les attentes",
+   "s": "PiQ Markets",
    "d": "2026-12-23",
-   "u": "https://fxempire.com/forecasts/article/silver-xag-forecast-fed-rate-bets-keep-dollar-and-yields-firm-ahead-of-pce-1654642",
+   "u": "https://piqmarkets.com/story/us-stock-futures-pare-gains-after-november-pce-inflation-tops-estimates",
+   "a": "Macro US"
+  },
+  {
+   "t": "L'or au comptant passe sous 3 600 $ l'once : PCE sous-jacent américain en hausse de 0,2 % en novembre, PIB définitif du T3 à +4,3 %",
+   "s": "Kitco",
+   "d": "2026-12-23",
+   "u": "https://www.kitco.com/news/article/2026-12-23/spot-gold-slips-below-3600oz-us-core-pce-rises-02-november-final-gdp-rises",
+   "a": "Or"
+  },
+  {
+   "t": "Cours de l'argent ce mercredi 23 décembre : l'argent recule de 39,5 % depuis l'an dernier",
+   "s": "Yahoo Finance",
+   "d": "2026-12-23",
+   "u": "https://finance.yahoo.com/personal-finance/investing/article/silver-price-today-wednesday-december-23-2026-silver-slides-395-since-last-year-123717042.html",
    "a": "Argent"
   },
   {
-   "t": "Cours de l'argent aujourd'hui : en baisse le 23 décembre",
-   "s": "FXStreet",
+   "t": "Le cours de l'argent cale à 41,50 $ : les traders attendent les chiffres américains du PCE et du PIB",
+   "s": "FinScans",
    "d": "2026-12-23",
-   "u": "https://www.fxstreet.com/news/silver-price-today-silver-falls-according-to-fxstreet-data-202612230933",
+   "u": "https://finscans.com/news/2026/12/23/silver-price-stalls-at-4150-as-traders-await-us-pce-and-gdp",
    "a": "Argent"
-  },
-  {
-   "t": "Les rendements du Trésor américain restent stables avant les données d'inflation de novembre",
-   "s": "TokenPost",
-   "d": "2026-12-23",
-   "u": "https://www.tokenpost.com/news/investing/81088",
-   "a": "Taux"
   },
   {
    "t": "Pourquoi le cours du Bitcoin monte-t-il aujourd'hui, 23 décembre ?",
@@ -31,32 +38,25 @@
    "a": "Bitcoin"
   },
   {
-   "t": "Novo Nordisk A/S : programme de rachat d'actions",
-   "s": "GlobeNewswire",
-   "d": "2026-12-23",
-   "u": "https://globenewswire.com/news-release/2026/12/23/3426610/0/en/novo-nordisk-a-s-share-repurchase-programme.html",
-   "a": "Novo Nordisk"
-  },
-  {
-   "t": "Le S&P 500 et le Nasdaq finissent en baisse : restrictions sur l'exportation de puces et note de Nvidia abaissée",
-   "s": "Free Malaysia Today",
-   "d": "2026-12-23",
-   "u": "https://www.freemalaysiatoday.com/category/business/2026/12/23/s-p-500-nasdaq-end-lower-after-nvidia-downgrade",
+   "t": "Bourse du 22 décembre : Nvidia recule après le vote par le Congrès de règles plus strictes sur l'exportation de puces",
+   "s": "Yahoo Finance",
+   "d": "2026-12-22",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-22-224002891.html",
    "a": "Nvidia"
   },
   {
-   "t": "Bourse du 22 décembre : Anthropic chute sur fond de limites plus strictes à l'exportation de puces d'IA",
-   "s": "Motley Fool",
+   "t": "Anthropic ne vend pas de puces : pourquoi l'action baisse-t-elle avec Nvidia et Broadcom ?",
+   "s": "Benzinga",
    "d": "2026-12-22",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/22/stock-market-today-dec-22-anthropic-falls-amid-tighter-ai-chip-export-limits/",
+   "u": "https://www.benzinga.com/trading-ideas/movers/26/12/64377253/anthropic-doesnt-sell-chips-why-is-the-stock-falling-with-nvidia-broadcom",
    "a": "Anthropic"
   },
   {
-   "t": "S&P abaisse la note de crédit de Nvidia",
-   "s": "NewsBytes",
+   "t": "Treasuries à 20 ans : 36 milliards de dollars de demandes pour 13 milliards offerts, à 5,44 %",
+   "s": "The Company Chronicle",
    "d": "2026-12-22",
-   "u": "https://www.newsbytesapp.com/news/business/s-p-downgrades-nvidia-amid-governance-and-export-control-concerns/story",
-   "a": "Nvidia"
+   "u": "https://thecompanychronicle.com/story/twenty-year-treasury-auction-5-44-percent-december-22-2026",
+   "a": "Taux"
   },
   {
    "t": "France : l'AFT confirme un plan de financement de 340 milliards d'euros en 2027 et assouplit le calendrier des adjudications",
@@ -73,11 +73,11 @@
    "a": "Taux"
   },
   {
-   "t": "L'or au plus bas depuis près de trois semaines : l'inflation américaine peut-elle accentuer la baisse ?",
-   "s": "Invezz",
-   "d": "2026-12-22",
-   "u": "https://invezz.com/news/2026/12/22/gold-price-today-near-three-week-low-us-core-pce-preview/",
-   "a": "Or"
+   "t": "Pourquoi l'action Alibaba grimpe-t-elle aujourd'hui ?",
+   "s": "Investing.com",
+   "d": null,
+   "u": "https://www.investing.com/news/stock-market-news/why-is-alibaba-stock-rallying-today-93CH-5102039",
+   "a": "Alibaba"
   }
  ]
 }
