@@ -38,7 +38,11 @@ const ILE_DE_FRANCE = ["75", "77", "78", "91", "92", "93", "94", "95"]
 const GRANDE_COURONNE = ["77", "78", "91", "95"]
 
 const nombre = (texte) => parseFloat(texte.replace(",", "."))
-const virgule = (n, decimales) => n.toFixed(decimales).replace(".", ",")
+/** Arrondi au plus proche, la moitié vers le haut (13,975 → 13,98), comme dans l'appli. */
+const virgule = (n, decimales) => {
+  const unite = 10 ** decimales
+  return (Math.floor(n * unite + 0.5 + 1e-7) / unite).toFixed(decimales).replace(".", ",")
+}
 
 // ---------- Lecture ----------
 
