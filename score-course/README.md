@@ -1,6 +1,6 @@
 # Score Course (iPhone)
 
-Lit les offres de course affichées par Uber Driver, calcule leur rentabilité et montre le résultat en haut de l'écran : « 🟢 32 €/h ».
+Lit les offres de course affichées par Uber Driver, calcule leur rentabilité et montre le résultat en haut de l'écran : une barre 🟩, puis « 1,40 €/km | 12 min | 32 €/h ».
 
 > **Attention.** L'usage d'outils automatisés peut être contraire aux conditions d'utilisation d'Uber et entraîner la suspension du compte chauffeur. À vous de vérifier votre contrat. L'appli ne touche pas à Uber : elle n'accepte et ne refuse aucune course.
 

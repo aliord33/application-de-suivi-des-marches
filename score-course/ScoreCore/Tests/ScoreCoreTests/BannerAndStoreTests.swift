@@ -3,20 +3,20 @@ import XCTest
 
 final class BannerAndStoreTests: XCTestCase {
     private let score = RideScore(
-        price: 14.2, net: 9.5, hourlyRate: 31.7, netPerKm: 1.25, minutes: 18, tripMinutes: 12, km: 7.6, returnKm: 0,
+        price: 14.2, net: 9.5, hourlyRate: 31.7, paidPerKm: 1.87, minutes: 18, tripMinutes: 12, km: 7.6, returnKm: 0,
         isEstimated: true, rawTripMinutes: 12, marketRate: 26.3, meetsTarget: true, level: .green
     )
 
     func testTexteEtDureeDeLaBanniere() {
         let content = BannerContent(score: score)
-        XCTAssertEqual(content.title, "🟢⭐️ 9,50 € net")
-        XCTAssertEqual(content.details, "32 €/h · ≈ 12 min")
+        XCTAssertEqual(content.title, "🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩⭐️")
+        XCTAssertEqual(content.details, "1,87 €/km | ≈ 12 min | 32 €/h")
         XCTAssertEqual(content.duration, 3.5, accuracy: 1e-9)
     }
 
     func testDureeBornee() {
         func duration(_ words: Int) -> TimeInterval {
-            BannerContent(level: .red, headline: "mot", details: Array(repeating: "mot", count: words - 1).joined(separator: " ")).duration
+            BannerContent(level: .red, details: Array(repeating: "mot", count: words).joined(separator: " ")).duration
         }
         XCTAssertEqual(duration(2), 3.5)
         XCTAssertEqual(duration(40), 8)

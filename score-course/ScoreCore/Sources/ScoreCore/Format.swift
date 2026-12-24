@@ -15,6 +15,8 @@ public enum Format {
         String(format: "%.2f €", locale: french, rounded(value, to: 100))
     }
 
+    public static func perKm(_ value: Double) -> String { "\(euros(value))/km" }
+
     public static func km(_ value: Double) -> String {
         String(format: "%.1f km", locale: french, rounded(value, to: 10))
     }

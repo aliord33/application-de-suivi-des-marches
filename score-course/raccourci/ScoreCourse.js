@@ -24,6 +24,7 @@ const MINUTES_AVANT_CORRECTION = 60 // plus haut = correction des durées plus p
 const REFERENCE_MIN = 15     // €/h : jamais de vert en dessous, même si toutes les offres sont mauvaises
 const VERT = 1.1             // 10 % au-dessus de la référence
 const ORANGE = 0.9
+const LARGEUR_BARRE = 10      // carrés de couleur en haut de la notification
 const MINUTES_PAR_ARRET = 3   // détour et attente à chaque arrêt demandé par le client
 
 // km/h selon le moment. Estimations : voir CALCULS.md.
@@ -38,7 +39,7 @@ const AUTOROUTE = 95        // au-delà de 35 km de route
 const DUREE = /(?:(\d+)\s*h\s*)?(\d+)\s*min[^\d(]*\(?\s*(\d+(?:[.,]\d+)?)\s*km/gi
 const TRAJET = /(?:course|trajet)\s+de\s+(\d+(?:[.,]\d+)?)\s*km/gi
 const ARRETS = /^\s*(\d)\s*arr[êe]ts?\s*$/im                // « 1 arrêt »
-const DUREE_MINI = /course\s+longue\s*\(?\s*\+\s*(\d+)\s*min/i // « Course longue (+45 min) »
+const DUREE_MINI = /course\s+longue\D{0,5}(\d+)\s*min/i // « Course longue (+45 min) »
 const PRIX = /(\d+(?:[.,]\d{1,2})?)\s*€(?!\s*\/)/g
 const ILE_DE_FRANCE = ["75", "77", "78", "91", "92", "93", "94", "95"]
 const GRANDE_COURONNE = ["77", "78", "91", "95"]
@@ -151,7 +152,9 @@ function evaluer(offre, reglages, date) {
   const verse = offre.prix * (offre.netDeFrais ? 1 : 1 - reglages.commission / 100)
   const net = verse * (1 - reglages.cotisations / 100) - km * reglages.coutParKm
   const objectif = Math.max((reglages.objectifHeure * min) / 60, reglages.objectifMinute * minTrajet)
-  return { net, km, min, minTrajet, estime, retour, tauxHoraire: min > 0 ? net / (min / 60) : 0, objectifAtteint: net >= objectif }
+  // Comme sur les autres applis de chauffeurs : prix versé par km, approche comprise.
+  const parKm = verse / (offre.approche.km + offre.trajet.km)
+  return { net, parKm, km, min, minTrajet, estime, retour, tauxHoraire: min > 0 ? net / (min / 60) : 0, objectifAtteint: net >= objectif }
 }
 
 // ---------- Référence du marché ----------
@@ -209,11 +212,11 @@ function analyser(texte, { date = new Date(), offres = [], reglages = REGLAGES }
   const s = evaluer(offre, { ...reglages, correctionDuree: correction }, date)
   const ref = reference(offres, reglages, date)
   const rapport = s.tauxHoraire / ref
-  const pastille = s.net <= 0 || rapport < ORANGE ? "🔴" : rapport < VERT ? "🟠" : "🟢"
+  const pastille = s.net <= 0 || rapport < ORANGE ? "🟥" : rapport < VERT ? "🟧" : "🟩"
   return {
     // Minutes affichées : client à bord seulement. Le €/h compte aussi l'approche, la marge et le retour à vide.
-    message: `${pastille}${s.objectifAtteint ? "⭐️" : ""} ${virgule(s.net, 2)} € net\n` +
-      `${Math.round(s.tauxHoraire)} €/h · ${s.estime ? "≈ " : ""}${s.minTrajet} min`,
+    message: `${pastille.repeat(LARGEUR_BARRE)}${s.objectifAtteint ? "⭐️" : ""}\n` +
+      `${virgule(s.parKm, 2)} €/km | ${s.estime ? "≈ " : ""}${s.minTrajet} min | ${Math.round(s.tauxHoraire)} €/h`,
     pastille,
     // Ni adresse ni texte de l'offre : seulement les chiffres utiles à la référence.
     memo: {

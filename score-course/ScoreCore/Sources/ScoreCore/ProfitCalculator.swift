@@ -44,7 +44,8 @@ public struct RideScore: Codable, Equatable {
     public let price: Double
     public let net: Double
     public let hourlyRate: Double
-    public let netPerKm: Double
+    /// Prix versé par km, approche comprise, avant le coût de la voiture.
+    public let paidPerKm: Double
     /// Temps total : approche, trajet, marge et retour à vide.
     public let minutes: Int
     /// Client à bord seulement.
@@ -79,7 +80,8 @@ public enum ProfitCalculator {
         let tripMinutes = offer.trip.minutes
             ?? DurationEstimator.tripMinutes(offer, at: date, calendar: calendar, factor: correction)
         let returnKm = DurationEstimator.returnKm(offer)
-        let km = offer.pickup.km + offer.trip.km + returnKm
+        let offerKm = offer.pickup.km + offer.trip.km
+        let km = offerKm + returnKm
         let minutes = (offer.pickup.minutes ?? 0) + tripMinutes + settings.fixedMarginMinutes
             + DurationEstimator.returnMinutes(returnKm, at: date, calendar: calendar)
 
@@ -95,7 +97,7 @@ public enum ProfitCalculator {
             price: offer.price,
             net: net,
             hourlyRate: hourlyRate,
-            netPerKm: km > 0 ? net / km : 0,
+            paidPerKm: offerKm > 0 ? paid / offerKm : 0,
             minutes: minutes,
             tripMinutes: tripMinutes,
             km: km,

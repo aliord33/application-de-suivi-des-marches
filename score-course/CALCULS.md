@@ -26,7 +26,7 @@ Limites : le chiffre de l'ARPE est national, et sa durée inclut l'approche quan
 
 « 1 arrêt » ajoute 3 min par arrêt (**estimation**). « Course longue (+45 min) » fixe un minimum de 45 min.
 
-La notification affiche ce temps seul, client à bord. Le €/h, lui, compte tout le temps passé.
+La notification affiche trois chiffres sous une barre de couleur (🟩, 🟧 ou 🟥) : prix versé par km (approche comprise, avant le coût de la voiture), minutes client à bord, puis €/h net sur tout le temps passé.
 
 **Apprentissage** : le chauffeur peut saisir la durée réelle d'une course. La correction vaut (60 + total réel) ÷ (60 + total estimé), entre 0,5 et 2 : quelques courses suffisent, une seule aberrante pèse peu.
 

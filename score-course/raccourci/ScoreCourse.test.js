@@ -13,7 +13,7 @@ for (const { nom, date, texte, message } of cas) {
 }
 
 test("autres notifications ignorées", () => {
-  const bruit = "99,99 € · 45 min · 21,5 km\nCourse 38 min (19,4 km) · 0,83 €/km\n🔴 21 €/h (marché 26 €/h)\n10,78 € net\n"
+  const bruit = "99,99 € · 45 min · 21,5 km\nCourse 38 min (19,4 km) · 0,83 €/km\n🔴 21 €/h (marché 26 €/h)\n10,78 € net\n0,93 €/km | ≈ 36 min | 34 €/h\n"
   assert.deepEqual(lireOffre(bruit + carte), lireOffre(carte))
 })
 

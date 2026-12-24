@@ -57,6 +57,6 @@ final class ProfitCalculatorTests: XCTestCase {
         XCTAssertEqual(negative.level, .red)
         let empty = ProfitCalculator.calculate(RideOffer(price: 10, pickup: .none, trip: .none), settings: settings)
         XCTAssertEqual(empty.hourlyRate, 0)
-        XCTAssertEqual(empty.netPerKm, 0)
+        XCTAssertEqual(empty.paidPerKm, 0)
     }
 }

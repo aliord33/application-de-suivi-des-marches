@@ -69,7 +69,7 @@ public enum RideParser {
     private static let netOfFees = regex(#"\bnet\s+de\s+frais"#)
 
     private static let stops = regex(#"(?m)^\s*(\d)\s*arr[êe]ts?\s*$"#)
-    private static let longTrip = regex(#"course\s+longue\s*\(?\s*\+\s*(\d+)\s*min"#)
+    private static let longTrip = regex(#"course\s+longue\D{0,5}(\d+)\s*min"#)
 
     /// Renvoie nil si le prix en euros ou toute durée/distance manque.
     public static func parse(_ text: String) -> RideOffer? {
