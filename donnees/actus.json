@@ -1,12 +1,19 @@
 {
- "maj": "2026-12-24T09:10:34+09:00",
- "ouverture": "Tokyo",
+ "maj": "2026-12-24T08:05:09+00:00",
+ "ouverture": "Londres",
  "items": [
   {
-   "t": "Les États-Unis et la Chine prolongent leur trêve commerciale de six mois, annonce le secrétaire au Trésor Bessent",
-   "s": "Yahoo Finance",
-   "d": "2026-12-23",
-   "u": "https://finance.yahoo.com/economy/policy/article/us-china-agree-to-extend-trade-truce-for-another-6-months-treasury-sec-bessent-says-215039753.html",
+   "t": "Hausse en vue en Europe pour la dernière séance avant Noël",
+   "s": "Boursorama",
+   "d": "2026-12-24T08:15:00+01:00",
+   "u": "https://www.boursorama.com/bourse/actualites/hausse-en-vue-en-europe-pour-la-derniere-seance-avant-noel-e8cc44b6bb4a982c5cef8b3907dcb634",
+   "a": "Europe"
+  },
+  {
+   "t": "Wall Street clôture en hausse après l'inflation américaine",
+   "s": "Boursorama",
+   "d": "2026-12-23T22:36:00+01:00",
+   "u": "https://www.boursorama.com/bourse/actualites/wall-street-cloture-en-hausse-apres-l-inflation-americaine-656f8c377fa420758d906afe6af8fcc6",
    "a": "Macro"
   },
   {
@@ -17,65 +24,58 @@
    "a": "Argent"
   },
   {
-   "t": "Bourse du 23 décembre : Nvidia monte, une commande de puces de 250 milliards de dollars par SpaceX étant évoquée",
-   "s": "The Motley Fool",
+   "t": "L'or tient les 3 600 $ alors que l'inflation PCE sous-jacente monte à 3,4 % ; un affineur chinois rejoint la liste Good Delivery de Londres pour l'argent",
+   "s": "USAGold",
    "d": "2026-12-23",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/",
-   "a": "Nvidia"
-  },
-  {
-   "t": "Bourse du 23 décembre : Anthropic monte, porté par l'optimisme des analystes de Wall Street",
-   "s": "The Motley Fool",
-   "d": "2026-12-23",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-anthropic-rises-on-bullish-sentiment-from-wall-street-analysts/",
-   "a": "Anthropic"
-  },
-  {
-   "t": "L'Europe finit en nette hausse, semaine raccourcie pour Noël",
-   "s": "Boursorama",
-   "d": "2026-12-23T18:17:00+01:00",
-   "u": "https://www.boursorama.com/bourse/actualites/l-europe-finit-en-nette-hausse-semaine-raccourcie-pour-noel-324eef60d7eff6edfbcd92ec8240e475",
-   "a": "Europe"
-  },
-  {
-   "t": "L'or glisse sous 3 600 $ : l'inflation PCE américaine laisse intactes les anticipations de hausse des taux de la Fed",
-   "s": "FXStreet",
-   "d": "2026-12-23",
-   "u": "https://fxstreet.com/news/gold-consolidates-near-3-600-ahead-of-us-pce-inflation-data-202612231039",
-   "a": "Or"
-  },
-  {
-   "t": "Le Bitcoin recule à 47 223 $, les altcoins baissent avant les données américaines",
-   "s": "Ukr Media",
-   "d": "2026-12-23",
-   "u": "https://ukrmedia.news/en/economics/crypto-prices-december-23-2026/",
-   "a": "Bitcoin"
-  },
-  {
-   "t": "Cours de l'argent : en baisse le 23 décembre",
-   "s": "FXStreet",
-   "d": "2026-12-23",
-   "u": "https://www.fxstreet.com/news/silver-price-today-silver-falls-according-to-fxstreet-data-202612230933",
+   "u": "https://www.usagold.com/daily-precious-metals-market-report-december-23-2026/",
    "a": "Argent"
   },
   {
-   "t": "La taille de la France rend son problème de crédit plus structurel et plus délicat que les crises antérieures des périphériques",
-   "s": "Blog de Bruno Bertez",
+   "t": "Chiffres de livraison d'argent « fous » en fin d'année : 300 millions d'onces livrées, les gros capitaux se chargent",
+   "s": "SilverTrade",
    "d": "2026-12-23",
-   "u": "https://brunobertez.com/2026/12/23/la-taille-de-la-france-rend-son-probleme-de-credit-plus-structurel-et-plus-delicat-que-les-crises-anterieures-des-peripheriques/",
+   "u": "https://silvertrade.com/news/precious-metals/silver-news/crazy-year-end-delivery-numbers-for-silver-deliveries-hit-300m-oz-as-big-money-loads-up/",
+   "a": "Argent"
+  },
+  {
+   "t": "Le rendement du Treasury à 10 ans monte à 5,02 %, l'inflation restant élevée",
+   "s": "CNBC",
+   "d": "2026-12-23",
+   "u": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
    "a": "Taux"
   },
   {
-   "t": "Le rendement du JGB japonais à 10 ans monte de 1,5 point de base à 2,725 %",
-   "s": "SquawkNews",
+   "t": "Les rendements de la zone euro divergent ; les actions européennes résistent aux doutes sur l'IA, le pétrole recule",
+   "s": "CP24",
    "d": "2026-12-23",
-   "u": "https://squawknews.com/news/1139489-yield-on-10-year-jgb-rises-1-5-basis-points-to-2-725",
+   "u": "https://www.cp24.com/news/money/2026/12/23/euro-zone-yields-diverge-as-european-equities-weather-ai-doubts-oil-price-falls/",
    "a": "Taux"
+  },
+  {
+   "t": "Bourse du 23 décembre : Nvidia monte, une commande de puces de 250 milliards de dollars par SpaceX étant évoquée",
+   "s": "The Motley Fool",
+   "d": "2026-12-23",
+   "u": "https://fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order",
+   "a": "Nvidia"
+  },
+  {
+   "t": "Pourquoi l'action Anthropic a bondi aujourd'hui",
+   "s": "The Motley Fool",
+   "d": "2026-12-23",
+   "u": "https://www.fool.com/investing/2026/12/23/why-anthropic-stock-surged-today/",
+   "a": "Anthropic"
+  },
+  {
+   "t": "Le Bitcoin évolue près de 47 000 $, la probabilité d'une hausse des taux de la Fed en janvier augmente",
+   "s": "Cointelegraph",
+   "d": "2026-12-23",
+   "u": "https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises",
+   "a": "Bitcoin"
   },
   {
    "t": "TSMC chute de 3,7 % à 2 065 dollars taïwanais, le Taiex perd 1 396 points",
    "s": "FinanceFeeds",
-   "d": null,
+   "d": "2026-12-23",
    "u": "https://financefeeds.com/tsmc-stock-falls-3-7-to-nt2065-as-the-taiex-drops-1396-points-on-the-chip-export-bill",
    "a": "TSMC"
   }
