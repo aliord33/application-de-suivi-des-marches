@@ -203,7 +203,8 @@ function carteAlertes() {
     <button class="bouton" id="situer" ${occupe}>${occupe ? "Un instant…" : "Envoyer ma position"}</button>
     <details data-id="alertes"><summary><div>Position automatique et arrêt</div></summary>
       <p class="gris">Reliez le double tap : chaque offre analysée enverra votre position. Sans position depuis 3 heures, les alertes se mettent en pause.</p>
-      <a class="bouton doux" href="scriptable:///run/ScoreCourse?serveur=${encodeURIComponent(SERVEUR)}&cle=${encodeURIComponent(reglages.clePrim)}">Relier le double tap</a>
+      <button class="bouton doux" id="copier">1. Copier le nouveau script</button>
+      <a class="bouton doux" href="scriptable:///run/ScoreCourse?serveur=${encodeURIComponent(SERVEUR)}&cle=${encodeURIComponent(reglages.clePrim)}">2. Relier le double tap</a>
       <button class="bouton danger" id="arreter" ${occupe}>Arrêter les alertes</button></details>`)
 }
 
@@ -520,6 +521,10 @@ document.addEventListener("click", (e) => {
     reglages.rayonKm = +b.dataset.rayon
     garder("reglages", reglages)
     agir(abonner)
+  } else if (b.id === "copier") {
+    const script = fetch("ScoreCourse.js").then((r) => r.text()).then((t) => new Blob([t], { type: "text/plain" }))
+    navigator.clipboard.write([new ClipboardItem({ "text/plain": script })]) // iOS exige la copie pendant le toucher
+      .then(() => { b.textContent = "Copié ✓ Collez-le dans Scriptable" }, () => { b.textContent = "Copie impossible. Réessayez." })
   } else if (b.id === "arreter") {
     agir(arreter)
   } else if (b.id === "oublier") {
