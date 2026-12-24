@@ -1,40 +1,54 @@
 {
- "maj": "2026-12-24T08:05:09+00:00",
- "ouverture": "Londres",
+ "maj": "2026-12-24T13:06:13+00:00",
+ "ouverture": "New York",
  "items": [
   {
-   "t": "Hausse en vue en Europe pour la dernière séance avant Noël",
-   "s": "Boursorama",
-   "d": "2026-12-24T08:15:00+01:00",
-   "u": "https://www.boursorama.com/bourse/actualites/hausse-en-vue-en-europe-pour-la-derniere-seance-avant-noel-e8cc44b6bb4a982c5cef8b3907dcb634",
-   "a": "Europe"
+   "t": "L'or gagne du terrain au-dessus de 3 600 $, mais les perspectives restrictives de la Fed restent un frein",
+   "s": "FXStreet",
+   "d": "2026-12-24",
+   "u": "https://fxstreet.com/news/gold-gains-ground-above-3-600-but-hawkish-fed-outlook-remains-a-headwind-202612241106",
+   "a": "Or"
   },
   {
-   "t": "Wall Street clôture en hausse après l'inflation américaine",
-   "s": "Boursorama",
-   "d": "2026-12-23T22:36:00+01:00",
-   "u": "https://www.boursorama.com/bourse/actualites/wall-street-cloture-en-hausse-apres-l-inflation-americaine-656f8c377fa420758d906afe6af8fcc6",
+   "t": "Crypto du jour : Bitcoin, Ethereum et XRP rebondissent sur fond de flux ETF mitigés",
+   "s": "FXStreet",
+   "d": "2026-12-24",
+   "u": "https://www.fxstreet.com/cryptocurrencies/news/crypto-today-bitcoin-ethereum-xrp-rebound-amid-mixed-etf-flows-202612241028",
+   "a": "Bitcoin"
+  },
+  {
+   "t": "Cours de l'argent aujourd'hui : hausse le 24 décembre",
+   "s": "FXStreet",
+   "d": "2026-12-24",
+   "u": "https://www.fxstreet.com/news/silver-price-today-silver-rises-according-to-fxstreet-data-202612240930",
+   "a": "Argent"
+  },
+  {
+   "t": "Le Dow repasse au-dessus de 50 000 points grâce au rebond des puces ; la trêve États-Unis-Chine est prolongée",
+   "s": "SPEC Markets",
+   "d": "2026-12-24",
+   "u": "https://blog.specmarkets.com/insights/daily-insights/daily-market-wrap-dow-back-above-50-000-on-chip-rebound-us-china-extend-trade-truce-as-oil-slides-24-dec-2026/",
    "a": "Macro"
+  },
+  {
+   "t": "L'or manque d'élan, l'inflation persistante renforçant les paris sur une hausse des taux de la Fed",
+   "s": "CNBC",
+   "d": "2026-12-24",
+   "u": "https://www.cnbc.com/2026/12/24/gold-price-today-federal-reserve-metals.html",
+   "a": "Or"
+  },
+  {
+   "t": "L'Europe finit en nette hausse, semaine raccourcie pour Noël",
+   "s": "Boursorama",
+   "d": "2026-12-23T18:17:00+01:00",
+   "u": "https://www.boursorama.com/bourse/actualites/l-europe-finit-en-nette-hausse-semaine-raccourcie-pour-noel-324eef60d7eff6edfbcd92ec8240e475",
+   "a": "Europe"
   },
   {
    "t": "Les métaux précieux se redressent avec la hausse de Wall Street, les investisseurs pèsent des données américaines mitigées",
    "s": "Kitco",
    "d": "2026-12-23",
    "u": "https://www.kitco.com/news/article/2026-12-23/precious-metals-recover-wall-street-rallies-investors-weigh-mixed-us",
-   "a": "Argent"
-  },
-  {
-   "t": "L'or tient les 3 600 $ alors que l'inflation PCE sous-jacente monte à 3,4 % ; un affineur chinois rejoint la liste Good Delivery de Londres pour l'argent",
-   "s": "USAGold",
-   "d": "2026-12-23",
-   "u": "https://www.usagold.com/daily-precious-metals-market-report-december-23-2026/",
-   "a": "Argent"
-  },
-  {
-   "t": "Chiffres de livraison d'argent « fous » en fin d'année : 300 millions d'onces livrées, les gros capitaux se chargent",
-   "s": "SilverTrade",
-   "d": "2026-12-23",
-   "u": "https://silvertrade.com/news/precious-metals/silver-news/crazy-year-end-delivery-numbers-for-silver-deliveries-hit-300m-oz-as-big-money-loads-up/",
    "a": "Argent"
   },
   {
@@ -66,18 +80,11 @@
    "a": "Anthropic"
   },
   {
-   "t": "Le Bitcoin évolue près de 47 000 $, la probabilité d'une hausse des taux de la Fed en janvier augmente",
-   "s": "Cointelegraph",
-   "d": "2026-12-23",
-   "u": "https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises",
-   "a": "Bitcoin"
-  },
-  {
-   "t": "TSMC chute de 3,7 % à 2 065 dollars taïwanais, le Taiex perd 1 396 points",
-   "s": "FinanceFeeds",
-   "d": "2026-12-23",
-   "u": "https://financefeeds.com/tsmc-stock-falls-3-7-to-nt2065-as-the-taiex-drops-1396-points-on-the-chip-export-bill",
-   "a": "TSMC"
+   "t": "Inscriptions hebdomadaires au chômage aux États-Unis inchangées à 181 000, sous les 190 000 attendues",
+   "s": "Bifu",
+   "d": null,
+   "u": "https://bifu.co/news/detail/us-weekly-jobless-claims-unchanged-at-181k-below-190k-forecast",
+   "a": "Emploi US"
   }
  ]
 }
