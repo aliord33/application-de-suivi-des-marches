@@ -211,6 +211,12 @@ export function lireStations(lignes, position, maintenant) {
     .sort((a, b) => a.prix - b.prix || a.km - b.km)
 }
 
+/** Coût d'un plein de 40 L, aller-retour jusqu'à la station compris. */
+export const classerStations = (stations, coutParKm) => {
+  const cout = (s) => 40 * s.prix + 2 * s.km * coutParKm
+  return [...stations].sort((a, b) => cout(a) - cout(b))
+}
+
 // ---------- Perturbations (Île-de-France Mobilités, PRIM) ----------
 
 export const URL_PERTURBATIONS = "https://prim.iledefrance-mobilites.fr/marketplace/disruptions_bulk/disruptions/v2"

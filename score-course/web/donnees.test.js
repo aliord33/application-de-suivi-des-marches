@@ -2,7 +2,7 @@
 process.env.TZ = "Europe/Paris"
 import test from "node:test"
 import assert from "node:assert/strict"
-import { affluence, lireEvenements, lireFootball, lirePerturbations, lireStations, urlFootball } from "./public/donnees.js"
+import { affluence, classerStations, lireEvenements, lireFootball, lirePerturbations, lireStations, urlFootball } from "./public/donnees.js"
 
 const maintenant = new Date("2026-12-24T15:00")
 const ligne = (titre, lieu, seances, ville = "PARIS") => ({
@@ -66,6 +66,12 @@ test("stations : prix récents, du moins cher au plus cher", () => {
   const lues = lireStations([s(1.9, "2026-12-24"), s(1.8, "2026-12-23"), s(1.1, "2026-11-01"), s(0, "2026-12-24")], { lat: 48.8, lon: 2.35 }, maintenant)
   assert.deepEqual(lues.map((x) => x.prix), [1.8, 1.9])
   assert.ok(Math.abs(lues[0].km - 11.1) < 0.1)
+})
+
+test("stations : le détour compte dans le classement", () => {
+  const [a, b] = [{ prix: 1.799, km: 7 }, { prix: 1.809, km: 2.4 }]
+  assert.deepEqual(classerStations([a, b], 0.12), [b, a])
+  assert.deepEqual(classerStations([b, a], 0), [a, b])
 })
 
 test("perturbations : lignes touchées maintenant, incidents avant travaux", () => {
