@@ -1,20 +1,27 @@
 {
- "maj": "2026-12-24T13:06:13+00:00",
- "ouverture": "New York",
+ "maj": "2026-12-24T14:36:01+00:00",
+ "ouverture": "Wall Street",
  "items": [
+  {
+   "t": "Les actions montent, les investisseurs misant sur un rallye du Père Noël lors d'une séance écourtée",
+   "s": "CNBC",
+   "d": "2026-12-24",
+   "u": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
+   "a": "Macro"
+  },
+  {
+   "t": "CAC 40 : une sixième séance dans le vert avant Noël",
+   "s": "Boursorama",
+   "d": "2026-12-24T14:13:00+01:00",
+   "u": "https://www.boursorama.com/bourse/actualites/cac-40-une-sixieme-seance-dans-le-vert-avant-noel-9ac5f51b205335b3aa11b96a54c59b27",
+   "a": "France"
+  },
   {
    "t": "L'or gagne du terrain au-dessus de 3 600 $, mais les perspectives restrictives de la Fed restent un frein",
    "s": "FXStreet",
    "d": "2026-12-24",
-   "u": "https://fxstreet.com/news/gold-gains-ground-above-3-600-but-hawkish-fed-outlook-remains-a-headwind-202612241106",
+   "u": "https://www.fxstreet.com/news/gold-gains-ground-above-3-600-but-hawkish-fed-outlook-remains-a-headwind-202612241106",
    "a": "Or"
-  },
-  {
-   "t": "Crypto du jour : Bitcoin, Ethereum et XRP rebondissent sur fond de flux ETF mitigés",
-   "s": "FXStreet",
-   "d": "2026-12-24",
-   "u": "https://www.fxstreet.com/cryptocurrencies/news/crypto-today-bitcoin-ethereum-xrp-rebound-amid-mixed-etf-flows-202612241028",
-   "a": "Bitcoin"
   },
   {
    "t": "Cours de l'argent aujourd'hui : hausse le 24 décembre",
@@ -24,52 +31,38 @@
    "a": "Argent"
   },
   {
-   "t": "Le Dow repasse au-dessus de 50 000 points grâce au rebond des puces ; la trêve États-Unis-Chine est prolongée",
-   "s": "SPEC Markets",
+   "t": "Bitcoin, Ethereum et Solana face à des résistances clés avant l'expiration des options de Noël",
+   "s": "Coinalert News",
    "d": "2026-12-24",
-   "u": "https://blog.specmarkets.com/insights/daily-insights/daily-market-wrap-dow-back-above-50-000-on-chip-rebound-us-china-extend-trade-truce-as-oil-slides-24-dec-2026/",
-   "a": "Macro"
+   "u": "https://coinalertnews.com/news/2026/12/24/bitcoin-ethereum-solana-options-expiry",
+   "a": "Bitcoin"
   },
   {
-   "t": "L'or manque d'élan, l'inflation persistante renforçant les paris sur une hausse des taux de la Fed",
-   "s": "CNBC",
+   "t": "Le rendement du Treasury américain à 10 ans se maintient près de 5 %",
+   "s": "Trading Economics",
    "d": "2026-12-24",
-   "u": "https://www.cnbc.com/2026/12/24/gold-price-today-federal-reserve-metals.html",
-   "a": "Or"
-  },
-  {
-   "t": "L'Europe finit en nette hausse, semaine raccourcie pour Noël",
-   "s": "Boursorama",
-   "d": "2026-12-23T18:17:00+01:00",
-   "u": "https://www.boursorama.com/bourse/actualites/l-europe-finit-en-nette-hausse-semaine-raccourcie-pour-noel-324eef60d7eff6edfbcd92ec8240e475",
-   "a": "Europe"
-  },
-  {
-   "t": "Les métaux précieux se redressent avec la hausse de Wall Street, les investisseurs pèsent des données américaines mitigées",
-   "s": "Kitco",
-   "d": "2026-12-23",
-   "u": "https://www.kitco.com/news/article/2026-12-23/precious-metals-recover-wall-street-rallies-investors-weigh-mixed-us",
-   "a": "Argent"
-  },
-  {
-   "t": "Le rendement du Treasury à 10 ans monte à 5,02 %, l'inflation restant élevée",
-   "s": "CNBC",
-   "d": "2026-12-23",
-   "u": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
+   "u": "https://tradingeconomics.com/united-states/government-bond-yield/news/612332",
    "a": "Taux"
   },
   {
-   "t": "Les rendements de la zone euro divergent ; les actions européennes résistent aux doutes sur l'IA, le pétrole recule",
-   "s": "CP24",
-   "d": "2026-12-23",
-   "u": "https://www.cp24.com/news/money/2026/12/23/euro-zone-yields-diverge-as-european-equities-weather-ai-doubts-oil-price-falls/",
+   "t": "Wall Street aborde une séance de Noël de 3 h 30, entre détente commerciale États-Unis-Chine et coûts d'emprunt élevés",
+   "s": "TipRanks",
+   "d": "2026-12-24",
+   "u": "https://www.tipranks.com/news/wall-street-enters-3-5-hour-christmas-eve-session-caught-between-easing-u-s-china-trade-tensions-and-high-borrowing-costs",
    "a": "Taux"
   },
   {
-   "t": "Bourse du 23 décembre : Nvidia monte, une commande de puces de 250 milliards de dollars par SpaceX étant évoquée",
-   "s": "The Motley Fool",
+   "t": "Les actions asiatiques progressent avec la prolongation de la trêve commerciale États-Unis-Chine et la hausse de Wall Street",
+   "s": "WTOP",
+   "d": "2026-12-24",
+   "u": "https://wtop.com/world/2026/12/asian-shares-advance-on-us-china-trade-truce-extension-and-a-rally-by-us-stocks/",
+   "a": "TSMC"
+  },
+  {
+   "t": "États-Unis et Chine prolongent leur trêve commerciale de six mois, Trump étudiant un texte sur l'export de puces IA",
+   "s": "CNBC",
    "d": "2026-12-23",
-   "u": "https://fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order",
+   "u": "https://cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
    "a": "Nvidia"
   },
   {
@@ -80,11 +73,18 @@
    "a": "Anthropic"
   },
   {
-   "t": "Inscriptions hebdomadaires au chômage aux États-Unis inchangées à 181 000, sous les 190 000 attendues",
-   "s": "Bifu",
-   "d": null,
-   "u": "https://bifu.co/news/detail/us-weekly-jobless-claims-unchanged-at-181k-below-190k-forecast",
-   "a": "Emploi US"
+   "t": "L'or recule sous 3 600 $, l'inflation PCE américaine laissant intactes les attentes de hausse des taux de la Fed",
+   "s": "FXStreet",
+   "d": "2026-12-23",
+   "u": "https://www.fxstreet.com/news/gold-consolidates-near-3-600-ahead-of-us-pce-inflation-data-202612231039",
+   "a": "Or"
+  },
+  {
+   "t": "Les rendements de la zone euro divergent ; les actions européennes résistent aux doutes sur l'IA, le pétrole recule",
+   "s": "CTV News",
+   "d": "2026-12-23",
+   "u": "https://www.ctvnews.ca/business/article/euro-zone-yields-diverge-as-european-equities-weather-ai-doubts-oil-price-falls/",
+   "a": "Taux"
   }
  ]
 }
