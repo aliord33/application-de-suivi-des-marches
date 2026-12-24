@@ -103,6 +103,13 @@ label:focus-within { box-shadow: inset 0 -2px var(--bleu); }
 @media (prefers-color-scheme: dark) { .long { background: #2c2c2e; } }
 .bouton { background: #0066d6; color: #fff; border-radius: 14px; width: 100%; padding: 12px; font-weight: 600; min-height: 50px; }
 .bouton.doux { background: var(--carte); color: var(--bleu); margin-bottom: 12px; }
+.alertes p { margin: 6px 0; }
+.alertes .choix { margin: 4px -16px 10px; }
+.alertes .bouton { display: block; text-align: center; text-decoration: none; margin: 8px 0 0; }
+.alertes .bouton.doux, .alertes .bouton.danger { background: var(--fond); }
+.alertes details { margin: 6px -16px -10px; padding: 0 16px; }
+.alertes summary, .alertes details p { padding-left: 0; padding-right: 0; }
+.alertes details[open] { padding-bottom: 16px; }
 .bouton:disabled { opacity: .6; }
 .bouton.danger { background: var(--carte); color: var(--rouge); }
 

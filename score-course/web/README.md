@@ -2,7 +2,7 @@
 
 https://score-course.expo.app — sur iPhone : Safari › Partager › « Sur l'écran d'accueil ».
 
-Pages : affluence estimée, agenda des grandes salles, trafic par ligne, carburant, calcul d'une course. Aucun serveur : le téléphone interroge directement les sources publiques. Réglages et jeton restent dans le navigateur.
+Pages : affluence estimée, agenda des grandes salles, trafic par ligne, carburant, calcul d'une course. Le téléphone interroge directement les sources publiques ; réglages et jeton restent dans le navigateur, sauf si les alertes sont activées (serveur personnel, `../alertes`).
 
 | Donnée | Source | Limite |
 |---|---|---|

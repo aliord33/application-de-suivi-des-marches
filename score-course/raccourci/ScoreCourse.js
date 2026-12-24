@@ -264,6 +264,46 @@ async function ouvrirBilan(offres) {
   return offres.map((o) => (o === recentes[choix] ? { ...o, reel: minutes } : o))
 }
 
+// ---------- Position, pour les alertes de l'appli web ----------
+
+const LIAISON = "score-course-alertes"
+
+/** Le bouton « Relier le double tap » de l'appli ouvre ce script avec l'adresse du serveur et le jeton. */
+async function relier({ serveur, cle }) {
+  Keychain.set(LIAISON, JSON.stringify({ serveur, cle }))
+  const recue = await envoyerPosition(15)
+  const message = new Alert()
+  message.title = recue ? "Double tap relié ✓" : "Position non envoyée"
+  message.message = recue ? "Chaque offre analysée mettra votre position à jour." : "Autorisez la position pour Scriptable dans Réglages, puis touchez de nouveau « Relier »."
+  message.addAction("OK")
+  await message.presentAlert()
+}
+
+/** Au plus une fois toutes les 5 minutes, et sans jamais retarder ni empêcher le résultat au-delà du délai. */
+async function envoyerPosition(delaiSecondes) {
+  try {
+    if (!Keychain.contains(LIAISON)) return false
+    const liaison = JSON.parse(Keychain.get(LIAISON))
+    if (delaiSecondes < 10 && Date.now() - (liaison.envoi || 0) < 5 * 60000) return false
+    const envoi = async () => {
+      Location.setAccuracyToKilometer()
+      const { latitude, longitude } = await Location.current()
+      const requete = new Request(liaison.serveur + "/position")
+      requete.method = "POST"
+      requete.headers = { "content-type": "application/json", "x-cle": liaison.cle }
+      requete.body = JSON.stringify({ lat: Number(latitude.toFixed(2)), lon: Number(longitude.toFixed(2)) })
+      requete.timeoutInterval = delaiSecondes
+      const { ok } = await requete.loadJSON()
+      if (ok) Keychain.set(LIAISON, JSON.stringify({ ...liaison, envoi: Date.now() }))
+      return ok === true
+    }
+    const limite = new Promise((fini) => Timer.schedule(delaiSecondes * 1000, false, () => fini(false)))
+    return await Promise.race([envoi(), limite])
+  } catch (e) {
+    return false
+  }
+}
+
 async function principal() {
   const fichiers = FileManager.local()
   const chemin = fichiers.joinPath(fichiers.documentsDirectory(), "score-course.json")
@@ -275,6 +315,12 @@ async function principal() {
     offres = [] // Mémoire illisible : on repart de la référence nationale.
   }
 
+  const lien = args.queryParameters || {}
+  if (lien.cle && /^https:\/\/score-course-alertes\.[a-z0-9-]+\.workers\.dev$/.test(lien.serveur)) {
+    await relier(lien)
+    return Script.complete()
+  }
+
   const recu = args.shortcutParameter || args.plainTexts.join("\n")
   if (!recu && config.runsInApp) {
     const modifiees = await ouvrirBilan(offres)
@@ -283,6 +329,7 @@ async function principal() {
     const resultat = analyser(String(recu || ""), { offres })
     if (resultat.memo) enregistrer(memoriser(offres, resultat.memo))
     Script.setShortcutOutput(resultat.message)
+    await envoyerPosition(2)
   }
   Script.complete()
 }

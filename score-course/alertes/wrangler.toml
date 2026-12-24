@@ -1,0 +1,13 @@
+name = "score-course-alertes"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Un objet durable (offre gratuite) : mémoire, réveil toutes les 5 minutes, et assez de calcul pour lire le fichier du trafic.
+[[durable_objects.bindings]]
+name = "CHAUFFEUR"
+class_name = "Chauffeur"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Chauffeur"]

@@ -4,6 +4,8 @@ import {
 } from "./donnees.js"
 
 const JOURS = 7
+/** Serveur des alertes (dossier ../alertes). Vide : la carte « Alertes » n'est pas affichée. */
+const SERVEUR = ""
 const PARIS = { lat: 48.8566, lon: 2.3522 }
 const { analyser, REGLAGES } = module.exports
 
@@ -21,7 +23,7 @@ const garder = (cle, valeur) => {
     localStorage.setItem(cle, JSON.stringify(valeur))
   } catch (e) { /* stockage plein ou bloqué : l'appli marche quand même, sans mémoire */ }
 }
-const reglages = { ...REGLAGES, coutParKm: 0.12, carburant: "e10", clePrim: "", ...lire("reglages", {}) }
+const reglages = { ...REGLAGES, coutParKm: 0.12, carburant: "e10", clePrim: "", alertes: false, rayonKm: 5, ...lire("reglages", {}) }
 
 // ---------- État ----------
 
@@ -30,6 +32,7 @@ const etat = {
   evenements: null, erreurEvenements: false, footballAbsent: false,
   lignes: null, erreurTrafic: "",
   stations: null, erreurCarburant: "", position: null,
+  alertes: null, erreurAlertes: "", alertesOccupees: false,
   course: { prix: "", approcheMin: "", approcheKm: "", km: "", depart: "", arrivee: "", arrets: "" },
 }
 
@@ -163,7 +166,7 @@ function pageTrafic() {
       <section class="carte"><b>Activez les alertes RER, trains et métros</b>
         <p class="gris" style="margin:8px 0">Île-de-France Mobilités donne une clé gratuite :</p>
         <p>1. Créez un compte sur <a class="bleu" href="https://prim.iledefrance-mobilites.fr" target="_blank" rel="noopener">prim.iledefrance-mobilites.fr</a>.<br>
-        2. Dans votre compte, générez un jeton d'API.<br>3. Collez-le ici. Il reste sur ce téléphone.</p>
+        2. Dans votre compte, générez un jeton d'API.<br>3. Collez-le ici. Il reste sur ce téléphone, sauf si vous activez ensuite les alertes.</p>
         <form id="cle"><input class="long" name="cle" type="password" autocomplete="off" placeholder="Votre jeton" aria-label="Votre jeton"><button class="bouton">Activer</button></form>
         ${etat.erreurTrafic ? `<p class="rouge" style="margin-top:10px">${h(etat.erreurTrafic)}</p>` : ""}
       </section>`
@@ -174,9 +177,34 @@ function pageTrafic() {
     return choisies.length ? `<h2>${titre}</h2><div class="liste">${choisies.map(ligneTrafic).join("")}</div>` : ""
   }
   const vide = etat.erreurTrafic || (etat.lignes ? "Aucune perturbation sur les RER, trains, métros et trams." : "")
-  return `${entete}${bloc("Incidents en cours", false)}${bloc("Prévu : travaux et service réduit", true)}
+  return `${entete}${carteAlertes()}${bloc("Incidents en cours", false)}${bloc("Prévu : travaux et service réduit", true)}
     ${lignes.length && !etat.erreurTrafic ? "" : vide ? `<p class="carte gris">${h(vide)}</p>` : ATTENTE}
     <p class="gris">Mis à jour toutes les 2 minutes quand l'appli est ouverte.</p>`
+}
+
+function carteAlertes() {
+  if (!SERVEUR) return ""
+  const carte = (contenu) => `<section class="carte alertes"><b>Alertes près de vous</b>${contenu}${etat.erreurAlertes ? `<p class="rouge">${h(etat.erreurAlertes)}</p>` : ""}</section>`
+  if (!("PushManager" in window && "serviceWorker" in navigator)) {
+    return carte(`<p class="gris">Ouvrez l'appli depuis l'écran d'accueil pour les activer : dans Safari, touchez Partager, puis « Sur l'écran d'accueil ».</p>`)
+  }
+  const occupe = etat.alertesOccupees ? "disabled" : ""
+  if (!reglages.alertes) {
+    return carte(`<p class="gris">Une notification quand un train est touché ou qu'une salle se vide autour de vous, même appli fermée. Votre jeton et votre dernière position, au kilomètre près, sont alors enregistrés sur votre serveur Cloudflare.</p>
+      <button class="bouton" id="activer" ${occupe}>${occupe ? "Un instant…" : "Activer les alertes"}</button>`)
+  }
+  const a = etat.alertes
+  const age = a?.positionRecue ? Math.round((Date.now() - a.positionRecue) / 60000) : null
+  const quand = age === null ? "" : age < 1 ? "à l'instant" : age < 60 ? `il y a ${age} min` : `il y a ${Math.floor(age / 60)} h`
+  const suivi = !a ? "Vérification…" : a.actif ? `<span class="vert">●</span> Actives · position reçue ${quand}`
+    : `<span class="orange">●</span> En pause · ${age === null ? "aucune position reçue" : `dernière position ${quand}`}`
+  return carte(`<p>${suivi}</p>${a?.erreur ? `<p class="orange">${h(a.erreur)}</p>` : ""}
+    <div class="choix">${[5, 10, 20].map((km) => `<button data-rayon="${km}" aria-pressed="${reglages.rayonKm === km}">${km} km</button>`).join("")}</div>
+    <button class="bouton" id="situer" ${occupe}>${occupe ? "Un instant…" : "Envoyer ma position"}</button>
+    <details data-id="alertes"><summary><div>Position automatique et arrêt</div></summary>
+      <p class="gris">Reliez le double tap : chaque offre analysée enverra votre position. Sans position depuis 3 heures, les alertes se mettent en pause.</p>
+      <a class="bouton doux" href="scriptable:///run/ScoreCourse?serveur=${encodeURIComponent(SERVEUR)}&cle=${encodeURIComponent(reglages.clePrim)}">Relier le double tap</a>
+      <button class="bouton danger" id="arreter" ${occupe}>Arrêter les alertes</button></details>`)
 }
 
 const ligneTrafic = (l) => `
@@ -367,7 +395,93 @@ function localiser() {
   )
 }
 
+// ---------- Alertes ----------
+
+const ERREURS_ALERTES = { 400: "Demande refusée par le serveur.", 403: "Ce serveur est déjà relié à un autre jeton." }
+
+async function serveur(methode, chemin, corps) {
+  const reponse = await fetch(SERVEUR + chemin, {
+    method: methode, headers: { "x-cle": reglages.clePrim, ...(corps && { "content-type": "application/json" }) },
+    body: corps && JSON.stringify(corps), signal: AbortSignal.timeout?.(30000),
+  })
+  const recu = await reponse.json().catch(() => ({}))
+  if (!reponse.ok) throw Object.assign(new Error(ERREURS_ALERTES[reponse.status] || `Serveur : ${recu.erreur || reponse.status}.`), { statut: reponse.status })
+  return recu
+}
+
+/** Une action à la fois ; l'erreur éventuelle s'affiche dans la carte. */
+async function agir(action) {
+  etat.alertesOccupees = true
+  etat.erreurAlertes = ""
+  afficher()
+  try {
+    await action()
+  } catch (e) {
+    etat.erreurAlertes = e.name === "TypeError" || e.name === "TimeoutError" ? "Serveur injoignable. Réessayez." : e.message
+  }
+  etat.alertesOccupees = false
+  rafraichir("trafic")
+}
+
+async function abonner() {
+  const enregistrement = await navigator.serviceWorker.register("sw.js")
+  await navigator.serviceWorker.ready
+  const { cle } = await serveur("GET", "/cle")
+  const octets = Uint8Array.from(atob(cle.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0))
+  const abonnement = await enregistrement.pushManager.getSubscription() ||
+    await enregistrement.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octets })
+  etat.alertes = await serveur("POST", "/abonnement", { abonnement: abonnement.toJSON(), rayonKm: reglages.rayonKm })
+  reglages.alertes = true
+  garder("reglages", reglages)
+}
+
+function activer() {
+  const permission = Notification.requestPermission() // tout de suite : iOS l'exige pendant le toucher
+  agir(async () => {
+    if (await permission !== "granted") throw new Error("Notifications refusées. Autorisez-les dans Réglages › Notifications › Score Course.")
+    await abonner()
+    await envoyerPosition().catch(() => { etat.erreurAlertes = "Alertes activées. Il manque votre position : touchez « Envoyer ma position »." })
+  })
+}
+
+async function envoyerPosition() {
+  const { coords } = await new Promise((ok, ko) => navigator.geolocation.getCurrentPosition(ok,
+    () => ko(new Error("Position refusée ou introuvable.")), { timeout: 10000, maximumAge: 60000 }))
+  await serveur("POST", "/position", { lat: +coords.latitude.toFixed(2), lon: +coords.longitude.toFixed(2) })
+  etat.alertes = await serveur("GET", "/etat")
+}
+
+async function arreter() {
+  const enregistrement = await navigator.serviceWorker.getRegistration()
+  await serveur("DELETE", "/abonnement")
+  await (await enregistrement?.pushManager.getSubscription())?.unsubscribe()
+  reglages.alertes = false
+  etat.alertes = null
+  garder("reglages", reglages)
+}
+
+async function suivreAlertes() {
+  if (!SERVEUR || !reglages.alertes || !reglages.clePrim || etat.alertesOccupees) return
+  try {
+    etat.alertes = await serveur("GET", "/etat")
+  } catch (e) {
+    if (e.statut !== 403) return
+    reglages.alertes = false // abonnement périmé : à réactiver d'un geste
+    garder("reglages", reglages)
+    etat.erreurAlertes = "Les alertes se sont arrêtées. Activez-les de nouveau."
+  }
+  rafraichir("trafic")
+}
+
 // ---------- Gestes ----------
+
+const ouvrir = (page) => {
+  if (!PAGES[page]) return
+  etat.onglet = page
+  afficher()
+  scrollTo(0, 0)
+}
+navigator.serviceWorker?.addEventListener("message", (e) => ouvrir(e.data?.page))
 
 document.addEventListener("touchstart", () => {}, { passive: true }) // sans cela, iOS n'applique pas :active
 
@@ -398,11 +512,26 @@ document.addEventListener("click", (e) => {
     chargerCarburant()
   } else if (b.id === "localiser") {
     localiser()
-  } else if (b.id === "oublier") {
-    reglages.clePrim = ""
+  } else if (b.id === "activer") {
+    activer()
+  } else if (b.id === "situer") {
+    agir(envoyerPosition)
+  } else if (b.dataset.rayon) {
+    reglages.rayonKm = +b.dataset.rayon
     garder("reglages", reglages)
-    etat.lignes = null
-    afficher()
+    agir(abonner)
+  } else if (b.id === "arreter") {
+    agir(arreter)
+  } else if (b.id === "oublier") {
+    const oublier = () => {
+      reglages.clePrim = ""
+      reglages.alertes = false
+      garder("reglages", reglages)
+      etat.lignes = null
+      afficher()
+    }
+    if (reglages.alertes) arreter().catch(() => {}).then(oublier) // le serveur efface aussi sa copie du jeton
+    else oublier()
   }
 })
 
@@ -441,6 +570,7 @@ let dernierAgenda = Date.now()
 function actualiser() {
   if (document.hidden) return
   chargerTrafic()
+  suivreAlertes()
   if (etat.erreurCarburant) chargerCarburant()
   if (Date.now() - dernierAgenda > 30 * 60000 || etat.erreurEvenements) {
     dernierAgenda = Date.now()
@@ -452,6 +582,9 @@ function actualiser() {
 document.addEventListener("visibilitychange", actualiser)
 setInterval(actualiser, 120000)
 
+const demandee = new URLSearchParams(location.search).get("page")
+if (PAGES[demandee]) etat.onglet = demandee
 afficher()
 chargerEvenements()
 chargerTrafic()
+suivreAlertes()

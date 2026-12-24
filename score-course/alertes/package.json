@@ -1,0 +1,9 @@
+{
+  "name": "score-course-alertes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test alertes.test.js",
+    "deploy": "npx wrangler@4 deploy"
+  }
+}

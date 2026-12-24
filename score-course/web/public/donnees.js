@@ -46,6 +46,15 @@ const SPORT = /basket|handball|rugby|football|boxe|judo|hockey|tennis|\bmma\b|\b
 
 const jour = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
 
+/** Heure de Paris, où que tourne le code : le serveur d'alertes vit à l'heure universelle. */
+const heureParis = (d) => +d.toLocaleString("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", hourCycle: "h23" })
+function dateParis(an, mois, j, h, min) {
+  const utc = Date.UTC(an, mois - 1, j, h, min)
+  const ecart = (heureParis(new Date(utc)) - new Date(utc).getUTCHours() + 24) % 24
+  const d = new Date(utc - ecart * H)
+  return new Date(+d + ((h - heureParis(d) + 36) % 24 - 12) * H) // nuits de changement d'heure
+}
+
 // ---------- Événements (OpenAgenda, via Opendatasoft) ----------
 
 export function urlEvenements(maintenant, jours, decalage = 0) {
@@ -73,7 +82,7 @@ function titreCourt(titre, salle) {
 /** Les billetteries mettent presque toujours « + 2 h » par défaut ; un concert du soir finit plutôt 2 h 30 après. */
 function sortie(debut, fin, type) {
   const duree = fin - debut
-  if (type === "concert" && duree <= 2 * H && debut.getHours() >= 19) return new Date(+debut + 2.5 * H)
+  if (type === "concert" && duree <= 2 * H && heureParis(debut) >= 19) return new Date(+debut + 2.5 * H)
   return duree >= 45 * MIN ? fin : new Date(+debut + 2 * H)
 }
 
@@ -144,7 +153,7 @@ export function lireFootball(donnees, maintenant, jours) {
     const stade = STADES[m.team1]
     if (!stade) continue
     const heureConnue = /^\d\d:\d\d$/.test(m.time || "")
-    const debut = new Date(`${m.date}T${heureConnue ? m.time : "20:00"}`)
+    const debut = dateParis(...m.date.split("-"), ...(heureConnue ? m.time : "20:00").split(":").map(Number))
     const fin = new Date(+debut + 115 * MIN)
     const encore = heureConnue ? fin >= maintenant : m.date >= jour(maintenant)
     if (!encore || +debut > +maintenant + jours * 24 * H) continue
@@ -226,7 +235,7 @@ const GRAVITES = { BLOQUANTE: 0, PERTURBEE: 1 }
 /** « 20261224T153000 » → Date, à l'heure locale. */
 function dateCompacte(t) {
   const m = /^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)/.exec(t || "")
-  return m ? new Date(m[1], m[2] - 1, m[3], m[4], m[5]) : null
+  return m ? dateParis(m[1], m[2], m[3], +m[4], +m[5]) : null
 }
 
 /** Service réduit des vacances, travaux : connu d'avance, donc pas un incident du moment. */
