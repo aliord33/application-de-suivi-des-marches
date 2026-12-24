@@ -5,7 +5,7 @@ import {
 
 const JOURS = 7
 /** Serveur des alertes (dossier ../alertes). Vide : la carte « Alertes » n'est pas affichée. */
-const SERVEUR = ""
+const SERVEUR = "https://score-course-alertes.score-course-idf.workers.dev"
 const PARIS = { lat: 48.8566, lon: 2.3522 }
 const { analyser, REGLAGES } = module.exports
 
