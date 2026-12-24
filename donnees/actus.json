@@ -1,83 +1,83 @@
 {
- "maj": "2026-12-23T14:35:53+00:00",
- "ouverture": "Wall Street",
+ "maj": "2026-12-24T09:10:34+09:00",
+ "ouverture": "Tokyo",
  "items": [
   {
-   "t": "Les contrats à terme sur les actions américaines réduisent leurs gains : l'inflation PCE de novembre dépasse les attentes",
-   "s": "PiQ Markets",
+   "t": "Les États-Unis et la Chine prolongent leur trêve commerciale de six mois, annonce le secrétaire au Trésor Bessent",
+   "s": "Yahoo Finance",
    "d": "2026-12-23",
-   "u": "https://piqmarkets.com/story/us-stock-futures-pare-gains-after-november-pce-inflation-tops-estimates",
-   "a": "Macro US"
+   "u": "https://finance.yahoo.com/economy/policy/article/us-china-agree-to-extend-trade-truce-for-another-6-months-treasury-sec-bessent-says-215039753.html",
+   "a": "Macro"
   },
   {
-   "t": "L'or au comptant passe sous 3 600 $ l'once : PCE sous-jacent américain en hausse de 0,2 % en novembre, PIB définitif du T3 à +4,3 %",
+   "t": "Les métaux précieux se redressent avec la hausse de Wall Street, les investisseurs pèsent des données américaines mitigées",
    "s": "Kitco",
    "d": "2026-12-23",
-   "u": "https://www.kitco.com/news/article/2026-12-23/spot-gold-slips-below-3600oz-us-core-pce-rises-02-november-final-gdp-rises",
-   "a": "Or"
-  },
-  {
-   "t": "Cours de l'argent ce mercredi 23 décembre : l'argent recule de 39,5 % depuis l'an dernier",
-   "s": "Yahoo Finance",
-   "d": "2026-12-23",
-   "u": "https://finance.yahoo.com/personal-finance/investing/article/silver-price-today-wednesday-december-23-2026-silver-slides-395-since-last-year-123717042.html",
+   "u": "https://www.kitco.com/news/article/2026-12-23/precious-metals-recover-wall-street-rallies-investors-weigh-mixed-us",
    "a": "Argent"
   },
   {
-   "t": "Le cours de l'argent cale à 41,50 $ : les traders attendent les chiffres américains du PCE et du PIB",
-   "s": "FinScans",
+   "t": "Bourse du 23 décembre : Nvidia monte, une commande de puces de 250 milliards de dollars par SpaceX étant évoquée",
+   "s": "The Motley Fool",
    "d": "2026-12-23",
-   "u": "https://finscans.com/news/2026/12/23/silver-price-stalls-at-4150-as-traders-await-us-pce-and-gdp",
-   "a": "Argent"
-  },
-  {
-   "t": "Pourquoi le cours du Bitcoin monte-t-il aujourd'hui, 23 décembre ?",
-   "s": "crypto.news",
-   "d": "2026-12-23",
-   "u": "https://crypto.news/why-is-bitcoin-price-up-today-anthropic-quantum/",
-   "a": "Bitcoin"
-  },
-  {
-   "t": "Bourse du 22 décembre : Nvidia recule après le vote par le Congrès de règles plus strictes sur l'exportation de puces",
-   "s": "Yahoo Finance",
-   "d": "2026-12-22",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-22-224002891.html",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/",
    "a": "Nvidia"
   },
   {
-   "t": "Anthropic ne vend pas de puces : pourquoi l'action baisse-t-elle avec Nvidia et Broadcom ?",
-   "s": "Benzinga",
-   "d": "2026-12-22",
-   "u": "https://www.benzinga.com/trading-ideas/movers/26/12/64377253/anthropic-doesnt-sell-chips-why-is-the-stock-falling-with-nvidia-broadcom",
+   "t": "Bourse du 23 décembre : Anthropic monte, porté par l'optimisme des analystes de Wall Street",
+   "s": "The Motley Fool",
+   "d": "2026-12-23",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-anthropic-rises-on-bullish-sentiment-from-wall-street-analysts/",
    "a": "Anthropic"
   },
   {
-   "t": "Treasuries à 20 ans : 36 milliards de dollars de demandes pour 13 milliards offerts, à 5,44 %",
-   "s": "The Company Chronicle",
-   "d": "2026-12-22",
-   "u": "https://thecompanychronicle.com/story/twenty-year-treasury-auction-5-44-percent-december-22-2026",
-   "a": "Taux"
-  },
-  {
-   "t": "France : l'AFT confirme un plan de financement de 340 milliards d'euros en 2027 et assouplit le calendrier des adjudications",
+   "t": "L'Europe finit en nette hausse, semaine raccourcie pour Noël",
    "s": "Boursorama",
-   "d": "2026-12-22T17:50:00+01:00",
-   "u": "https://www.boursorama.com/actualite-economique/actualites/france-l-aft-confirme-un-plan-de-financement-de-340-mds-en-2027-et-assouplit-le-calendrier-des-adjudications-acb7a24aa360369d38a4f54534434921",
+   "d": "2026-12-23T18:17:00+01:00",
+   "u": "https://www.boursorama.com/bourse/actualites/l-europe-finit-en-nette-hausse-semaine-raccourcie-pour-noel-324eef60d7eff6edfbcd92ec8240e475",
+   "a": "Europe"
+  },
+  {
+   "t": "L'or glisse sous 3 600 $ : l'inflation PCE américaine laisse intactes les anticipations de hausse des taux de la Fed",
+   "s": "FXStreet",
+   "d": "2026-12-23",
+   "u": "https://fxstreet.com/news/gold-consolidates-near-3-600-ahead-of-us-pce-inflation-data-202612231039",
+   "a": "Or"
+  },
+  {
+   "t": "Le Bitcoin recule à 47 223 $, les altcoins baissent avant les données américaines",
+   "s": "Ukr Media",
+   "d": "2026-12-23",
+   "u": "https://ukrmedia.news/en/economics/crypto-prices-december-23-2026/",
+   "a": "Bitcoin"
+  },
+  {
+   "t": "Cours de l'argent : en baisse le 23 décembre",
+   "s": "FXStreet",
+   "d": "2026-12-23",
+   "u": "https://www.fxstreet.com/news/silver-price-today-silver-falls-according-to-fxstreet-data-202612230933",
+   "a": "Argent"
+  },
+  {
+   "t": "La taille de la France rend son problème de crédit plus structurel et plus délicat que les crises antérieures des périphériques",
+   "s": "Blog de Bruno Bertez",
+   "d": "2026-12-23",
+   "u": "https://brunobertez.com/2026/12/23/la-taille-de-la-france-rend-son-probleme-de-credit-plus-structurel-et-plus-delicat-que-les-crises-anterieures-des-peripheriques/",
    "a": "Taux"
   },
   {
-   "t": "Les rendements obligataires de la zone euro montent, sur des anticipations de hausse des taux de la BCE",
-   "s": "Investing.com via Yahoo Finance",
-   "d": "2026-12-22",
-   "u": "https://finance.yahoo.com/economy/policy/articles/eurozone-bond-yields-climb-amid-121713928.html",
+   "t": "Le rendement du JGB japonais à 10 ans monte de 1,5 point de base à 2,725 %",
+   "s": "SquawkNews",
+   "d": "2026-12-23",
+   "u": "https://squawknews.com/news/1139489-yield-on-10-year-jgb-rises-1-5-basis-points-to-2-725",
    "a": "Taux"
   },
   {
-   "t": "Pourquoi l'action Alibaba grimpe-t-elle aujourd'hui ?",
-   "s": "Investing.com",
+   "t": "TSMC chute de 3,7 % à 2 065 dollars taïwanais, le Taiex perd 1 396 points",
+   "s": "FinanceFeeds",
    "d": null,
-   "u": "https://www.investing.com/news/stock-market-news/why-is-alibaba-stock-rallying-today-93CH-5102039",
-   "a": "Alibaba"
+   "u": "https://financefeeds.com/tsmc-stock-falls-3-7-to-nt2065-as-the-taiex-drops-1396-points-on-the-chip-export-bill",
+   "a": "TSMC"
   }
  ]
 }
