@@ -229,6 +229,20 @@ function dateCompacte(t) {
   return m ? new Date(m[1], m[2] - 1, m[3], m[4], m[5]) : null
 }
 
+/** Service réduit des vacances, travaux : connu d'avance, donc pas un incident du moment. */
+function estPrevu(d) {
+  if (d.cause === "TRAVAUX") return true
+  if (d.severity === "BLOQUANTE") return false
+  const bornes = (d.applicationPeriods || []).flatMap((p) => [dateCompacte(p.begin), dateCompacte(p.end)]).filter(Boolean)
+  return /adaptation|\bdu \d{1,2}[ /]/i.test(d.title || "") || Math.max(...bornes) - Math.min(...bornes) > 48 * H
+}
+
+/** « Ligne H : adaptation… » → « Adaptation… » : le nom de la ligne est affiché à côté. */
+function sansNomDeLigne(titre, nom) {
+  const court = titre.replace(new RegExp(`^(ligne|rer|train|m[ée]tro|tram)\\s+${nom}\\s*[:–-]?\\s*`, "i"), "")
+  return court ? court[0].toUpperCase() + court.slice(1) : titre
+}
+
 /** Une entrée par ligne touchée en ce moment, la plus grave d'abord. Les simples informations sont ignorées. */
 export function lirePerturbations(donnees, maintenant) {
   const parId = new Map((donnees.disruptions || []).map((d) => [d.id, d]))
@@ -244,14 +258,14 @@ export function lirePerturbations(donnees, maintenant) {
     const ids = new Set((l.impactedObjects || []).flatMap((o) => o.disruptionIds || []))
     const incidents = [...ids].map((id) => parId.get(id)).filter((d) => d && d.severity in GRAVITES && enCours(d))
       .map((d) => ({
-        id: d.id, titre: d.title || "Perturbation", message: d.shortMessage || d.message || "",
-        bloquant: d.severity === "BLOQUANTE", travaux: d.cause === "TRAVAUX",
+        id: d.id, titre: sansNomDeLigne(d.title || "Perturbation", l.shortName || l.name), message: d.message || d.shortMessage || "",
+        bloquant: d.severity === "BLOQUANTE", prevu: estPrevu(d),
       }))
-      .sort((a, b) => a.travaux - b.travaux || b.bloquant - a.bloquant)
+      .sort((a, b) => a.prevu - b.prevu || b.bloquant - a.bloquant)
     if (incidents.length) {
       lignes.push({ id: l.id, nom: `${mode[0]} ${l.shortName || l.name}`, rang: mode[1], incidents })
     }
   }
-  const poids = (l) => (l.incidents[0].travaux ? 2 : 0) + (l.incidents[0].bloquant ? 0 : 1)
+  const poids = (l) => (l.incidents[0].prevu ? 2 : 0) + (l.incidents[0].bloquant ? 0 : 1)
   return lignes.sort((a, b) => poids(a) - poids(b) || a.rang - b.rang || a.nom.localeCompare(b.nom, "fr", { numeric: true }))
 }

@@ -93,4 +93,17 @@ test("perturbations : lignes touchées maintenant, incidents avant travaux", () 
   assert.deepEqual(lignes.map((x) => x.nom), ["RER B", "Train N", "Métro 1"])
   assert.equal(lignes[0].incidents[0].id, "panne")
   assert.deepEqual(lirePerturbations({}, maintenant), [])
+
+  // Vu dans les vraies données : service réduit des vacances, titre qui répète la ligne, résumé moins utile que le message.
+  const vraies = lirePerturbations({
+    disruptions: [
+      { ...d("offre", "PERTURBEE", "PERTURBATION", "20261224T050000", "20261225T020000"), title: "Ligne H : adaptation de l'offre", shortMessage: "Trafic fortement perturbé", message: "Un train sur deux." },
+      { ...d("long", "PERTURBEE", "PERTURBATION", "20261221T000000", "20270103T000000"), title: "Ligne K:du 21/12 au 03/01" },
+      { ...d("coupe", "BLOQUANTE", "PERTURBATION", "20261221T000000", "20270103T000000"), title: "Interruption Antony" },
+    ],
+    lines: [l("1", "LocalTrain", "H", "offre"), l("2", "LocalTrain", "K", "long"), l("3", "RapidTransit", "B", "coupe")],
+  }, maintenant)
+  assert.deepEqual(vraies.map((x) => [x.nom, x.incidents[0].titre, x.incidents[0].prevu]), [
+    ["RER B", "Interruption Antony", false], ["Train H", "Adaptation de l'offre", true], ["Train K", "Du 21/12 au 03/01", true]])
+  assert.equal(vraies[1].incidents[0].message, "Un train sur deux.")
 })

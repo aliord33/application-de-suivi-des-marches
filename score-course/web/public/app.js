@@ -73,7 +73,7 @@ const sansCapitales = (t) => t.replace(/[\p{L}\d]+/gu, (m) => /^(DE|DU|DES|LA|LE
 const ONGLETS = [["accueil", "Accueil"], ["agenda", "Agenda"], ["trafic", "Trafic"], ["carburant", "Carburant"], ["calcul", "Calcul"]]
 const TYPES = { concert: "Concerts", sport: "Sport", salon: "Salons" }
 
-const incidentsReels = () => (etat.lignes || []).filter((l) => l.incidents.some((i) => !i.travaux))
+const incidentsReels = () => (etat.lignes || []).filter((l) => l.incidents.some((i) => !i.prevu))
 
 function pageAccueil() {
   const maintenant = new Date()
@@ -169,27 +169,20 @@ function pageTrafic() {
       </section>`
   }
   const lignes = etat.lignes || []
-  const bloc = (titre, travaux) => {
-    const choisies = lignes.filter((l) => l.incidents.every((i) => i.travaux) === travaux)
+  const bloc = (titre, prevus) => {
+    const choisies = lignes.filter((l) => l.incidents.every((i) => i.prevu) === prevus)
     return choisies.length ? `<h2>${titre}</h2><div class="liste">${choisies.map(ligneTrafic).join("")}</div>` : ""
   }
   const vide = etat.erreurTrafic || (etat.lignes ? "Aucune perturbation sur les RER, trains, métros et trams." : "")
-  return `${entete}${bloc("Incidents en cours", false)}${bloc("Travaux en cours", true)}
+  return `${entete}${bloc("Incidents en cours", false)}${bloc("Prévu : travaux et service réduit", true)}
     ${lignes.length && !etat.erreurTrafic ? "" : vide ? `<p class="carte gris">${h(vide)}</p>` : ATTENTE}
     <p class="gris">Mis à jour toutes les 2 minutes quand l'appli est ouverte.</p>`
 }
 
-/** « RER B : trafic interrompu » → « Trafic interrompu » : le nom de la ligne est déjà au-dessus. */
-function titreCourt(l) {
-  const titre = sansHtml(l.incidents[0].titre)
-  const court = titre.startsWith(l.nom) ? titre.slice(l.nom.length).replace(/^\s*[:–-]\s*/, "") : titre
-  return court ? court[0].toUpperCase() + court.slice(1) : titre
-}
-
 const ligneTrafic = (l) => `
-  <details data-id="${h(l.id)}"><summary>${pastille("trafic", l.incidents[0].bloquant ? "trafic" : "travaux")}<div><b>${h(l.nom)}</b><span class="gris">${h(titreCourt(l))}</span></div>
+  <details data-id="${h(l.id)}"><summary>${pastille("trafic", l.incidents[0].bloquant ? "trafic" : "travaux")}<div><b>${h(l.nom)}</b><span class="gris">${h(sansHtml(l.incidents[0].titre))}</span></div>
     <span class="badge ${l.incidents[0].bloquant ? "rouge" : "orange"}">${l.incidents[0].bloquant ? "Interrompu" : "Perturbé"}</span></summary>
-    ${l.incidents.map((i) => `<p class="gris">${h(sansHtml(i.message || i.titre))}</p>`).join("")}</details>`
+    ${l.incidents.map((i) => `<p><b>${h(sansHtml(i.titre))}</b><br><span class="gris">${h(sansHtml(i.message))}</span></p>`).join("")}</details>`
 
 function pageCarburant() {
   const stations = etat.position ? classerStations(etat.stations || [], reglages.coutParKm) : etat.stations || []
@@ -324,7 +317,7 @@ async function chargerTrafic() {
 /** Signale les incidents apparus depuis la dernière lecture, avec le nom des lignes. */
 function annoncerNouveautes() {
   const connus = lire("incidents", null)
-  const actuels = incidentsReels().flatMap((l) => l.incidents.filter((i) => !i.travaux).map((i) => ({ cle: `${l.id}|${i.id}`, nom: l.nom })))
+  const actuels = incidentsReels().flatMap((l) => l.incidents.filter((i) => !i.prevu).map((i) => ({ cle: `${l.id}|${i.id}`, nom: l.nom })))
   garder("incidents", actuels.map((i) => i.cle))
   if (!connus) return
   const noms = [...new Set(actuels.filter((i) => !connus.includes(i.cle)).map((i) => i.nom))]
