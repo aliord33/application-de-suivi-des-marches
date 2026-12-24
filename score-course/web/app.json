@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Score Course",
+    "slug": "score-course",
+    "owner": "aliord",
+    "version": "1.0.0",
+    "platforms": [
+      "web"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "5b21dd7e-898e-438c-97f0-e329e5123564"
+      }
+    }
+  }
+}

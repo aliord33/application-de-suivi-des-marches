@@ -47,3 +47,6 @@ Sans Mac, GitHub Actions (`.github/workflows/score-course.yml`) lance les tests,
 | `ScoreCore/` | analyse, calcul, lecture de l'écran, bannière, stockage, et leurs tests |
 | `Broadcast/` | extension qui reçoit l'image de l'écran |
 | `App/` | interface SwiftUI |
+
+## Appli web
+Affluence, événements, trafic, carburant et calcul : voir [`web/`](web/README.md).

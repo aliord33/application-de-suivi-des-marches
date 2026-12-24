@@ -1,0 +1,10 @@
+{
+  "name": "score-course-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-site": "cp ../raccourci/ScoreCourse.js public/ScoreCourse.js",
+    "test": "node --test donnees.test.js",
+    "deploy": "npm run prepare-site && npx eas-cli deploy --prod --export-dir public --non-interactive"
+  }
+}

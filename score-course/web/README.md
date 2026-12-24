@@ -1,0 +1,16 @@
+# Score Course, appli web
+
+https://score-course.expo.app — sur iPhone : Safari › Partager › « Sur l'écran d'accueil ».
+
+Pages : affluence estimée, agenda des grandes salles, trafic par ligne, carburant, calcul d'une course. Aucun serveur : le téléphone interroge directement les sources publiques. Réglages et jeton restent dans le navigateur.
+
+| Donnée | Source | Limite |
+|---|---|---|
+| Concerts, spectacles, salons, basket | OpenAgenda via public.opendatasoft.com | Villepinte et Paris La Défense Arena n'y figuraient pas le 24/12/2026 |
+| Ligue 1 à domicile (PSG, Paris FC) | openfootball | heure souvent absente loin du match ; ni coupes ni rugby |
+| Carburant | data.economie.gouv.fr | prix déclarés, écartés après 7 jours |
+| RER, trains, métros, trams | PRIM, Île-de-France Mobilités | jeton gratuit personnel |
+
+**Estimations** : le niveau habituel par heure, les capacités des salles et les heures de sortie (`public/donnees.js`) sont des hypothèses, pas des mesures.
+
+Test : `npm test`. Mise en ligne : `npm run deploy` (compte Expo `aliord`). Le calcul est celui de `../raccourci/ScoreCourse.js`, copié au déploiement.

@@ -11,6 +11,8 @@ Appli iPhone (Swift, SwiftUI, iOS 16+) d'un chauffeur Uber en région parisienne
 - L'utilisateur n'a qu'un iPhone : ni ordinateur ni compte Apple Developer. L'appli attend donc un compte payant (TestFlight).
 - En attendant, version gratuite dans `raccourci/` : double tap au dos, Raccourcis + Scriptable. Mêmes règles que `ScoreCore`, à garder identiques : `cas.json` est commun aux deux. Test : `node --test raccourci/ScoreCourse.test.js`.
 
+- `web/` : appli web installable (affluence, agenda, trafic, carburant, calcul), voir `web/README.md`. Demander l'accord de l'utilisateur avant d'ajouter ou de changer une page.
+
 ## Travailler
 - `ScoreCore/` logique et tests, `Broadcast/` extension, `App/` interface, `project.yml` pour XcodeGen.
 - Pas de Swift dans le conteneur Linux : pousser lance `.github/workflows/score-course.yml` (15 à 20 min, Mac Intel). Regrouper les changements en un seul envoi.

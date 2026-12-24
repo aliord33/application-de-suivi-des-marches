@@ -24,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node --test score-course/raccourci/ScoreCourse.test.js
+      - run: npm test --prefix score-course/web
 
   ios:
     runs-on: macos-15-intel # les Mac arm64 de GitHub sont souvent saturés
