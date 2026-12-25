@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-25T13:05:49+00:00",
- "ouverture": "New York",
+ "maj": "2026-12-25T14:36:00+00:00",
+ "ouverture": "Wall Street",
  "items": [
   {
    "t": "Le Bitcoin bondit au-dessus de 50 000 dollars dans un rallye de Noël",
@@ -17,11 +17,11 @@
    "a": "Nvidia"
   },
   {
-   "t": "Alibaba recule de 0,12 % après un possible accord de 22 milliards de dollars dans les puces",
-   "s": "Jurnal Arta",
+   "t": "La première banque de Russie ouvre le trading de bitcoin et d'ether à tous ses clients",
+   "s": "CoinDesk",
    "d": "2026-12-25",
-   "u": "https://journalarta.com/en/2026/12/25/alibaba-slips-0-12-after-chip-deal-report-lifts-hong-kong-shares",
-   "a": "Alibaba"
+   "u": "https://www.coindesk.com/ru/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients",
+   "a": "Bitcoin"
   },
   {
    "t": "L'or et l'argent progressent : le dollar recule et les actions montent en séance de veille de Noël",
@@ -45,13 +45,6 @@
    "a": "Or"
   },
   {
-   "t": "Prévision argent : le XAG/USD se maintient autour de 42 dollars malgré la pression des hausses de taux de la Fed",
-   "s": "FXStreet",
-   "d": "2026-12-24",
-   "u": "https://www.fxstreet.com/news/silver-price-forecast-xag-usd-hovers-around-4200-despite-facing-fed-rate-hike-pressure-202612240203",
-   "a": "Argent"
-  },
-  {
    "t": "Wall Street : deuxième semaine de hausse d'affilée pour le Dow et le S&P 500, l'optimisme sur la tech nourrit le rallye de Noël",
    "s": "Yahoo Finance",
    "d": "2026-12-24",
@@ -59,18 +52,25 @@
    "a": "Macro"
   },
   {
-   "t": "L'action Anthropic atteint un record, sa valorisation de 2 000 milliards de dollars en question",
-   "s": "The Motley Fool",
-   "d": "2026-12-24",
-   "u": "https://fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus",
-   "a": "Anthropic"
-  },
-  {
    "t": "Nvidia monte : SpaceX prévoirait 250 milliards de dollars d'achats de puces IA",
    "s": "The Motley Fool",
    "d": "2026-12-24",
    "u": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/",
    "a": "Nvidia"
+  },
+  {
+   "t": "L'action Anthropic atteint un record, sa valorisation de 2 000 milliards de dollars en question",
+   "s": "The Motley Fool",
+   "d": "2026-12-24",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/",
+   "a": "Anthropic"
+  },
+  {
+   "t": "TotalEnergies également touché par un incident informatique",
+   "s": "La Libre",
+   "d": "2026-12-24",
+   "u": "https://lalibre.be/dernieres-depeches/2026/12/24/totalenergies-egalement-touche-par-un-incident-informatique-UA7H3DHAH5BUXEMZ6NLH4NR5QY",
+   "a": "TotalEnergies"
   },
   {
    "t": "Les rendements des Treasuries évoluent peu, les investisseurs jaugeant l'inflation et l'état de l'économie",
