@@ -1,7 +1,21 @@
 {
- "maj": "2026-12-25T00:10:12+00:00",
- "ouverture": "Tokyo",
+ "maj": "2026-12-25T08:04:49+00:00",
+ "ouverture": "Londres",
  "items": [
+  {
+   "t": "Alibaba recule de 0,12 % après un possible accord de 22 milliards de dollars dans les puces",
+   "s": "Jurnal Arta",
+   "d": "2026-12-25",
+   "u": "https://journalarta.com/en/2026/12/25/alibaba-slips-0-12-after-chip-deal-report-lifts-hong-kong-shares",
+   "a": "Alibaba"
+  },
+  {
+   "t": "TSMC creuse l'écart dans la fonderie, l'essor de l'IA profitant aussi à ses rivaux",
+   "s": "Digitimes",
+   "d": "2026-12-25",
+   "u": "https://digitimes.com/news/a20261224VL227/revenue-tsmc-taiwan-market-2026.html",
+   "a": "TSMC"
+  },
   {
    "t": "Crypto : Bitcoin, Ethereum et Solana progressent, l'optimisme des fêtes à Wall Street gagnant les cryptos",
    "s": "The Motley Fool (via Yahoo Finance)",
@@ -14,13 +28,6 @@
    "s": "Kitco",
    "d": "2026-12-24",
    "u": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts",
-   "a": "Argent"
-  },
-  {
-   "t": "L'or et l'argent progressent, entre repli du dollar et hausse des actions la veille de Noël",
-   "s": "Kitco",
-   "d": "2026-12-24",
-   "u": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading",
    "a": "Argent"
   },
   {
@@ -38,11 +45,11 @@
    "a": "Argent"
   },
   {
-   "t": "Les rendements des Treasuries évoluent peu, les investisseurs jaugeant l'inflation et l'état de l'économie",
-   "s": "CNBC",
+   "t": "Wall Street finit en hausse la veille de Noël, portée par l'optimisme commercial et les mégacapitalisations",
+   "s": "The Spokesman-Review",
    "d": "2026-12-24",
-   "u": "https://cnbc.com/2026/12/24/us-treasury-yields-holiday-week.html",
-   "a": "Taux"
+   "u": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/",
+   "a": "Macro"
   },
   {
    "t": "L'action Anthropic atteint un record, sa valorisation de 2 000 milliards de dollars en question",
@@ -59,11 +66,11 @@
    "a": "Nvidia"
   },
   {
-   "t": "Cathie Wood achète pour 9 millions de dollars d'actions TSMC avant un mois de décembre important",
-   "s": "GuruFocus",
+   "t": "Les rendements des Treasuries évoluent peu, les investisseurs jaugeant l'inflation et l'état de l'économie",
+   "s": "CNBC",
    "d": "2026-12-24",
-   "u": "https://www.gurufocus.com/news/9270760/cathie-wood-buys-9-million-of-tsmc-stock-ahead-of-a-big-december",
-   "a": "TSMC"
+   "u": "https://cnbc.com/2026/12/24/us-treasury-yields-holiday-week.html",
+   "a": "Taux"
   },
   {
    "t": "Le rendement du Treasury américain à 10 ans se maintient près de 5 %",
@@ -73,18 +80,11 @@
    "a": "Taux"
   },
   {
-   "t": "États-Unis et Chine prolongent leur trêve commerciale de six mois, Trump étudiant un texte sur l'export de puces IA",
-   "s": "CNBC",
-   "d": "2026-12-23",
-   "u": "https://cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
+   "t": "La croissance américaine ralentirait à 0,8 % au 4e trimestre, selon les estimations de la Fed d'Atlanta",
+   "s": "FXStreet",
+   "d": "2026-12-24",
+   "u": "https://fxstreet.com/analysis/us-q4-growth-slows-to-08-on-atlanta-fed-estimates-202612241049",
    "a": "Macro"
-  },
-  {
-   "t": "Les rendements de la zone euro divergent ; les actions européennes résistent aux doutes sur l'IA, le pétrole recule",
-   "s": "CTV News",
-   "d": "2026-12-23",
-   "u": "https://www.ctvnews.ca/business/article/euro-zone-yields-diverge-as-european-equities-weather-ai-doubts-oil-price-falls/",
-   "a": "Taux"
   }
  ]
 }
