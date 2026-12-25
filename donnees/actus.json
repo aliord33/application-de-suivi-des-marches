@@ -1,41 +1,69 @@
 {
- "maj": "2026-12-24T14:36:01+00:00",
- "ouverture": "Wall Street",
+ "maj": "2026-12-25T00:10:12+00:00",
+ "ouverture": "Tokyo",
  "items": [
   {
-   "t": "Les actions montent, les investisseurs misant sur un rallye du Père Noël lors d'une séance écourtée",
-   "s": "CNBC",
-   "d": "2026-12-24",
-   "u": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html",
-   "a": "Macro"
+   "t": "Crypto : Bitcoin, Ethereum et Solana progressent, l'optimisme des fêtes à Wall Street gagnant les cryptos",
+   "s": "The Motley Fool (via Yahoo Finance)",
+   "d": "2026-12-24T22:41:22+00:00",
+   "u": "https://finance.yahoo.com/markets/crypto/articles/crypto-market-today-dec-24-224122172.html",
+   "a": "Bitcoin"
   },
   {
-   "t": "CAC 40 : une sixième séance dans le vert avant Noël",
-   "s": "Boursorama",
-   "d": "2026-12-24T14:13:00+01:00",
-   "u": "https://www.boursorama.com/bourse/actualites/cac-40-une-sixieme-seance-dans-le-vert-avant-noel-9ac5f51b205335b3aa11b96a54c59b27",
-   "a": "France"
-  },
-  {
-   "t": "L'or gagne du terrain au-dessus de 3 600 $, mais les perspectives restrictives de la Fed restent un frein",
-   "s": "FXStreet",
+   "t": "L'or et l'argent accentuent leurs gains : le dollar recule et la trêve commerciale États-Unis-Chine porte les marchés le 24 décembre",
+   "s": "Kitco",
    "d": "2026-12-24",
-   "u": "https://www.fxstreet.com/news/gold-gains-ground-above-3-600-but-hawkish-fed-outlook-remains-a-headwind-202612241106",
-   "a": "Or"
-  },
-  {
-   "t": "Cours de l'argent aujourd'hui : hausse le 24 décembre",
-   "s": "FXStreet",
-   "d": "2026-12-24",
-   "u": "https://www.fxstreet.com/news/silver-price-today-silver-rises-according-to-fxstreet-data-202612240930",
+   "u": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts",
    "a": "Argent"
   },
   {
-   "t": "Bitcoin, Ethereum et Solana face à des résistances clés avant l'expiration des options de Noël",
-   "s": "Coinalert News",
+   "t": "L'or et l'argent progressent, entre repli du dollar et hausse des actions la veille de Noël",
+   "s": "Kitco",
    "d": "2026-12-24",
-   "u": "https://coinalertnews.com/news/2026/12/24/bitcoin-ethereum-solana-options-expiry",
-   "a": "Bitcoin"
+   "u": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading",
+   "a": "Argent"
+  },
+  {
+   "t": "L'or attend les minutes de la Fed et les inscriptions au chômage pour trouver une direction, dans une semaine écourtée",
+   "s": "Kitco",
+   "d": "2026-12-24",
+   "u": "https://www.kitco.com/news/article/2026-12-24/gold-looks-fed-minutes-jobless-claims-direction-holiday-shortened-week",
+   "a": "Or"
+  },
+  {
+   "t": "L'or monte la veille de Noël mais reste 19 % sous son niveau d'il y a un an ; l'argent perd 40 %",
+   "s": "The Company Chronicle",
+   "d": "2026-12-24",
+   "u": "https://thecompanychronicle.com/story/gold-silver-rise-christmas-eve-down-from-year-ago-december-24-2026",
+   "a": "Argent"
+  },
+  {
+   "t": "Les rendements des Treasuries évoluent peu, les investisseurs jaugeant l'inflation et l'état de l'économie",
+   "s": "CNBC",
+   "d": "2026-12-24",
+   "u": "https://cnbc.com/2026/12/24/us-treasury-yields-holiday-week.html",
+   "a": "Taux"
+  },
+  {
+   "t": "L'action Anthropic atteint un record, sa valorisation de 2 000 milliards de dollars en question",
+   "s": "The Motley Fool",
+   "d": "2026-12-24",
+   "u": "https://fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus",
+   "a": "Anthropic"
+  },
+  {
+   "t": "Nvidia monte : SpaceX prévoirait 250 milliards de dollars d'achats de puces IA",
+   "s": "The Motley Fool",
+   "d": "2026-12-24",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/",
+   "a": "Nvidia"
+  },
+  {
+   "t": "Cathie Wood achète pour 9 millions de dollars d'actions TSMC avant un mois de décembre important",
+   "s": "GuruFocus",
+   "d": "2026-12-24",
+   "u": "https://www.gurufocus.com/news/9270760/cathie-wood-buys-9-million-of-tsmc-stock-ahead-of-a-big-december",
+   "a": "TSMC"
   },
   {
    "t": "Le rendement du Treasury américain à 10 ans se maintient près de 5 %",
@@ -45,39 +73,11 @@
    "a": "Taux"
   },
   {
-   "t": "Wall Street aborde une séance de Noël de 3 h 30, entre détente commerciale États-Unis-Chine et coûts d'emprunt élevés",
-   "s": "TipRanks",
-   "d": "2026-12-24",
-   "u": "https://www.tipranks.com/news/wall-street-enters-3-5-hour-christmas-eve-session-caught-between-easing-u-s-china-trade-tensions-and-high-borrowing-costs",
-   "a": "Taux"
-  },
-  {
-   "t": "Les actions asiatiques progressent avec la prolongation de la trêve commerciale États-Unis-Chine et la hausse de Wall Street",
-   "s": "WTOP",
-   "d": "2026-12-24",
-   "u": "https://wtop.com/world/2026/12/asian-shares-advance-on-us-china-trade-truce-extension-and-a-rally-by-us-stocks/",
-   "a": "TSMC"
-  },
-  {
    "t": "États-Unis et Chine prolongent leur trêve commerciale de six mois, Trump étudiant un texte sur l'export de puces IA",
    "s": "CNBC",
    "d": "2026-12-23",
    "u": "https://cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
-   "a": "Nvidia"
-  },
-  {
-   "t": "Pourquoi l'action Anthropic a bondi aujourd'hui",
-   "s": "The Motley Fool",
-   "d": "2026-12-23",
-   "u": "https://www.fool.com/investing/2026/12/23/why-anthropic-stock-surged-today/",
-   "a": "Anthropic"
-  },
-  {
-   "t": "L'or recule sous 3 600 $, l'inflation PCE américaine laissant intactes les attentes de hausse des taux de la Fed",
-   "s": "FXStreet",
-   "d": "2026-12-23",
-   "u": "https://www.fxstreet.com/news/gold-consolidates-near-3-600-ahead-of-us-pce-inflation-data-202612231039",
-   "a": "Or"
+   "a": "Macro"
   },
   {
    "t": "Les rendements de la zone euro divergent ; les actions européennes résistent aux doutes sur l'IA, le pétrole recule",
