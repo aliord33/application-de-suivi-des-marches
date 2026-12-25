@@ -1,7 +1,21 @@
 {
- "maj": "2026-12-25T08:04:49+00:00",
- "ouverture": "Londres",
+ "maj": "2026-12-25T13:05:49+00:00",
+ "ouverture": "New York",
  "items": [
+  {
+   "t": "Le Bitcoin bondit au-dessus de 50 000 dollars dans un rallye de Noël",
+   "s": "CoinDesk",
+   "d": "2026-12-25",
+   "u": "https://www.coindesk.com/markets/2026/12/25/bitcoin-climbs-toward-usd50-000-as-oil-slides-and-tech-stocks-bounce",
+   "a": "Bitcoin"
+  },
+  {
+   "t": "Trump s'apprête à signer la loi limitant les puces IA vers la Chine : ce que l'on sait",
+   "s": "Al Jazeera",
+   "d": "2026-12-25",
+   "u": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know",
+   "a": "Nvidia"
+  },
   {
    "t": "Alibaba recule de 0,12 % après un possible accord de 22 milliards de dollars dans les puces",
    "s": "Jurnal Arta",
@@ -10,18 +24,11 @@
    "a": "Alibaba"
   },
   {
-   "t": "TSMC creuse l'écart dans la fonderie, l'essor de l'IA profitant aussi à ses rivaux",
-   "s": "Digitimes",
-   "d": "2026-12-25",
-   "u": "https://digitimes.com/news/a20261224VL227/revenue-tsmc-taiwan-market-2026.html",
-   "a": "TSMC"
-  },
-  {
-   "t": "Crypto : Bitcoin, Ethereum et Solana progressent, l'optimisme des fêtes à Wall Street gagnant les cryptos",
-   "s": "The Motley Fool (via Yahoo Finance)",
-   "d": "2026-12-24T22:41:22+00:00",
-   "u": "https://finance.yahoo.com/markets/crypto/articles/crypto-market-today-dec-24-224122172.html",
-   "a": "Bitcoin"
+   "t": "L'or et l'argent progressent : le dollar recule et les actions montent en séance de veille de Noël",
+   "s": "Kitco",
+   "d": "2026-12-24",
+   "u": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading",
+   "a": "Argent"
   },
   {
    "t": "L'or et l'argent accentuent leurs gains : le dollar recule et la trêve commerciale États-Unis-Chine porte les marchés le 24 décembre",
@@ -38,17 +45,17 @@
    "a": "Or"
   },
   {
-   "t": "L'or monte la veille de Noël mais reste 19 % sous son niveau d'il y a un an ; l'argent perd 40 %",
-   "s": "The Company Chronicle",
+   "t": "Prévision argent : le XAG/USD se maintient autour de 42 dollars malgré la pression des hausses de taux de la Fed",
+   "s": "FXStreet",
    "d": "2026-12-24",
-   "u": "https://thecompanychronicle.com/story/gold-silver-rise-christmas-eve-down-from-year-ago-december-24-2026",
+   "u": "https://www.fxstreet.com/news/silver-price-forecast-xag-usd-hovers-around-4200-despite-facing-fed-rate-hike-pressure-202612240203",
    "a": "Argent"
   },
   {
-   "t": "Wall Street finit en hausse la veille de Noël, portée par l'optimisme commercial et les mégacapitalisations",
-   "s": "The Spokesman-Review",
+   "t": "Wall Street : deuxième semaine de hausse d'affilée pour le Dow et le S&P 500, l'optimisme sur la tech nourrit le rallye de Noël",
+   "s": "Yahoo Finance",
    "d": "2026-12-24",
-   "u": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/",
+   "u": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-24-dow-sp-500-nasdaq-santa-claus-rally-121804405.html",
    "a": "Macro"
   },
   {
@@ -69,7 +76,7 @@
    "t": "Les rendements des Treasuries évoluent peu, les investisseurs jaugeant l'inflation et l'état de l'économie",
    "s": "CNBC",
    "d": "2026-12-24",
-   "u": "https://cnbc.com/2026/12/24/us-treasury-yields-holiday-week.html",
+   "u": "https://www.cnbc.com/2026/12/24/us-treasury-yields-holiday-week.html",
    "a": "Taux"
   },
   {
@@ -78,13 +85,6 @@
    "d": "2026-12-24",
    "u": "https://tradingeconomics.com/united-states/government-bond-yield/news/612332",
    "a": "Taux"
-  },
-  {
-   "t": "La croissance américaine ralentirait à 0,8 % au 4e trimestre, selon les estimations de la Fed d'Atlanta",
-   "s": "FXStreet",
-   "d": "2026-12-24",
-   "u": "https://fxstreet.com/analysis/us-q4-growth-slows-to-08-on-atlanta-fed-estimates-202612241049",
-   "a": "Macro"
   }
  ]
 }
