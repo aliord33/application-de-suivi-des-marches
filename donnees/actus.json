@@ -1,13 +1,13 @@
 {
- "maj": "2026-12-28T13:05:50+00:00",
- "ouverture": "New York",
+ "maj": "2026-12-28T14:37:00+00:00",
+ "ouverture": "Wall Street",
  "items": [
   {
-   "t": "Le Bitcoin passe sous 48 000 dollars après l'annonce par Trump d'une frappe américaine sur Cuba : jusqu'où peut-il descendre ?",
+   "t": "Avant l'ouverture : Nvidia et Micron reculent, USA Rare Earth bondit",
    "s": "Yahoo Finance",
-   "d": "2026-12-28T11:52:00Z",
-   "u": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-falls-below-48k-trump-115216072.html",
-   "a": "Bitcoin"
+   "d": "2026-12-28T12:57:00Z",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/premarket-movers-nvidia-micron-fall-125729311.html",
+   "a": "Nvidia"
   },
   {
    "t": "L'or se dirige vers une triste fin d'année 2026, entre perspectives restrictives de la Fed et dollar fort",
@@ -17,39 +17,32 @@
    "a": "Or"
   },
   {
-   "t": "Cours de l'argent aujourd'hui : en baisse le 28 décembre",
-   "s": "FXStreet",
-   "d": "2026-12-28T09:30:00Z",
-   "u": "https://www.fxstreet.com/news/silver-price-today-silver-falls-according-to-fxstreet-data-202612280930",
-   "a": "Argent"
+   "t": "Wall Street attendue en baisse à l'ouverture : la loi sur les puces d'IA visant la Chine et les frappes sur Cuba inquiètent les investisseurs",
+   "s": "Kitco (fil Reuters)",
+   "d": "2026-12-28",
+   "u": "https://www.kitco.com/news/off-the-wire/2026-12-28/wall-st-set-lower-open-china-ai-chip-bill-cuba-strikes-rattle",
+   "a": "Wall Street, Nvidia"
   },
   {
-   "t": "Le CAC 40 à l'assaut des 8 400 points, Trump ne connaît pas la trêve",
-   "s": "Boursorama",
-   "d": "2026-12-28T10:30:00+01:00",
-   "u": "https://www.boursorama.com/bourse/actualites/le-cac-40-a-l-assaut-des-8-400-points-trump-ne-connait-pas-la-treve-dd2fe91ca378de85a3bf52e89689ba07",
-   "a": "CAC 40"
-  },
-  {
-   "t": "Point du matin : les rendements des Treasuries américains ont reculé",
-   "s": "FXStreet",
-   "d": "2026-12-28T04:37:00Z",
-   "u": "https://www.fxstreet.com/analysis/morning-briefing-the-us-treasury-yields-have-dipped-202612280437",
-   "a": "Taux"
-  },
-  {
-   "t": "Les Bourses asiatiques plongent, Trump va laisser la loi américaine sur les puces entrer en vigueur",
-   "s": "Yahoo Finance",
-   "d": "2026-12-28T02:45:00Z",
-   "u": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-sink-trump-allow-024553679.html",
-   "a": "TSMC, Nvidia"
-  },
-  {
-   "t": "L'argent plonge vers 42 dollars après les frappes américaines sur Cuba ; la vigueur du dollar assombrit les prévisions sur le XAG/USD",
+   "t": "L'attaque américaine sur Cuba accroît l'incertitude des marchés, l'argent glisse vers 40 dollars",
    "s": "FX Leaders",
    "d": "2026-12-28",
-   "u": "https://www.fxleaders.com/news/2026/12/28/silver-sinks-near-42-after-u-s-strikes-on-cuba-dollar-strength-clouds-xag-usd-forecast/",
+   "u": "https://www.fxleaders.com/news/2026/12/28/us-attack-on-cuba-raises-market-uncertainty-silver-price-slips-toward-40/",
    "a": "Argent"
+  },
+  {
+   "t": "Pourquoi l'or a-t-il perdu environ 1 % vers 3 600 malgré la frappe sur Cuba, et pourquoi l'argent cède-t-il 2 % ?",
+   "s": "Kalkine",
+   "d": "2026-12-28",
+   "u": "https://kalkine.com/news/commodities/why-did-gold-fall-about-1-to-near-3600-despite-the-cuba-strike-and-why-is-silver-down-2",
+   "a": "Argent, Or"
+  },
+  {
+   "t": "Les rendements des Treasuries se maintiennent au-dessus de 5 %, le dollar recherché après les restrictions sur les puces et les frappes sur Cuba",
+   "s": "Daily News",
+   "d": "2026-12-28",
+   "u": "https://dailynews.us/treasury-yields-hold-above-5-as-dollar-draws-demand-from-chip-curbs-cuba-strikes-dn/",
+   "a": "Taux"
   },
   {
    "t": "Les taux de la zone euro restent stables, tous les regards sur les retombées des frappes américaines sur Cuba",
@@ -59,11 +52,25 @@
    "a": "Taux"
   },
   {
-   "t": "Pourquoi l'action Nvidia baisse-t-elle lundi ?",
-   "s": "Benzinga",
+   "t": "Le bruit des bombes, le silence des marchés",
+   "s": "Bourse Direct (Zonebourse)",
    "d": "2026-12-28",
-   "u": "https://benzinga.com/markets/tech/26/12/64445048/why-is-nvidia-stock-falling-monday-2",
-   "a": "Nvidia"
+   "u": "https://boursedirect.fr/fr/actualites/categorie/analyse-de-la-tendance-des-marches/le-bruit-des-bombes-le-silence-des-marches-zone-bourse-8a3645cde6589ebca2b22b4937f02abe75500abc",
+   "a": "Taux, OAT"
+  },
+  {
+   "t": "Cours du Bitcoin : le BTC tombe à 48 000 dollars, entre frappes américaines sur Cuba et transfert de 1,66 milliard de dollars par Mt. Gox",
+   "s": "BBN Times",
+   "d": "2026-12-28",
+   "u": "https://www.bbntimes.com/financial/bitcoin-price-today-btc-falls-to-48-000-as-us-strikes-cuba-and-mt-gox-moves-1-66-billion",
+   "a": "Bitcoin"
+  },
+  {
+   "t": "L'action Anthropic a bondi après son entrée au Nasdaq 100 : pourquoi elle pourrait chuter en 2027",
+   "s": "Invezz",
+   "d": "2026-12-28",
+   "u": "https://invezz.com/news/2026/12/28/anthropic-stock-has-jumped-after-its-nasdaq-100-entry-why-it-may-crash-in-2027/",
+   "a": "Anthropic"
   },
   {
    "t": "L'action Tesla cède 2,05 % avant l'ouverture, le niveau des 400 dollars tient",
@@ -78,13 +85,6 @@
    "d": "2026-12-28",
    "u": "https://kalkine.com/news/technology/why-is-alphabet-nasdaqgoogl-down-16-as-big-tech-dips-pre-market",
    "a": "Google (Alphabet)"
-  },
-  {
-   "t": "Que réserve la semaine d'après Noël, avec 183 milliards de dollars d'adjudications de Treasuries et les minutes de la Fed ?",
-   "s": "Kalkine",
-   "d": null,
-   "u": "https://kalkine.com/news/general-news/what-does-the-week-ahead-hold-after-christmas-with-usd-183-billion-of-treasury-auctions-and-fed-minutes",
-   "a": "Taux"
   }
  ]
 }
