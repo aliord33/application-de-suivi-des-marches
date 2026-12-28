@@ -1,20 +1,34 @@
 {
- "maj": "2026-12-28T08:05:00+00:00",
- "ouverture": "Londres",
+ "maj": "2026-12-28T13:05:50+00:00",
+ "ouverture": "New York",
  "items": [
   {
-   "t": "USD/JPY : la hausse se poursuit vers 162,50, le yen sous-performe",
-   "s": "FXStreet",
-   "d": "2026-12-28T06:50:00Z",
-   "u": "https://www.fxstreet.com/news/usd-jpy-price-forecast-rally-extends-to-near-16250-as-yen-underperforms-202612280650",
-   "a": "Dollar"
+   "t": "Le Bitcoin passe sous 48 000 dollars après l'annonce par Trump d'une frappe américaine sur Cuba : jusqu'où peut-il descendre ?",
+   "s": "Yahoo Finance",
+   "d": "2026-12-28T11:52:00Z",
+   "u": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-falls-below-48k-trump-115216072.html",
+   "a": "Bitcoin"
   },
   {
-   "t": "Le Bitcoin glisse sous 48 500 dollars, les restrictions sur les puces vers la Chine pèsent sur l'appétit pour le risque",
-   "s": "Investing.com via Yahoo Finance",
-   "d": "2026-12-28T06:30:00Z",
-   "u": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-slips-below-48-500-063059664.html",
-   "a": "Bitcoin"
+   "t": "L'or se dirige vers une triste fin d'année 2026, entre perspectives restrictives de la Fed et dollar fort",
+   "s": "FXStreet",
+   "d": "2026-12-28T11:06:00Z",
+   "u": "https://www.fxstreet.com/news/gold-heads-for-a-dismal-end-to-2026-amid-hawkish-fed-outlook-strong-us-dollar-202612281106",
+   "a": "Or"
+  },
+  {
+   "t": "Cours de l'argent aujourd'hui : en baisse le 28 décembre",
+   "s": "FXStreet",
+   "d": "2026-12-28T09:30:00Z",
+   "u": "https://www.fxstreet.com/news/silver-price-today-silver-falls-according-to-fxstreet-data-202612280930",
+   "a": "Argent"
+  },
+  {
+   "t": "Le CAC 40 à l'assaut des 8 400 points, Trump ne connaît pas la trêve",
+   "s": "Boursorama",
+   "d": "2026-12-28T10:30:00+01:00",
+   "u": "https://www.boursorama.com/bourse/actualites/le-cac-40-a-l-assaut-des-8-400-points-trump-ne-connait-pas-la-treve-dd2fe91ca378de85a3bf52e89689ba07",
+   "a": "CAC 40"
   },
   {
    "t": "Point du matin : les rendements des Treasuries américains ont reculé",
@@ -24,20 +38,6 @@
    "a": "Taux"
   },
   {
-   "t": "L'argent (XAG/USD) chute vers 41,70 dollars sur fond de perspectives restrictives de la Fed pour début 2027",
-   "s": "FXStreet",
-   "d": "2026-12-28T04:06:00Z",
-   "u": "https://www.fxstreet.com/news/silver-price-forecast-xag-usd-tumbles-to-near-4170-amid-hawkish-fed-prospects-for-early-2027-202612280406",
-   "a": "Argent"
-  },
-  {
-   "t": "L'or (XAU/USD) entame les échanges de fin d'année sur une note baissière",
-   "s": "FXStreet",
-   "d": "2026-12-28T03:04:00Z",
-   "u": "https://www.fxstreet.com/news/gold-price-forecast-xau-usd-begins-year-end-trading-on-a-bearish-note-202612280304",
-   "a": "Or"
-  },
-  {
    "t": "Les Bourses asiatiques plongent, Trump va laisser la loi américaine sur les puces entrer en vigueur",
    "s": "Yahoo Finance",
    "d": "2026-12-28T02:45:00Z",
@@ -45,39 +45,39 @@
    "a": "TSMC, Nvidia"
   },
   {
-   "t": "Trump juge la loi sur les puces visant la Chine « mauvaise et dangereuse » mais la laissera passer",
-   "s": "Yahoo Finance",
-   "d": "2026-12-28T01:52:00Z",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/trump-says-china-chip-bill-015220510.html",
-   "a": "Nvidia"
+   "t": "L'argent plonge vers 42 dollars après les frappes américaines sur Cuba ; la vigueur du dollar assombrit les prévisions sur le XAG/USD",
+   "s": "FX Leaders",
+   "d": "2026-12-28",
+   "u": "https://www.fxleaders.com/news/2026/12/28/silver-sinks-near-42-after-u-s-strikes-on-cuba-dollar-strength-clouds-xag-usd-forecast/",
+   "a": "Argent"
   },
   {
-   "t": "Trois dernières séances de 2026 : regards tournés vers les rendements américains et les restrictions sur les puces",
-   "s": "Seoul Economic Daily",
+   "t": "Les taux de la zone euro restent stables, tous les regards sur les retombées des frappes américaines sur Cuba",
+   "s": "CP24",
    "d": "2026-12-28",
-   "u": "https://en.sedaily.com/market/2026/12/28/final-three-sessions-of-2026-eyes-on-us-yields-chip-curbs",
+   "u": "https://www.cp24.com/news/money/2026/12/28/euro-zone-yields-hold-steady-all-eyes-on-fallout-from-us-strikes-on-cuba/",
    "a": "Taux"
   },
   {
-   "t": "Les ETF Bitcoin rebondissent de 282 millions de dollars la veille de Noël, le fonds Zcash prend la couronne",
-   "s": "The Block",
-   "d": "2026-12-27",
-   "u": "https://www.theblock.co/news/markets/2026-12-27-bitcoin-etfs-see-282-million-christmas-eve-rebound-while-zcashs-fund-takes-the-crown-457874",
-   "a": "Bitcoin"
+   "t": "Pourquoi l'action Nvidia baisse-t-elle lundi ?",
+   "s": "Benzinga",
+   "d": "2026-12-28",
+   "u": "https://benzinga.com/markets/tech/26/12/64445048/why-is-nvidia-stock-falling-monday-2",
+   "a": "Nvidia"
   },
   {
-   "t": "BYD va augmenter sa participation dans Horizon Robotics et renforcer ses liens dans la conduite intelligente et l'IA incarnée",
-   "s": "CnEVPost",
-   "d": "2026-12-27",
-   "u": "https://cnevpost.com/2026/12/27/byd-increase-stake-horizon-robotics-deepening-smart-driving-ties",
-   "a": "BYD"
+   "t": "L'action Tesla cède 2,05 % avant l'ouverture, le niveau des 400 dollars tient",
+   "s": "PrimeXBT",
+   "d": "2026-12-28",
+   "u": "https://primexbt.com/news/tesla-stock-slips-2-05-in-premarket-as-400-level-holds/",
+   "a": "Tesla"
   },
   {
-   "t": "Le prochain grand catalyseur de Novo Nordisk arrive en janvier (indice : c'est un médicament contre l'obésité)",
-   "s": "The Motley Fool",
-   "d": "2026-12-27",
-   "u": "https://www.fool.com/investing/2026/12/27/novo-nordisk-s-next-big-catalyst-arrives-in-january-hint-it-s-a-weight-loss-drug/",
-   "a": "Novo Nordisk"
+   "t": "Pourquoi Alphabet recule-t-il de 1,6 % alors que les géants de la tech fléchissent avant l'ouverture ?",
+   "s": "Kalkine",
+   "d": "2026-12-28",
+   "u": "https://kalkine.com/news/technology/why-is-alphabet-nasdaqgoogl-down-16-as-big-tech-dips-pre-market",
+   "a": "Google (Alphabet)"
   },
   {
    "t": "Que réserve la semaine d'après Noël, avec 183 milliards de dollars d'adjudications de Treasuries et les minutes de la Fed ?",
