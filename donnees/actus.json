@@ -1,20 +1,62 @@
 {
- "maj": "2026-12-28T00:14:00+00:00",
- "ouverture": "Tokyo",
+ "maj": "2026-12-28T08:05:00+00:00",
+ "ouverture": "Londres",
  "items": [
   {
-   "t": "BoJ : résumé des opinions de la réunion de politique monétaire des 17 et 18 décembre 2026",
-   "s": "Banque du Japon",
-   "d": "2026-12-28",
-   "u": "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
+   "t": "USD/JPY : la hausse se poursuit vers 162,50, le yen sous-performe",
+   "s": "FXStreet",
+   "d": "2026-12-28T06:50:00Z",
+   "u": "https://www.fxstreet.com/news/usd-jpy-price-forecast-rally-extends-to-near-16250-as-yen-underperforms-202612280650",
+   "a": "Dollar"
+  },
+  {
+   "t": "Le Bitcoin glisse sous 48 500 dollars, les restrictions sur les puces vers la Chine pèsent sur l'appétit pour le risque",
+   "s": "Investing.com via Yahoo Finance",
+   "d": "2026-12-28T06:30:00Z",
+   "u": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-slips-below-48-500-063059664.html",
+   "a": "Bitcoin"
+  },
+  {
+   "t": "Point du matin : les rendements des Treasuries américains ont reculé",
+   "s": "FXStreet",
+   "d": "2026-12-28T04:37:00Z",
+   "u": "https://www.fxstreet.com/analysis/morning-briefing-the-us-treasury-yields-have-dipped-202612280437",
    "a": "Taux"
   },
   {
-   "t": "Or et argent face à une semaine cruciale : minutes de la Fed, données américaines et échanges du Nouvel An en ligne de mire",
-   "s": "Asianet Newsable",
-   "d": "2026-12-27",
-   "u": "https://newsable.asianetnews.com/gallery/business/gold-silver-rate-december-27-outlook-gold-silver-price-to-remain-volatile-as-investors-track-fed-west-asia-2e547or",
+   "t": "L'argent (XAG/USD) chute vers 41,70 dollars sur fond de perspectives restrictives de la Fed pour début 2027",
+   "s": "FXStreet",
+   "d": "2026-12-28T04:06:00Z",
+   "u": "https://www.fxstreet.com/news/silver-price-forecast-xag-usd-tumbles-to-near-4170-amid-hawkish-fed-prospects-for-early-2027-202612280406",
    "a": "Argent"
+  },
+  {
+   "t": "L'or (XAU/USD) entame les échanges de fin d'année sur une note baissière",
+   "s": "FXStreet",
+   "d": "2026-12-28T03:04:00Z",
+   "u": "https://www.fxstreet.com/news/gold-price-forecast-xau-usd-begins-year-end-trading-on-a-bearish-note-202612280304",
+   "a": "Or"
+  },
+  {
+   "t": "Les Bourses asiatiques plongent, Trump va laisser la loi américaine sur les puces entrer en vigueur",
+   "s": "Yahoo Finance",
+   "d": "2026-12-28T02:45:00Z",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-sink-trump-allow-024553679.html",
+   "a": "TSMC, Nvidia"
+  },
+  {
+   "t": "Trump juge la loi sur les puces visant la Chine « mauvaise et dangereuse » mais la laissera passer",
+   "s": "Yahoo Finance",
+   "d": "2026-12-28T01:52:00Z",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/trump-says-china-chip-bill-015220510.html",
+   "a": "Nvidia"
+  },
+  {
+   "t": "Trois dernières séances de 2026 : regards tournés vers les rendements américains et les restrictions sur les puces",
+   "s": "Seoul Economic Daily",
+   "d": "2026-12-28",
+   "u": "https://en.sedaily.com/market/2026/12/28/final-three-sessions-of-2026-eyes-on-us-yields-chip-curbs",
+   "a": "Taux"
   },
   {
    "t": "Les ETF Bitcoin rebondissent de 282 millions de dollars la veille de Noël, le fonds Zcash prend la couronne",
@@ -24,13 +66,6 @@
    "a": "Bitcoin"
   },
   {
-   "t": "Près de 300 millions de dollars en BTC en 24 heures : une mystérieuse baleine du Bitcoin mise tout sur Ethereum",
-   "s": "U.Today",
-   "d": "2026-12-27",
-   "u": "https://u.today/almost-300-million-in-btc-in-24-hours-mysterious-bitcoin-whale-goes-all-in-on-ethereum-eth",
-   "a": "Ethereum"
-  },
-  {
    "t": "BYD va augmenter sa participation dans Horizon Robotics et renforcer ses liens dans la conduite intelligente et l'IA incarnée",
    "s": "CnEVPost",
    "d": "2026-12-27",
@@ -38,18 +73,11 @@
    "a": "BYD"
   },
   {
-   "t": "Les traders de Solana ont échangé 8,08 milliards de dollars en une semaine, le SOL peine toujours à tenir les 60 dollars",
-   "s": "Bitcoinist",
+   "t": "Le prochain grand catalyseur de Novo Nordisk arrive en janvier (indice : c'est un médicament contre l'obésité)",
+   "s": "The Motley Fool",
    "d": "2026-12-27",
-   "u": "https://bitcoinist.com/solana-price-dex-volume-60",
-   "a": "Solana"
-  },
-  {
-   "t": "Le cofondateur de Solana livre ses prédictions 2027 : pas de baisse de taux de la Fed et 1 000 milliards de dollars pour les stablecoins",
-   "s": "U.Today",
-   "d": "2026-12-27",
-   "u": "https://u.today/solana-co-founder-shares-2027-predictions-no-fed-rate-cuts-and-1-trillion-for-stablecoins",
-   "a": "Solana"
+   "u": "https://www.fool.com/investing/2026/12/27/novo-nordisk-s-next-big-catalyst-arrives-in-january-hint-it-s-a-weight-loss-drug/",
+   "a": "Novo Nordisk"
   },
   {
    "t": "Que réserve la semaine d'après Noël, avec 183 milliards de dollars d'adjudications de Treasuries et les minutes de la Fed ?",
@@ -57,20 +85,6 @@
    "d": null,
    "u": "https://kalkine.com/news/general-news/what-does-the-week-ahead-hold-after-christmas-with-usd-183-billion-of-treasury-auctions-and-fed-minutes",
    "a": "Taux"
-  },
-  {
-   "t": "Minutes du FOMC attendues cette semaine, le 10 ans américain se maintient au-dessus de 5 %",
-   "s": "Market Intel Labs",
-   "d": null,
-   "u": "https://marketintellabs.com/research/week-ahead-fomc-minutes-land-as-the-10-year-holds-above-5",
-   "a": "Taux"
-  },
-  {
-   "t": "Le pire mois de décembre de Taïwan en 26 ans pourrait annoncer des ennuis pour Nvidia",
-   "s": "Yahoo Finance",
-   "d": null,
-   "u": "https://finance.yahoo.com/markets/stocks/articles/taiwan-worst-december-26-years-003133516.html",
-   "a": "TSMC, Nvidia"
   }
  ]
 }
