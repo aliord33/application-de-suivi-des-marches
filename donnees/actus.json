@@ -1,90 +1,76 @@
 {
- "maj": "2026-12-25T14:36:00+00:00",
- "ouverture": "Wall Street",
+ "maj": "2026-12-28T00:14:00+00:00",
+ "ouverture": "Tokyo",
  "items": [
   {
-   "t": "Le Bitcoin bondit au-dessus de 50 000 dollars dans un rallye de Noël",
-   "s": "CoinDesk",
-   "d": "2026-12-25",
-   "u": "https://www.coindesk.com/markets/2026/12/25/bitcoin-climbs-toward-usd50-000-as-oil-slides-and-tech-stocks-bounce",
-   "a": "Bitcoin"
+   "t": "BoJ : résumé des opinions de la réunion de politique monétaire des 17 et 18 décembre 2026",
+   "s": "Banque du Japon",
+   "d": "2026-12-28",
+   "u": "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
+   "a": "Taux"
   },
   {
-   "t": "Trump s'apprête à signer la loi limitant les puces IA vers la Chine : ce que l'on sait",
-   "s": "Al Jazeera",
-   "d": "2026-12-25",
-   "u": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know",
-   "a": "Nvidia"
-  },
-  {
-   "t": "La première banque de Russie ouvre le trading de bitcoin et d'ether à tous ses clients",
-   "s": "CoinDesk",
-   "d": "2026-12-25",
-   "u": "https://www.coindesk.com/ru/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients",
-   "a": "Bitcoin"
-  },
-  {
-   "t": "L'or et l'argent progressent : le dollar recule et les actions montent en séance de veille de Noël",
-   "s": "Kitco",
-   "d": "2026-12-24",
-   "u": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading",
+   "t": "Or et argent face à une semaine cruciale : minutes de la Fed, données américaines et échanges du Nouvel An en ligne de mire",
+   "s": "Asianet Newsable",
+   "d": "2026-12-27",
+   "u": "https://newsable.asianetnews.com/gallery/business/gold-silver-rate-december-27-outlook-gold-silver-price-to-remain-volatile-as-investors-track-fed-west-asia-2e547or",
    "a": "Argent"
   },
   {
-   "t": "L'or et l'argent accentuent leurs gains : le dollar recule et la trêve commerciale États-Unis-Chine porte les marchés le 24 décembre",
-   "s": "Kitco",
-   "d": "2026-12-24",
-   "u": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts",
-   "a": "Argent"
+   "t": "Les ETF Bitcoin rebondissent de 282 millions de dollars la veille de Noël, le fonds Zcash prend la couronne",
+   "s": "The Block",
+   "d": "2026-12-27",
+   "u": "https://www.theblock.co/news/markets/2026-12-27-bitcoin-etfs-see-282-million-christmas-eve-rebound-while-zcashs-fund-takes-the-crown-457874",
+   "a": "Bitcoin"
   },
   {
-   "t": "L'or attend les minutes de la Fed et les inscriptions au chômage pour trouver une direction, dans une semaine écourtée",
-   "s": "Kitco",
-   "d": "2026-12-24",
-   "u": "https://www.kitco.com/news/article/2026-12-24/gold-looks-fed-minutes-jobless-claims-direction-holiday-shortened-week",
-   "a": "Or"
+   "t": "Près de 300 millions de dollars en BTC en 24 heures : une mystérieuse baleine du Bitcoin mise tout sur Ethereum",
+   "s": "U.Today",
+   "d": "2026-12-27",
+   "u": "https://u.today/almost-300-million-in-btc-in-24-hours-mysterious-bitcoin-whale-goes-all-in-on-ethereum-eth",
+   "a": "Ethereum"
   },
   {
-   "t": "Wall Street : deuxième semaine de hausse d'affilée pour le Dow et le S&P 500, l'optimisme sur la tech nourrit le rallye de Noël",
+   "t": "BYD va augmenter sa participation dans Horizon Robotics et renforcer ses liens dans la conduite intelligente et l'IA incarnée",
+   "s": "CnEVPost",
+   "d": "2026-12-27",
+   "u": "https://cnevpost.com/2026/12/27/byd-increase-stake-horizon-robotics-deepening-smart-driving-ties",
+   "a": "BYD"
+  },
+  {
+   "t": "Les traders de Solana ont échangé 8,08 milliards de dollars en une semaine, le SOL peine toujours à tenir les 60 dollars",
+   "s": "Bitcoinist",
+   "d": "2026-12-27",
+   "u": "https://bitcoinist.com/solana-price-dex-volume-60",
+   "a": "Solana"
+  },
+  {
+   "t": "Le cofondateur de Solana livre ses prédictions 2027 : pas de baisse de taux de la Fed et 1 000 milliards de dollars pour les stablecoins",
+   "s": "U.Today",
+   "d": "2026-12-27",
+   "u": "https://u.today/solana-co-founder-shares-2027-predictions-no-fed-rate-cuts-and-1-trillion-for-stablecoins",
+   "a": "Solana"
+  },
+  {
+   "t": "Que réserve la semaine d'après Noël, avec 183 milliards de dollars d'adjudications de Treasuries et les minutes de la Fed ?",
+   "s": "Kalkine",
+   "d": null,
+   "u": "https://kalkine.com/news/general-news/what-does-the-week-ahead-hold-after-christmas-with-usd-183-billion-of-treasury-auctions-and-fed-minutes",
+   "a": "Taux"
+  },
+  {
+   "t": "Minutes du FOMC attendues cette semaine, le 10 ans américain se maintient au-dessus de 5 %",
+   "s": "Market Intel Labs",
+   "d": null,
+   "u": "https://marketintellabs.com/research/week-ahead-fomc-minutes-land-as-the-10-year-holds-above-5",
+   "a": "Taux"
+  },
+  {
+   "t": "Le pire mois de décembre de Taïwan en 26 ans pourrait annoncer des ennuis pour Nvidia",
    "s": "Yahoo Finance",
-   "d": "2026-12-24",
-   "u": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-24-dow-sp-500-nasdaq-santa-claus-rally-121804405.html",
-   "a": "Macro"
-  },
-  {
-   "t": "Nvidia monte : SpaceX prévoirait 250 milliards de dollars d'achats de puces IA",
-   "s": "The Motley Fool",
-   "d": "2026-12-24",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/",
-   "a": "Nvidia"
-  },
-  {
-   "t": "L'action Anthropic atteint un record, sa valorisation de 2 000 milliards de dollars en question",
-   "s": "The Motley Fool",
-   "d": "2026-12-24",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/",
-   "a": "Anthropic"
-  },
-  {
-   "t": "TotalEnergies également touché par un incident informatique",
-   "s": "La Libre",
-   "d": "2026-12-24",
-   "u": "https://lalibre.be/dernieres-depeches/2026/12/24/totalenergies-egalement-touche-par-un-incident-informatique-UA7H3DHAH5BUXEMZ6NLH4NR5QY",
-   "a": "TotalEnergies"
-  },
-  {
-   "t": "Les rendements des Treasuries évoluent peu, les investisseurs jaugeant l'inflation et l'état de l'économie",
-   "s": "CNBC",
-   "d": "2026-12-24",
-   "u": "https://www.cnbc.com/2026/12/24/us-treasury-yields-holiday-week.html",
-   "a": "Taux"
-  },
-  {
-   "t": "Le rendement du Treasury américain à 10 ans se maintient près de 5 %",
-   "s": "Trading Economics",
-   "d": "2026-12-24",
-   "u": "https://tradingeconomics.com/united-states/government-bond-yield/news/612332",
-   "a": "Taux"
+   "d": null,
+   "u": "https://finance.yahoo.com/markets/stocks/articles/taiwan-worst-december-26-years-003133516.html",
+   "a": "TSMC, Nvidia"
   }
  ]
 }
