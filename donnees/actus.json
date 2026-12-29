@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-29T13:05:41+00:00",
- "ouverture": "New York",
+ "maj": "2026-12-29T14:36:10+00:00",
+ "ouverture": "Wall Street",
  "items": [
   {
    "t": "L'or et l'argent franchissent leur résistance, rejoignant le cuivre et le Bitcoin",
@@ -10,11 +10,32 @@
    "a": "Argent, Or"
   },
   {
-   "t": "Prix de l'or aujourd'hui : pourquoi le métal monte-t-il avant les minutes de la Fed ?",
-   "s": "Invezz",
+   "t": "Bourse : Dow, S&P 500 et Nasdaq quasi stables, les investisseurs jaugent la prochaine décision de Trump sur Cuba",
+   "s": "Yahoo Finance",
+   "d": "2026-12-29T12:39:00Z",
+   "u": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html",
+   "a": "Macro"
+  },
+  {
+   "t": "Prix de l'argent aujourd'hui : en hausse le 29 décembre",
+   "s": "FXStreet",
+   "d": "2026-12-29T09:33:00Z",
+   "u": "https://www.fxstreet.com/news/silver-price-today-silver-rises-according-to-fxstreet-data-202612290933",
+   "a": "Argent"
+  },
+  {
+   "t": "L'or stable, le marché attend les minutes de la Fed",
+   "s": "Kitco",
    "d": "2026-12-29",
-   "u": "https://invezz.com/news/2026/12/29/gold-price-today-rebounds-ahead-of-fed-minutes/",
+   "u": "https://www.kitco.com/news/off-the-wire/2026-12-29/gold-steady-market-waits-fed-minutes",
    "a": "Or"
+  },
+  {
+   "t": "Le taux américain à 10 ans atteint 5,10 % avant l'adjudication de Treasuries à 7 ans",
+   "s": "EconoTimes",
+   "d": "2026-12-29",
+   "u": "https://econotimes.com/U-S-10-Year-Treasury-Yield-Hits-5-10-Before-Seven-Year-Note-Sale-1790482",
+   "a": "Taux"
   },
   {
    "t": "Les rendements des Treasuries montent, les investisseurs attendent les minutes de la Fed",
@@ -24,32 +45,18 @@
    "a": "Taux"
   },
   {
-   "t": "Le taux américain à 10 ans pourrait finir l'année au-dessus de 5 % pour la première fois depuis 2001",
-   "s": "CoinDesk",
+   "t": "Les entrées dans les ETF Bitcoin atteignent 449,4 millions de dollars en trois séances consécutives",
+   "s": "Cryptonomist",
    "d": "2026-12-29",
-   "u": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001",
-   "a": "Taux"
-  },
-  {
-   "t": "Prévision argent : le XAG/USD regagne du terrain sous 42 dollars malgré le discours restrictif de la Fed",
-   "s": "FXStreet",
-   "d": "2026-12-29T07:47:00Z",
-   "u": "https://www.fxstreet.com/news/silver-price-forecast-xag-usd-regains-ground-below-42-despite-hawkish-fed-narrative-202612290747",
-   "a": "Argent"
-  },
-  {
-   "t": "Les ETF Bitcoin attirent 449 millions de dollars en trois jours, mais le cours du BTC stagne",
-   "s": "Coinpaper",
-   "d": null,
-   "u": "https://coinpaper.com/41515/bitcoin-etf-inflows-hit-449-million-in-three-days-but-btc-price-stalls",
+   "u": "https://en.cryptonomist.ch/2026/12/29/bitcoin-etf-inflows-4/",
    "a": "Bitcoin"
   },
   {
-   "t": "Les valeurs des puces chutent : Trump laisse entrer en vigueur la loi limitant les exportations de puces d'IA vers la Chine",
-   "s": "Yahoo Finance",
-   "d": "2026-12-28T15:21:00Z",
-   "u": "https://finance.yahoo.com/markets/stocks/article/chip-stocks-fall-as-trump-lets-ai-chip-export-limits-on-china-become-law-152101656.html",
-   "a": "Nvidia, TSMC"
+   "t": "L'action Novo Nordisk gagne 2,4 % et monte pour un quatrième jour alors que le S&P 500 recule",
+   "s": "Journalarta",
+   "d": "2026-12-29",
+   "u": "https://journalarta.com/en/2026/12/29/novo-nordisk-stock-climbs-2-4-for-a-fourth-day-as-sp-500-slips/",
+   "a": "Novo Nordisk"
   },
   {
    "t": "L'or se maintient sous 3 600 dollars, l'argent perd près de 2 % alors que le dollar se renforce après les frappes sur Cuba",
@@ -59,11 +66,18 @@
    "a": "Argent, Or"
   },
   {
-   "t": "L'or en baisse mais pas hors jeu : Standard Chartered voit un prix moyen de 4 500 dollars au 1er trimestre 2027",
-   "s": "Kitco",
+   "t": "La tech recule après la frappe sur Cuba et les restrictions sur les puces vers la Chine",
+   "s": "Benzinga",
    "d": "2026-12-28",
-   "u": "https://www.kitco.com/news/article/2026-12-28/gold-down-not-out-standard-chartered-sees-prices-averaging-4500-q1-2027",
-   "a": "Or"
+   "u": "https://www.benzinga.com/markets/equities/26/12/64458985/stock-market-today-cuba-strike-china-chip-curbs-natural-gas",
+   "a": "Nvidia, Tesla"
+  },
+  {
+   "t": "L'action Alibaba baisse, Trump ouvrant la voie aux restrictions sur les puces",
+   "s": "Benzinga",
+   "d": "2026-12-28",
+   "u": "https://benzinga.com/trading-ideas/movers/26/12/64462531/alibaba-stock-falls-as-trump-clears-path-for-chip-curbs",
+   "a": "Alibaba"
   },
   {
    "t": "Les taux de la zone euro montent légèrement, tous les regards sur les retombées des frappes américaines sur Cuba",
@@ -71,20 +85,6 @@
    "d": "2026-12-28",
    "u": "https://thestandard.com.hk/finance/article/352522/Euro-zone-yields-tick-up-all-eyes-on-fallout-from-US-strikes-on-Cuba",
    "a": "Taux"
-  },
-  {
-   "t": "XPeng, Rivian, Nio et Lucid mènent la baisse des valeurs de l'électrique avant les livraisons du 4e trimestre",
-   "s": "Tesla Newswire",
-   "d": "2026-12-28",
-   "u": "https://teslanewswire.com/articles/xpeng-rivian-nio-lucid-ev-stocks-slide-ahead-of-q4-deliveries-dec-2026",
-   "a": "Rivian, Tesla"
-  },
-  {
-   "t": "Michael Burry sur Anthropic : « ce serait une vente à découvert, et cela se rapproche » ; l'action a bondi de 89 % en un mois",
-   "s": "24/7 Wall St.",
-   "d": "2026-12-28",
-   "u": "https://247wallst.com/investing/2026/12/28/right-it-would-be-a-short-and-it-is-getting-close-says-michael-burry-about-anthropic-the-stock-has-soared-89-in-a-month/",
-   "a": "Anthropic"
   }
  ]
 }
