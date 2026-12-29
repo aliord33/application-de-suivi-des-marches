@@ -1,13 +1,20 @@
 {
- "maj": "2026-12-29T00:10:24+00:00",
- "ouverture": "Tokyo",
+ "maj": "2026-12-29T08:06:00+00:00",
+ "ouverture": "Londres",
  "items": [
   {
-   "t": "Crypto : le Bitcoin et l'Ethereum reculent, les frappes américaines sur Cuba accentuent les tensions géopolitiques",
-   "s": "Yahoo Finance",
-   "d": "2026-12-28T22:46:00Z",
-   "u": "https://finance.yahoo.com/markets/crypto/articles/crypto-market-today-dec-28-224638137.html",
-   "a": "Bitcoin, Ethereum"
+   "t": "Prévision argent : le XAG/USD regagne du terrain sous 42 dollars malgré le discours restrictif de la Fed",
+   "s": "FXStreet",
+   "d": "2026-12-29T07:47:00Z",
+   "u": "https://fxstreet.com/news/silver-price-forecast-xag-usd-regains-ground-below-42-despite-hawkish-fed-narrative-202612290747",
+   "a": "Argent"
+  },
+  {
+   "t": "Prévision argent : le XAG/USD vise 43,69 dollars, les acheteurs d'ETF défient les vendeurs à découvert",
+   "s": "FX Leaders",
+   "d": "2026-12-29",
+   "u": "https://fxleaders.com/news/2026/12/29/silver-price-forecast-xag-usd-eyes-43-69-as-etf-buyers-defy-fund-shorts",
+   "a": "Argent"
   },
   {
    "t": "L'or se maintient sous 3 600 dollars, l'argent perd près de 2 % alors que le dollar se renforce après les frappes sur Cuba",
@@ -38,27 +45,6 @@
    "a": "Taux"
   },
   {
-   "t": "Les adjudications du Trésor américain lèvent 139 milliards de dollars, les rendements approchent 5 %",
-   "s": "TokenPost",
-   "d": "2026-12-28",
-   "u": "https://www.tokenpost.com/news/investing/83208",
-   "a": "Taux"
-  },
-  {
-   "t": "Anthropic (ANT) recule de 1,8 % : et maintenant ?",
-   "s": "MarketBeat",
-   "d": "2026-12-28",
-   "u": "https://www.marketbeat.com/instant-alerts/price-anthropic-pbc-nasdaq-ant-shares-down-18-whats-next-2026-12-28/",
-   "a": "Anthropic"
-  },
-  {
-   "t": "L'Europe finit en petite hausse, laisse de côté les puces et Cuba",
-   "s": "Boursorama",
-   "d": "2026-12-28T18:18:00+01:00",
-   "u": "https://www.boursorama.com/bourse/actualites/l-europe-finit-en-petite-hausse-laisse-de-cote-les-puces-et-cuba-2145c29005ff310961ae1dac3f557a36",
-   "a": "Taux, OAT"
-  },
-  {
    "t": "Les valeurs des puces chutent : Trump laisse entrer en vigueur la loi limitant les exportations de puces d'IA vers la Chine",
    "s": "Yahoo Finance",
    "d": "2026-12-28T15:21:00Z",
@@ -66,18 +52,39 @@
    "a": "Nvidia, TSMC"
   },
   {
-   "t": "Dollar/yen : le dollar atteint 162,45 yens, les spéculations sur une hausse de la BoJ ne soutiennent pas le yen",
-   "s": "FX Leaders",
+   "t": "Pourquoi l'ADR d'Alibaba recule-t-il aujourd'hui ?",
+   "s": "Investing.com",
    "d": "2026-12-28",
-   "u": "https://www.fxleaders.com/news/2026/12/28/usd-jpy-forecast-dollar-hits-162-45-as-boj-hike-talk-fails-to-lift-yen/",
-   "a": "Yen, dollar"
+   "u": "https://uk.investing.com/news/stock-market-news/why-is-alibaba-adr-stock-sliding-today-93CH-5052768",
+   "a": "Alibaba"
   },
   {
-   "t": "Le yen se stabilise, le résumé des opinions de la BoJ signale des risques partagés",
-   "s": "FXStreet",
-   "d": "2026-12-28T01:46:00Z",
-   "u": "https://www.fxstreet.com/news/japanese-yen-steadies-as-boj-summary-signals-split-risks-202612280146",
-   "a": "BoJ, yen"
+   "t": "Le transfert de 1,66 milliard de dollars en Bitcoin lié à Mt. Gox ne montre aucun signe de vente à ce stade",
+   "s": "Yahoo Finance",
+   "d": "2026-12-28T11:50:00Z",
+   "u": "https://finance.yahoo.com/markets/crypto/articles/1-66-billion-bitcoin-transfer-115039878.html",
+   "a": "Bitcoin"
+  },
+  {
+   "t": "Les taux de la zone euro restent stables, tous les regards sur les retombées des frappes américaines sur Cuba",
+   "s": "BNN Bloomberg",
+   "d": "2026-12-28",
+   "u": "https://www.bnnbloomberg.ca/business/international/2026/12/28/euro-zone-yields-hold-steady-all-eyes-on-fallout-from-us-strikes-on-cuba/",
+   "a": "Taux"
+  },
+  {
+   "t": "Les rendements des Treasuries restent stables au retour des opérateurs après les fêtes",
+   "s": "CNBC",
+   "d": "2026-12-28",
+   "u": "https://www.cnbc.com/2026/12/28/treasury-yields-holiday-week.html",
+   "a": "Taux"
+  },
+  {
+   "t": "L'action Anthropic a bondi après son entrée au Nasdaq 100 : pourquoi elle pourrait chuter en 2027",
+   "s": "Invezz",
+   "d": "2026-12-28",
+   "u": "https://invezz.com/za/news/2026/12/28/anthropic-stock-has-jumped-after-its-nasdaq-100-entry-why-it-may-crash-in-2027",
+   "a": "Anthropic"
   }
  ]
 }
