@@ -1,90 +1,83 @@
 {
- "maj": "2026-12-28T14:37:00+00:00",
- "ouverture": "Wall Street",
+ "maj": "2026-12-29T00:10:24+00:00",
+ "ouverture": "Tokyo",
  "items": [
   {
-   "t": "Avant l'ouverture : Nvidia et Micron reculent, USA Rare Earth bondit",
+   "t": "Crypto : le Bitcoin et l'Ethereum reculent, les frappes américaines sur Cuba accentuent les tensions géopolitiques",
    "s": "Yahoo Finance",
-   "d": "2026-12-28T12:57:00Z",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/premarket-movers-nvidia-micron-fall-125729311.html",
-   "a": "Nvidia"
+   "d": "2026-12-28T22:46:00Z",
+   "u": "https://finance.yahoo.com/markets/crypto/articles/crypto-market-today-dec-28-224638137.html",
+   "a": "Bitcoin, Ethereum"
   },
   {
-   "t": "L'or se dirige vers une triste fin d'année 2026, entre perspectives restrictives de la Fed et dollar fort",
-   "s": "FXStreet",
-   "d": "2026-12-28T11:06:00Z",
-   "u": "https://www.fxstreet.com/news/gold-heads-for-a-dismal-end-to-2026-amid-hawkish-fed-outlook-strong-us-dollar-202612281106",
-   "a": "Or"
-  },
-  {
-   "t": "Wall Street attendue en baisse à l'ouverture : la loi sur les puces d'IA visant la Chine et les frappes sur Cuba inquiètent les investisseurs",
-   "s": "Kitco (fil Reuters)",
+   "t": "L'or se maintient sous 3 600 dollars, l'argent perd près de 2 % alors que le dollar se renforce après les frappes sur Cuba",
+   "s": "Kitco",
    "d": "2026-12-28",
-   "u": "https://www.kitco.com/news/off-the-wire/2026-12-28/wall-st-set-lower-open-china-ai-chip-bill-cuba-strikes-rattle",
-   "a": "Wall Street, Nvidia"
-  },
-  {
-   "t": "L'attaque américaine sur Cuba accroît l'incertitude des marchés, l'argent glisse vers 40 dollars",
-   "s": "FX Leaders",
-   "d": "2026-12-28",
-   "u": "https://www.fxleaders.com/news/2026/12/28/us-attack-on-cuba-raises-market-uncertainty-silver-price-slips-toward-40/",
-   "a": "Argent"
-  },
-  {
-   "t": "Pourquoi l'or a-t-il perdu environ 1 % vers 3 600 malgré la frappe sur Cuba, et pourquoi l'argent cède-t-il 2 % ?",
-   "s": "Kalkine",
-   "d": "2026-12-28",
-   "u": "https://kalkine.com/news/commodities/why-did-gold-fall-about-1-to-near-3600-despite-the-cuba-strike-and-why-is-silver-down-2",
+   "u": "https://www.kitco.com/news/article/2026-12-28/gold-hold-below-3600-silver-loses-nearly-2-usd-strengthens-following",
    "a": "Argent, Or"
   },
   {
-   "t": "Les rendements des Treasuries se maintiennent au-dessus de 5 %, le dollar recherché après les restrictions sur les puces et les frappes sur Cuba",
-   "s": "Daily News",
+   "t": "Les capitaux iront vers les métaux avec l'affaiblissement de l'économie américaine et du dollar, l'argent en position pour les plus fortes hausses en 2027",
+   "s": "Kitco",
    "d": "2026-12-28",
-   "u": "https://dailynews.us/treasury-yields-hold-above-5-as-dollar-draws-demand-from-chip-curbs-cuba-strikes-dn/",
+   "u": "https://kitco.com/news/article/2026-12-28/money-will-flow-metals-us-economy-and-dollar-weaken-silver-poised-biggest",
+   "a": "Argent"
+  },
+  {
+   "t": "L'or en baisse mais pas hors jeu : Standard Chartered voit un prix moyen de 4 500 dollars au 1er trimestre 2027",
+   "s": "Kitco",
+   "d": "2026-12-28",
+   "u": "https://www.kitco.com/news/article/2026-12-28/gold-down-not-out-standard-chartered-sees-prices-averaging-4500-q1-2027",
+   "a": "Or"
+  },
+  {
+   "t": "Le Trésor américain vend des obligations à 2 ans à 4,864 %, plus haut rendement depuis mai 2024, la demande fléchit",
+   "s": "Stock Analysis",
+   "d": "2026-12-28",
+   "u": "https://stockanalysis.com/news/two-year-treasury-auction-december-2026/",
    "a": "Taux"
   },
   {
-   "t": "Les taux de la zone euro restent stables, tous les regards sur les retombées des frappes américaines sur Cuba",
-   "s": "CP24",
+   "t": "Les adjudications du Trésor américain lèvent 139 milliards de dollars, les rendements approchent 5 %",
+   "s": "TokenPost",
    "d": "2026-12-28",
-   "u": "https://www.cp24.com/news/money/2026/12/28/euro-zone-yields-hold-steady-all-eyes-on-fallout-from-us-strikes-on-cuba/",
+   "u": "https://www.tokenpost.com/news/investing/83208",
    "a": "Taux"
   },
   {
-   "t": "Le bruit des bombes, le silence des marchés",
-   "s": "Bourse Direct (Zonebourse)",
+   "t": "Anthropic (ANT) recule de 1,8 % : et maintenant ?",
+   "s": "MarketBeat",
    "d": "2026-12-28",
-   "u": "https://boursedirect.fr/fr/actualites/categorie/analyse-de-la-tendance-des-marches/le-bruit-des-bombes-le-silence-des-marches-zone-bourse-8a3645cde6589ebca2b22b4937f02abe75500abc",
-   "a": "Taux, OAT"
-  },
-  {
-   "t": "Cours du Bitcoin : le BTC tombe à 48 000 dollars, entre frappes américaines sur Cuba et transfert de 1,66 milliard de dollars par Mt. Gox",
-   "s": "BBN Times",
-   "d": "2026-12-28",
-   "u": "https://www.bbntimes.com/financial/bitcoin-price-today-btc-falls-to-48-000-as-us-strikes-cuba-and-mt-gox-moves-1-66-billion",
-   "a": "Bitcoin"
-  },
-  {
-   "t": "L'action Anthropic a bondi après son entrée au Nasdaq 100 : pourquoi elle pourrait chuter en 2027",
-   "s": "Invezz",
-   "d": "2026-12-28",
-   "u": "https://invezz.com/news/2026/12/28/anthropic-stock-has-jumped-after-its-nasdaq-100-entry-why-it-may-crash-in-2027/",
+   "u": "https://www.marketbeat.com/instant-alerts/price-anthropic-pbc-nasdaq-ant-shares-down-18-whats-next-2026-12-28/",
    "a": "Anthropic"
   },
   {
-   "t": "L'action Tesla cède 2,05 % avant l'ouverture, le niveau des 400 dollars tient",
-   "s": "PrimeXBT",
-   "d": "2026-12-28",
-   "u": "https://primexbt.com/news/tesla-stock-slips-2-05-in-premarket-as-400-level-holds/",
-   "a": "Tesla"
+   "t": "L'Europe finit en petite hausse, laisse de côté les puces et Cuba",
+   "s": "Boursorama",
+   "d": "2026-12-28T18:18:00+01:00",
+   "u": "https://www.boursorama.com/bourse/actualites/l-europe-finit-en-petite-hausse-laisse-de-cote-les-puces-et-cuba-2145c29005ff310961ae1dac3f557a36",
+   "a": "Taux, OAT"
   },
   {
-   "t": "Pourquoi Alphabet recule-t-il de 1,6 % alors que les géants de la tech fléchissent avant l'ouverture ?",
-   "s": "Kalkine",
+   "t": "Les valeurs des puces chutent : Trump laisse entrer en vigueur la loi limitant les exportations de puces d'IA vers la Chine",
+   "s": "Yahoo Finance",
+   "d": "2026-12-28T15:21:00Z",
+   "u": "https://finance.yahoo.com/markets/stocks/article/chip-stocks-fall-as-trump-lets-ai-chip-export-limits-on-china-become-law-152101656.html",
+   "a": "Nvidia, TSMC"
+  },
+  {
+   "t": "Dollar/yen : le dollar atteint 162,45 yens, les spéculations sur une hausse de la BoJ ne soutiennent pas le yen",
+   "s": "FX Leaders",
    "d": "2026-12-28",
-   "u": "https://kalkine.com/news/technology/why-is-alphabet-nasdaqgoogl-down-16-as-big-tech-dips-pre-market",
-   "a": "Google (Alphabet)"
+   "u": "https://www.fxleaders.com/news/2026/12/28/usd-jpy-forecast-dollar-hits-162-45-as-boj-hike-talk-fails-to-lift-yen/",
+   "a": "Yen, dollar"
+  },
+  {
+   "t": "Le yen se stabilise, le résumé des opinions de la BoJ signale des risques partagés",
+   "s": "FXStreet",
+   "d": "2026-12-28T01:46:00Z",
+   "u": "https://www.fxstreet.com/news/japanese-yen-steadies-as-boj-summary-signals-split-risks-202612280146",
+   "a": "BoJ, yen"
   }
  ]
 }
