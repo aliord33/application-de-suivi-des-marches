@@ -1,48 +1,48 @@
 {
- "maj": "2026-12-29T08:06:00+00:00",
- "ouverture": "Londres",
+ "maj": "2026-12-29T13:05:41+00:00",
+ "ouverture": "New York",
  "items": [
+  {
+   "t": "L'or et l'argent franchissent leur résistance, rejoignant le cuivre et le Bitcoin",
+   "s": "FXStreet",
+   "d": "2026-12-29T12:42:00Z",
+   "u": "https://www.fxstreet.com/analysis/gold-and-silver-break-out-joining-copper-and-bitcoin-202612291242",
+   "a": "Argent, Or"
+  },
+  {
+   "t": "Prix de l'or aujourd'hui : pourquoi le métal monte-t-il avant les minutes de la Fed ?",
+   "s": "Invezz",
+   "d": "2026-12-29",
+   "u": "https://invezz.com/news/2026/12/29/gold-price-today-rebounds-ahead-of-fed-minutes/",
+   "a": "Or"
+  },
+  {
+   "t": "Les rendements des Treasuries montent, les investisseurs attendent les minutes de la Fed",
+   "s": "CNBC",
+   "d": "2026-12-29",
+   "u": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
+   "a": "Taux"
+  },
+  {
+   "t": "Le taux américain à 10 ans pourrait finir l'année au-dessus de 5 % pour la première fois depuis 2001",
+   "s": "CoinDesk",
+   "d": "2026-12-29",
+   "u": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001",
+   "a": "Taux"
+  },
   {
    "t": "Prévision argent : le XAG/USD regagne du terrain sous 42 dollars malgré le discours restrictif de la Fed",
    "s": "FXStreet",
    "d": "2026-12-29T07:47:00Z",
-   "u": "https://fxstreet.com/news/silver-price-forecast-xag-usd-regains-ground-below-42-despite-hawkish-fed-narrative-202612290747",
+   "u": "https://www.fxstreet.com/news/silver-price-forecast-xag-usd-regains-ground-below-42-despite-hawkish-fed-narrative-202612290747",
    "a": "Argent"
   },
   {
-   "t": "Prévision argent : le XAG/USD vise 43,69 dollars, les acheteurs d'ETF défient les vendeurs à découvert",
-   "s": "FX Leaders",
-   "d": "2026-12-29",
-   "u": "https://fxleaders.com/news/2026/12/29/silver-price-forecast-xag-usd-eyes-43-69-as-etf-buyers-defy-fund-shorts",
-   "a": "Argent"
-  },
-  {
-   "t": "L'or se maintient sous 3 600 dollars, l'argent perd près de 2 % alors que le dollar se renforce après les frappes sur Cuba",
-   "s": "Kitco",
-   "d": "2026-12-28",
-   "u": "https://www.kitco.com/news/article/2026-12-28/gold-hold-below-3600-silver-loses-nearly-2-usd-strengthens-following",
-   "a": "Argent, Or"
-  },
-  {
-   "t": "Les capitaux iront vers les métaux avec l'affaiblissement de l'économie américaine et du dollar, l'argent en position pour les plus fortes hausses en 2027",
-   "s": "Kitco",
-   "d": "2026-12-28",
-   "u": "https://kitco.com/news/article/2026-12-28/money-will-flow-metals-us-economy-and-dollar-weaken-silver-poised-biggest",
-   "a": "Argent"
-  },
-  {
-   "t": "L'or en baisse mais pas hors jeu : Standard Chartered voit un prix moyen de 4 500 dollars au 1er trimestre 2027",
-   "s": "Kitco",
-   "d": "2026-12-28",
-   "u": "https://www.kitco.com/news/article/2026-12-28/gold-down-not-out-standard-chartered-sees-prices-averaging-4500-q1-2027",
-   "a": "Or"
-  },
-  {
-   "t": "Le Trésor américain vend des obligations à 2 ans à 4,864 %, plus haut rendement depuis mai 2024, la demande fléchit",
-   "s": "Stock Analysis",
-   "d": "2026-12-28",
-   "u": "https://stockanalysis.com/news/two-year-treasury-auction-december-2026/",
-   "a": "Taux"
+   "t": "Les ETF Bitcoin attirent 449 millions de dollars en trois jours, mais le cours du BTC stagne",
+   "s": "Coinpaper",
+   "d": null,
+   "u": "https://coinpaper.com/41515/bitcoin-etf-inflows-hit-449-million-in-three-days-but-btc-price-stalls",
+   "a": "Bitcoin"
   },
   {
    "t": "Les valeurs des puces chutent : Trump laisse entrer en vigueur la loi limitant les exportations de puces d'IA vers la Chine",
@@ -52,38 +52,38 @@
    "a": "Nvidia, TSMC"
   },
   {
-   "t": "Pourquoi l'ADR d'Alibaba recule-t-il aujourd'hui ?",
-   "s": "Investing.com",
+   "t": "L'or se maintient sous 3 600 dollars, l'argent perd près de 2 % alors que le dollar se renforce après les frappes sur Cuba",
+   "s": "Kitco",
    "d": "2026-12-28",
-   "u": "https://uk.investing.com/news/stock-market-news/why-is-alibaba-adr-stock-sliding-today-93CH-5052768",
-   "a": "Alibaba"
+   "u": "https://www.kitco.com/news/article/2026-12-28/gold-hold-below-3600-silver-loses-nearly-2-usd-strengthens-following",
+   "a": "Argent, Or"
   },
   {
-   "t": "Le transfert de 1,66 milliard de dollars en Bitcoin lié à Mt. Gox ne montre aucun signe de vente à ce stade",
-   "s": "Yahoo Finance",
-   "d": "2026-12-28T11:50:00Z",
-   "u": "https://finance.yahoo.com/markets/crypto/articles/1-66-billion-bitcoin-transfer-115039878.html",
-   "a": "Bitcoin"
+   "t": "L'or en baisse mais pas hors jeu : Standard Chartered voit un prix moyen de 4 500 dollars au 1er trimestre 2027",
+   "s": "Kitco",
+   "d": "2026-12-28",
+   "u": "https://www.kitco.com/news/article/2026-12-28/gold-down-not-out-standard-chartered-sees-prices-averaging-4500-q1-2027",
+   "a": "Or"
   },
   {
-   "t": "Les taux de la zone euro restent stables, tous les regards sur les retombées des frappes américaines sur Cuba",
-   "s": "BNN Bloomberg",
+   "t": "Les taux de la zone euro montent légèrement, tous les regards sur les retombées des frappes américaines sur Cuba",
+   "s": "The Standard",
    "d": "2026-12-28",
-   "u": "https://www.bnnbloomberg.ca/business/international/2026/12/28/euro-zone-yields-hold-steady-all-eyes-on-fallout-from-us-strikes-on-cuba/",
+   "u": "https://thestandard.com.hk/finance/article/352522/Euro-zone-yields-tick-up-all-eyes-on-fallout-from-US-strikes-on-Cuba",
    "a": "Taux"
   },
   {
-   "t": "Les rendements des Treasuries restent stables au retour des opérateurs après les fêtes",
-   "s": "CNBC",
+   "t": "XPeng, Rivian, Nio et Lucid mènent la baisse des valeurs de l'électrique avant les livraisons du 4e trimestre",
+   "s": "Tesla Newswire",
    "d": "2026-12-28",
-   "u": "https://www.cnbc.com/2026/12/28/treasury-yields-holiday-week.html",
-   "a": "Taux"
+   "u": "https://teslanewswire.com/articles/xpeng-rivian-nio-lucid-ev-stocks-slide-ahead-of-q4-deliveries-dec-2026",
+   "a": "Rivian, Tesla"
   },
   {
-   "t": "L'action Anthropic a bondi après son entrée au Nasdaq 100 : pourquoi elle pourrait chuter en 2027",
-   "s": "Invezz",
+   "t": "Michael Burry sur Anthropic : « ce serait une vente à découvert, et cela se rapproche » ; l'action a bondi de 89 % en un mois",
+   "s": "24/7 Wall St.",
    "d": "2026-12-28",
-   "u": "https://invezz.com/za/news/2026/12/28/anthropic-stock-has-jumped-after-its-nasdaq-100-entry-why-it-may-crash-in-2027",
+   "u": "https://247wallst.com/investing/2026/12/28/right-it-would-be-a-short-and-it-is-getting-close-says-michael-burry-about-anthropic-the-stock-has-soared-89-in-a-month/",
    "a": "Anthropic"
   }
  ]
