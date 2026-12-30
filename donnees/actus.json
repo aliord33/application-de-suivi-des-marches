@@ -1,90 +1,90 @@
 {
- "maj": "2026-12-29T14:36:10+00:00",
- "ouverture": "Wall Street",
+ "maj": "2026-12-30T00:14:00+00:00",
+ "ouverture": "Tokyo",
  "items": [
   {
-   "t": "L'or et l'argent franchissent leur résistance, rejoignant le cuivre et le Bitcoin",
-   "s": "FXStreet",
-   "d": "2026-12-29T12:42:00Z",
-   "u": "https://www.fxstreet.com/analysis/gold-and-silver-break-out-joining-copper-and-bitcoin-202612291242",
+   "t": "L'or recule vers 3 540 dollars, l'argent efface ses gains alors que le dollar se renforce et que les taux des Treasuries montent",
+   "s": "Kitco",
+   "d": "2026-12-29",
+   "u": "https://www.kitco.com/news/article/2026-12-29/gold-falls-toward-3540-silver-surrenders-gains-us-dollar-strengthens",
    "a": "Argent, Or"
   },
   {
-   "t": "Bourse : Dow, S&P 500 et Nasdaq quasi stables, les investisseurs jaugent la prochaine décision de Trump sur Cuba",
-   "s": "Yahoo Finance",
-   "d": "2026-12-29T12:39:00Z",
-   "u": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html",
+   "t": "Bourse du 29 décembre : les valeurs technologiques tirent le marché vers le bas",
+   "s": "StockTitan",
+   "d": "2026-12-29",
+   "u": "https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026",
    "a": "Macro"
   },
   {
-   "t": "Prix de l'argent aujourd'hui : en hausse le 29 décembre",
-   "s": "FXStreet",
-   "d": "2026-12-29T09:33:00Z",
-   "u": "https://www.fxstreet.com/news/silver-price-today-silver-rises-according-to-fxstreet-data-202612290933",
-   "a": "Argent"
-  },
-  {
-   "t": "L'or stable, le marché attend les minutes de la Fed",
-   "s": "Kitco",
+   "t": "L'adjudication de Treasuries à 7 ans attire une demande inférieure à la moyenne",
+   "s": "RTTNews",
    "d": "2026-12-29",
-   "u": "https://www.kitco.com/news/off-the-wire/2026-12-29/gold-steady-market-waits-fed-minutes",
-   "a": "Or"
-  },
-  {
-   "t": "Le taux américain à 10 ans atteint 5,10 % avant l'adjudication de Treasuries à 7 ans",
-   "s": "EconoTimes",
-   "d": "2026-12-29",
-   "u": "https://econotimes.com/U-S-10-Year-Treasury-Yield-Hits-5-10-Before-Seven-Year-Note-Sale-1790482",
+   "u": "https://www.rttnews.com/3725924/seven-year-note-auction-attracts-below-average-demand.aspx",
    "a": "Taux"
   },
   {
-   "t": "Les rendements des Treasuries montent, les investisseurs attendent les minutes de la Fed",
+   "t": "L'action Alphabet baisse, Google révélant le vol du code de deux modèles d'IA Gemini",
+   "s": "Invezz",
+   "d": "2026-12-29",
+   "u": "https://invezz.com/en-ae/news/2026/12/29/alphabet-stock-falls-as-google-reveals-theft-of-code-from-two-gemini-ai-models/",
+   "a": "Google"
+  },
+  {
+   "t": "L'or et l'argent se redressent avec le retour des acheteurs à bon compte, malgré un taux à 10 ans au-dessus de 5 %",
+   "s": "Kitco",
+   "d": "2026-12-29",
+   "u": "https://www.kitco.com/news/article/2026-12-29/gold-and-silver-recover-bargain-hunters-return-despite-10-year-yield",
+   "a": "Argent, Or"
+  },
+  {
+   "t": "Les investisseurs reviendront vers l'or et l'argent après un pivot tardif de la Fed ; les platinoïdes se stabiliseront sans rebondir en 2027",
+   "s": "Kitco",
+   "d": "2026-12-29",
+   "u": "https://www.kitco.com/news/article/2026-12-29/investors-will-return-gold-and-silver-after-late-fed-pivot-pgms-will",
+   "a": "Argent, Or"
+  },
+  {
+   "t": "Le taux américain à 10 ans dépasse 5,06 %, les investisseurs attendent les minutes de la Fed",
    "s": "CNBC",
    "d": "2026-12-29",
    "u": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
    "a": "Taux"
   },
   {
-   "t": "Les entrées dans les ETF Bitcoin atteignent 449,4 millions de dollars en trois séances consécutives",
-   "s": "Cryptonomist",
+   "t": "Le retour du Bitcoin à 50 000 dollars s'essouffle face à trois risques majeurs",
+   "s": "Invezz",
    "d": "2026-12-29",
-   "u": "https://en.cryptonomist.ch/2026/12/29/bitcoin-etf-inflows-4/",
+   "u": "https://invezz.com/news/2026/12/29/bitcoins-50000-comeback-falters-as-three-major-risks-emerge/",
    "a": "Bitcoin"
   },
   {
-   "t": "L'action Novo Nordisk gagne 2,4 % et monte pour un quatrième jour alors que le S&P 500 recule",
-   "s": "Journalarta",
+   "t": "Une estimation record des dépenses de TSMC signale que la manne de 1 400 milliards de dollars d'investissements dans l'IA continuera en 2027",
+   "s": "Fortune",
    "d": "2026-12-29",
-   "u": "https://journalarta.com/en/2026/12/29/novo-nordisk-stock-climbs-2-4-for-a-fourth-day-as-sp-500-slips/",
-   "a": "Novo Nordisk"
+   "u": "https://fortune.com/2026/12/29/tsmc-ai-capex-estimate-2027",
+   "a": "TSMC"
   },
   {
-   "t": "L'or se maintient sous 3 600 dollars, l'argent perd près de 2 % alors que le dollar se renforce après les frappes sur Cuba",
-   "s": "Kitco",
-   "d": "2026-12-28",
-   "u": "https://www.kitco.com/news/article/2026-12-28/gold-hold-below-3600-silver-loses-nearly-2-usd-strengthens-following",
-   "a": "Argent, Or"
-  },
-  {
-   "t": "La tech recule après la frappe sur Cuba et les restrictions sur les puces vers la Chine",
+   "t": "Que se passe-t-il mardi avec l'action Anthropic ?",
    "s": "Benzinga",
-   "d": "2026-12-28",
-   "u": "https://www.benzinga.com/markets/equities/26/12/64458985/stock-market-today-cuba-strike-china-chip-curbs-natural-gas",
-   "a": "Nvidia, Tesla"
+   "d": "2026-12-29",
+   "u": "https://www.benzinga.com/markets/tech/26/12/64478042/whats-going-on-with-anthropic-stock-tuesday",
+   "a": "Anthropic"
   },
   {
-   "t": "L'action Alibaba baisse, Trump ouvrant la voie aux restrictions sur les puces",
-   "s": "Benzinga",
-   "d": "2026-12-28",
-   "u": "https://benzinga.com/trading-ideas/movers/26/12/64462531/alibaba-stock-falls-as-trump-clears-path-for-chip-curbs",
-   "a": "Alibaba"
+   "t": "L'action Lululemon est 81 % sous son record après des fêtes « terribles »",
+   "s": "24/7 Wall St.",
+   "d": "2026-12-29",
+   "u": "https://247wallst.com/investing/2026/12/29/lululemon-stock-is-81-below-its-record-after-a-terrible-holiday/",
+   "a": "Lululemon"
   },
   {
-   "t": "Les taux de la zone euro montent légèrement, tous les regards sur les retombées des frappes américaines sur Cuba",
-   "s": "The Standard",
-   "d": "2026-12-28",
-   "u": "https://thestandard.com.hk/finance/article/352522/Euro-zone-yields-tick-up-all-eyes-on-fallout-from-US-strikes-on-Cuba",
-   "a": "Taux"
+   "t": "Rivian doit livrer 25 193 véhicules ce trimestre ; son record est de 19 248",
+   "s": "EVXL",
+   "d": "2026-12-29",
+   "u": "https://evxl.co/2026/12/29/rivian-25193-q4-deliveries-guidance-r2-majority/",
+   "a": "Rivian"
   }
  ]
 }
