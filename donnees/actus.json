@@ -1,7 +1,28 @@
 {
- "maj": "2026-12-30T13:08:00+00:00",
- "ouverture": "New York",
+ "maj": "2026-12-30T14:35:55+00:00",
+ "ouverture": "Wall Street",
  "items": [
+  {
+   "t": "L'argent glisse vers 40 dollars et l'or touche un plus bas de cinq semaines avant les minutes de la Fed",
+   "s": "The Company Chronicle",
+   "d": "2026-12-30",
+   "u": "https://thecompanychronicle.com/story/gold-five-week-low-silver-40-55-fed-minutes-december-30-2026",
+   "a": "Argent, Or"
+  },
+  {
+   "t": "Le Bitcoin se maintient près de 49 000 dollars alors que les entrées dans les ETF atteignent 437 millions de dollars",
+   "s": "Invezz",
+   "d": "2026-12-30",
+   "u": "https://invezz.com/news/2026/12/30/bitcoin-holds-near-49k-as-etf-inflows-reach-437-million/",
+   "a": "Bitcoin"
+  },
+  {
+   "t": "Les contrats à terme de Wall Street manquent d'élan, les craintes sur l'IA persistent ; les minutes de la Fed au programme",
+   "s": "WABX",
+   "d": "2026-12-30",
+   "u": "https://wabx.net/2026/12/30/wall-st-futures-subdued-as-ai-jitters-persist-fed-minutes-on-tap/",
+   "a": "Macro"
+  },
   {
    "t": "Prévision argent : XAG/USD se retourne à la baisse avant les minutes de la Fed",
    "s": "TMGM",
@@ -17,25 +38,18 @@
    "a": "Taux"
   },
   {
-   "t": "Treasuries et dollar stables avant les minutes de la Fed",
-   "s": "SWI swissinfo.ch",
+   "t": "Le taux américain à 10 ans au-dessus de 5 % avant les minutes de la Fed",
+   "s": "IG",
    "d": "2026-12-30",
-   "u": "https://www.swissinfo.ch/eng/treasuries-and-dollar-steady-ahead-of-fed-minutes:-markets-wrap/92612489",
+   "u": "https://www.ig.com/uk/news/bond-yields-treasury-5-percent-fed-minutes-261230",
    "a": "Taux"
   },
   {
-   "t": "Le Bitcoin monte à 48 658 dollars avant les minutes de la Fed",
-   "s": "UkrMedia",
+   "t": "Le taux des Treasuries à 10 ans dépasse 5,1 % en séance, le dollar reste fort",
+   "s": "Seoul Economic Daily",
    "d": "2026-12-30",
-   "u": "https://ukrmedia.news/en/economics/bitcoin-price-december-30-2026-btc-usd/",
-   "a": "Bitcoin"
-  },
-  {
-   "t": "Bourse : le piratage d'Alphabet, la chute de Micron et une « croix de la mort » pèsent sur Wall Street",
-   "s": "ChartMill",
-   "d": "2026-12-30",
-   "u": "https://www.chartmill.com/news/VLO/Chartmill-60353-stock-market-today-alphabet-gemini-hack-micron-death-cross-2026-12-30",
-   "a": "Google, Macro"
+   "u": "https://en.sedaily.com/world/2026/12/30/us-10-year-treasury-yield-tops-51-percent-intraday-as",
+   "a": "Taux"
   },
   {
    "t": "L'or recule vers 3 540 dollars, l'argent efface ses gains alors que le dollar se renforce et que les taux des Treasuries montent",
@@ -43,34 +57,6 @@
    "d": "2026-12-29",
    "u": "https://www.kitco.com/news/article/2026-12-29/gold-falls-toward-3540-silver-surrenders-gains-us-dollar-strengthens",
    "a": "Argent, Or"
-  },
-  {
-   "t": "Google annonce qu'un pirate a volé le code de deux modèles d'IA Gemini",
-   "s": "Yahoo Finance",
-   "d": "2026-12-29",
-   "u": "https://finance.yahoo.com/technology/article/google-says-hacker-stole-code-from-2-gemini-ai-models-144350942.html",
-   "a": "Google"
-  },
-  {
-   "t": "Des utilisateurs de Claude résilient, en colère, mais les investisseurs d'Anthropic ne vendent pas",
-   "s": "Yahoo Finance",
-   "d": "2026-12-29",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/claude-users-canceling-anger-anthropic-170713023.html",
-   "a": "Anthropic"
-  },
-  {
-   "t": "Rivian doit livrer 25 193 véhicules ce trimestre ; son record est de 19 248",
-   "s": "EVXL",
-   "d": "2026-12-29",
-   "u": "https://evxl.co/2026/12/29/rivian-25193-q4-deliveries-guidance-r2-majority/",
-   "a": "Rivian"
-  },
-  {
-   "t": "Les taux des Treasuries montent avant l'adjudication à 7 ans et les minutes de la Fed",
-   "s": "Quartz",
-   "d": "2026-12-29",
-   "u": "https://qz.com/treasury-yields-rise-7-year-auction-fed-minutes-122926",
-   "a": "Taux"
   },
   {
    "t": "L'or et l'argent se redressent avec le retour des acheteurs à bon compte, malgré un taux à 10 ans au-dessus de 5 %",
@@ -85,6 +71,20 @@
    "d": "2026-12-29",
    "u": "https://www.kitco.com/news/article/2026-12-29/investors-will-return-gold-and-silver-after-late-fed-pivot-pgms-will",
    "a": "Argent, Or"
+  },
+  {
+   "t": "Google annonce qu'un pirate a volé le code de deux modèles d'IA Gemini",
+   "s": "Yahoo Finance",
+   "d": "2026-12-29",
+   "u": "https://finance.yahoo.com/technology/article/google-says-hacker-stole-code-from-2-gemini-ai-models-144350942.html",
+   "a": "Google"
+  },
+  {
+   "t": "Rivian doit livrer 25 193 véhicules ce trimestre ; son record est de 19 248",
+   "s": "EVXL",
+   "d": "2026-12-29",
+   "u": "https://evxl.co/2026/12/29/rivian-25193-q4-deliveries-guidance-r2-majority/",
+   "a": "Rivian"
   }
  ]
 }
