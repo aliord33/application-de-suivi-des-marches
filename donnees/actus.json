@@ -1,27 +1,41 @@
 {
- "maj": "2026-12-30T08:04:54+00:00",
- "ouverture": "Londres",
+ "maj": "2026-12-30T13:08:00+00:00",
+ "ouverture": "New York",
  "items": [
   {
-   "t": "Prévision argent : XAG/USD rebondit au-dessus de 41,50 dollars, la tendance baissière persiste",
-   "s": "FXStreet",
-   "d": "2026-12-30T06:49:00+00:00",
-   "u": "https://www.fxstreet.com/news/silver-price-forecast-xag-usd-climbs-further-beyond-4150-bearish-potential-intact-202612300649",
+   "t": "Prévision argent : XAG/USD se retourne à la baisse avant les minutes de la Fed",
+   "s": "TMGM",
+   "d": "2026-12-30T11:31:00+00:00",
+   "u": "https://www.tmgm.com/en/analysis/market-news/article/silver-price-forecast-xag-usd-turns-upside-down-ahead-of-fomc-minutes-202612301131",
    "a": "Argent"
   },
   {
-   "t": "Où vont les cours du BTC, de l'ETH et du XRP à partir d'ici ?",
-   "s": "FXStreet",
-   "d": "2026-12-30T04:49:00+00:00",
-   "u": "https://fxstreet.com/cryptocurrencies/news/top-3-price-predictions-bitcoin-ethereum-ripple-btc-eth-and-xrp-bulls-are-losing-steam-202612300449",
-   "a": "Bitcoin, Ethereum"
+   "t": "Les taux de la zone euro restent proches de leurs plus hauts d'un mois, au terme d'une année 2026 marquée par l'inflation",
+   "s": "Yahoo Finance",
+   "d": "2026-12-30",
+   "u": "https://finance.yahoo.com/economy/policy/articles/euro-yields-hover-near-1-104207877.html",
+   "a": "Taux"
   },
   {
-   "t": "Prévision argent : XAG/USD évolue autour de 41,00 dollars sur fond de paris sur une Fed restrictive",
-   "s": "FXStreet",
-   "d": "2026-12-30T02:33:00+00:00",
-   "u": "https://www.fxstreet.com/news/silver-price-forecast-xag-usd-hovers-around-4100-amid-hawkish-fed-bets-202612300233",
-   "a": "Argent"
+   "t": "Treasuries et dollar stables avant les minutes de la Fed",
+   "s": "SWI swissinfo.ch",
+   "d": "2026-12-30",
+   "u": "https://www.swissinfo.ch/eng/treasuries-and-dollar-steady-ahead-of-fed-minutes:-markets-wrap/92612489",
+   "a": "Taux"
+  },
+  {
+   "t": "Le Bitcoin monte à 48 658 dollars avant les minutes de la Fed",
+   "s": "UkrMedia",
+   "d": "2026-12-30",
+   "u": "https://ukrmedia.news/en/economics/bitcoin-price-december-30-2026-btc-usd/",
+   "a": "Bitcoin"
+  },
+  {
+   "t": "Bourse : le piratage d'Alphabet, la chute de Micron et une « croix de la mort » pèsent sur Wall Street",
+   "s": "ChartMill",
+   "d": "2026-12-30",
+   "u": "https://www.chartmill.com/news/VLO/Chartmill-60353-stock-market-today-alphabet-gemini-hack-micron-death-cross-2026-12-30",
+   "a": "Google, Macro"
   },
   {
    "t": "L'or recule vers 3 540 dollars, l'argent efface ses gains alors que le dollar se renforce et que les taux des Treasuries montent",
@@ -31,31 +45,31 @@
    "a": "Argent, Or"
   },
   {
-   "t": "Wall Street clôture en baisse, un nouveau repli des géants de la tech pesant sur le marché",
-   "s": "Toledo Blade",
-   "d": "2026-12-29",
-   "u": "https://www.toledoblade.com/business/stock-market/2026/12/29/stocks-close-lower-wall-street-another-pullback-big-tech-shares-weighs-market/stories/20261229101",
-   "a": "Macro"
-  },
-  {
-   "t": "Pourquoi l'action Nvidia peine-t-elle à rebondir ?",
-   "s": "Invezz",
-   "d": "2026-12-29",
-   "u": "https://invezz.com/ie/news/2026/12/29/why-is-nvidia-stock-struggling-to-rally/",
-   "a": "Nvidia"
-  },
-  {
-   "t": "Le taux américain à 10 ans pourrait finir l'année au-dessus de 5 % pour la première fois depuis 2001",
-   "s": "CoinDesk",
-   "d": "2026-12-29",
-   "u": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001",
-   "a": "Taux"
-  },
-  {
-   "t": "Les taux de la zone euro montent vers leurs plus hauts d'un mois, les risques liés à Cuba s'estompant",
+   "t": "Google annonce qu'un pirate a volé le code de deux modèles d'IA Gemini",
    "s": "Yahoo Finance",
    "d": "2026-12-29",
-   "u": "https://finance.yahoo.com/economy/policy/articles/euro-yields-edge-higher-toward-100444205.html",
+   "u": "https://finance.yahoo.com/technology/article/google-says-hacker-stole-code-from-2-gemini-ai-models-144350942.html",
+   "a": "Google"
+  },
+  {
+   "t": "Des utilisateurs de Claude résilient, en colère, mais les investisseurs d'Anthropic ne vendent pas",
+   "s": "Yahoo Finance",
+   "d": "2026-12-29",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/claude-users-canceling-anger-anthropic-170713023.html",
+   "a": "Anthropic"
+  },
+  {
+   "t": "Rivian doit livrer 25 193 véhicules ce trimestre ; son record est de 19 248",
+   "s": "EVXL",
+   "d": "2026-12-29",
+   "u": "https://evxl.co/2026/12/29/rivian-25193-q4-deliveries-guidance-r2-majority/",
+   "a": "Rivian"
+  },
+  {
+   "t": "Les taux des Treasuries montent avant l'adjudication à 7 ans et les minutes de la Fed",
+   "s": "Quartz",
+   "d": "2026-12-29",
+   "u": "https://qz.com/treasury-yields-rise-7-year-auction-fed-minutes-122926",
    "a": "Taux"
   },
   {
@@ -71,13 +85,6 @@
    "d": "2026-12-29",
    "u": "https://www.kitco.com/news/article/2026-12-29/investors-will-return-gold-and-silver-after-late-fed-pivot-pgms-will",
    "a": "Argent, Or"
-  },
-  {
-   "t": "Que se passe-t-il mardi avec l'action Anthropic ?",
-   "s": "Benzinga",
-   "d": "2026-12-29",
-   "u": "https://www.benzinga.com/markets/tech/26/12/64478042/whats-going-on-with-anthropic-stock-tuesday",
-   "a": "Anthropic"
   }
  ]
 }
