@@ -1,7 +1,28 @@
 {
- "maj": "2026-12-30T00:14:00+00:00",
- "ouverture": "Tokyo",
+ "maj": "2026-12-30T08:04:54+00:00",
+ "ouverture": "Londres",
  "items": [
+  {
+   "t": "Prévision argent : XAG/USD rebondit au-dessus de 41,50 dollars, la tendance baissière persiste",
+   "s": "FXStreet",
+   "d": "2026-12-30T06:49:00+00:00",
+   "u": "https://www.fxstreet.com/news/silver-price-forecast-xag-usd-climbs-further-beyond-4150-bearish-potential-intact-202612300649",
+   "a": "Argent"
+  },
+  {
+   "t": "Où vont les cours du BTC, de l'ETH et du XRP à partir d'ici ?",
+   "s": "FXStreet",
+   "d": "2026-12-30T04:49:00+00:00",
+   "u": "https://fxstreet.com/cryptocurrencies/news/top-3-price-predictions-bitcoin-ethereum-ripple-btc-eth-and-xrp-bulls-are-losing-steam-202612300449",
+   "a": "Bitcoin, Ethereum"
+  },
+  {
+   "t": "Prévision argent : XAG/USD évolue autour de 41,00 dollars sur fond de paris sur une Fed restrictive",
+   "s": "FXStreet",
+   "d": "2026-12-30T02:33:00+00:00",
+   "u": "https://www.fxstreet.com/news/silver-price-forecast-xag-usd-hovers-around-4100-amid-hawkish-fed-bets-202612300233",
+   "a": "Argent"
+  },
   {
    "t": "L'or recule vers 3 540 dollars, l'argent efface ses gains alors que le dollar se renforce et que les taux des Treasuries montent",
    "s": "Kitco",
@@ -10,25 +31,32 @@
    "a": "Argent, Or"
   },
   {
-   "t": "Bourse du 29 décembre : les valeurs technologiques tirent le marché vers le bas",
-   "s": "StockTitan",
+   "t": "Wall Street clôture en baisse, un nouveau repli des géants de la tech pesant sur le marché",
+   "s": "Toledo Blade",
    "d": "2026-12-29",
-   "u": "https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026",
+   "u": "https://www.toledoblade.com/business/stock-market/2026/12/29/stocks-close-lower-wall-street-another-pullback-big-tech-shares-weighs-market/stories/20261229101",
    "a": "Macro"
   },
   {
-   "t": "L'adjudication de Treasuries à 7 ans attire une demande inférieure à la moyenne",
-   "s": "RTTNews",
+   "t": "Pourquoi l'action Nvidia peine-t-elle à rebondir ?",
+   "s": "Invezz",
    "d": "2026-12-29",
-   "u": "https://www.rttnews.com/3725924/seven-year-note-auction-attracts-below-average-demand.aspx",
+   "u": "https://invezz.com/ie/news/2026/12/29/why-is-nvidia-stock-struggling-to-rally/",
+   "a": "Nvidia"
+  },
+  {
+   "t": "Le taux américain à 10 ans pourrait finir l'année au-dessus de 5 % pour la première fois depuis 2001",
+   "s": "CoinDesk",
+   "d": "2026-12-29",
+   "u": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001",
    "a": "Taux"
   },
   {
-   "t": "L'action Alphabet baisse, Google révélant le vol du code de deux modèles d'IA Gemini",
-   "s": "Invezz",
+   "t": "Les taux de la zone euro montent vers leurs plus hauts d'un mois, les risques liés à Cuba s'estompant",
+   "s": "Yahoo Finance",
    "d": "2026-12-29",
-   "u": "https://invezz.com/en-ae/news/2026/12/29/alphabet-stock-falls-as-google-reveals-theft-of-code-from-two-gemini-ai-models/",
-   "a": "Google"
+   "u": "https://finance.yahoo.com/economy/policy/articles/euro-yields-edge-higher-toward-100444205.html",
+   "a": "Taux"
   },
   {
    "t": "L'or et l'argent se redressent avec le retour des acheteurs à bon compte, malgré un taux à 10 ans au-dessus de 5 %",
@@ -45,46 +73,11 @@
    "a": "Argent, Or"
   },
   {
-   "t": "Le taux américain à 10 ans dépasse 5,06 %, les investisseurs attendent les minutes de la Fed",
-   "s": "CNBC",
-   "d": "2026-12-29",
-   "u": "https://www.cnbc.com/2026/12/29/treasury-yields-holiday-week.html",
-   "a": "Taux"
-  },
-  {
-   "t": "Le retour du Bitcoin à 50 000 dollars s'essouffle face à trois risques majeurs",
-   "s": "Invezz",
-   "d": "2026-12-29",
-   "u": "https://invezz.com/news/2026/12/29/bitcoins-50000-comeback-falters-as-three-major-risks-emerge/",
-   "a": "Bitcoin"
-  },
-  {
-   "t": "Une estimation record des dépenses de TSMC signale que la manne de 1 400 milliards de dollars d'investissements dans l'IA continuera en 2027",
-   "s": "Fortune",
-   "d": "2026-12-29",
-   "u": "https://fortune.com/2026/12/29/tsmc-ai-capex-estimate-2027",
-   "a": "TSMC"
-  },
-  {
    "t": "Que se passe-t-il mardi avec l'action Anthropic ?",
    "s": "Benzinga",
    "d": "2026-12-29",
    "u": "https://www.benzinga.com/markets/tech/26/12/64478042/whats-going-on-with-anthropic-stock-tuesday",
    "a": "Anthropic"
-  },
-  {
-   "t": "L'action Lululemon est 81 % sous son record après des fêtes « terribles »",
-   "s": "24/7 Wall St.",
-   "d": "2026-12-29",
-   "u": "https://247wallst.com/investing/2026/12/29/lululemon-stock-is-81-below-its-record-after-a-terrible-holiday/",
-   "a": "Lululemon"
-  },
-  {
-   "t": "Rivian doit livrer 25 193 véhicules ce trimestre ; son record est de 19 248",
-   "s": "EVXL",
-   "d": "2026-12-29",
-   "u": "https://evxl.co/2026/12/29/rivian-25193-q4-deliveries-guidance-r2-majority/",
-   "a": "Rivian"
   }
  ]
 }
