@@ -47,11 +47,12 @@ header:has(+ .affluence) { margin-bottom: 0; padding-bottom: 8px; }
 .carte { padding: 16px; }
 .pastille { width: 32px; height: 32px; border-radius: 9px; background: var(--ton); color: #fff; display: grid; place-items: center; flex: none; }
 .pastille svg { width: 21px; height: 21px; }
-.concert { --ton: #9a3fc4; } .sport { --ton: #24863c; } .salon { --ton: #c65a00; } .trafic { --ton: #d0312d; } .travaux { --ton: #b45309; } .ok { --ton: #1a7f37; } .neutre { --ton: #6b6b73; }
+.concert { --ton: #9a3fc4; } .sport { --ton: #24863c; } .salon { --ton: #c65a00; } .trafic { --ton: #d0312d; } .trains { --ton: #0a66c2; } .journee { --ton: #1a7f37; } .travaux { --ton: #b45309; } .ok { --ton: #1a7f37; } .neutre { --ton: #6b6b73; }
 
 .tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); gap: 12px; }
 .tuile { margin: 0; padding: 14px; text-align: left; display: grid; grid-template-columns: 1fr auto; row-gap: 10px; align-items: center; }
-.tuile b { font-size: 36px; line-height: 36px; letter-spacing: -.02em; }
+.tuile b { white-space: nowrap; font-size: 36px; line-height: 36px; letter-spacing: -.02em; }
+.tuile b.somme { font-size: 27px; }
 .tuile > span:last-child { grid-column: 1 / -1; font-weight: 600; }
 .tuile .gris { display: block; font-weight: 400; }
 
@@ -71,7 +72,7 @@ summary .gris { white-space: normal; display: -webkit-box; -webkit-box-orient: v
 details[open] summary .gris { -webkit-line-clamp: none; }
 /* Agenda : le titre passe sous le lieu et l'heure, sur toute la largeur. */
 .evenement { flex-wrap: wrap; row-gap: 0; }
-.evenement > div .gris { white-space: normal; }
+.evenement > div .gris, .souple .gris { white-space: normal; }
 .evenement .titre { flex: 0 0 100%; padding-left: 44px; }
 .ligne > .droite { flex: none; text-align: right; white-space: nowrap; }
 .droite b { display: block; }
@@ -106,7 +107,7 @@ main > p.gris { font-size: 14px; line-height: 1.4; padding: 0 16px; margin: 14px
 .segments button::after { content: ""; position: absolute; inset: -3px 0; }
 .segments button[aria-pressed=true] { background: var(--carte); font-weight: 600; box-shadow: 0 1px 3px #0003; }
 @media (prefers-color-scheme: dark) { .segments button[aria-pressed=true] { background: #636366; } }
-:is(.choix, .segments, .bouton) + :is(.liste, .carte) { margin-top: 14px; }
+:is(.choix, .segments, .bouton) + :is(.liste, .carte, #bilan) { margin-top: 14px; }
 
 /* Formulaires : toute la ligne se touche, la valeur est à droite, comme dans les Réglages d'iOS. */
 form.carte { padding: 0; overflow: hidden; }

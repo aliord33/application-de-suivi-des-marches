@@ -3,7 +3,8 @@ process.env.TZ = "Europe/Paris"
 import test from "node:test"
 import assert from "node:assert/strict"
 import { readdirSync, readFileSync } from "node:fs"
-import { affluence, classerStations, lireEvenements, lireFootball, lirePerturbations, lireStations, urlEvenements, urlFootball } from "./public/donnees.js"
+import { affluence, classerStations, lireEvenements, lireFootball, lirePerturbations, lireStations, lireTrains, urlEvenements, urlFootball } from "./public/donnees.js"
+import { bilan, entre, fraisFixes, jourDeTravail, meilleursJours } from "./public/journee.js"
 
 const maintenant = new Date("2026-12-24T15:00")
 const ligne = (titre, lieu, seances, ville = "PARIS") => ({
@@ -140,4 +141,44 @@ test("ouverture sans réseau : sw.js garde tous les fichiers de l'appli", () => 
   const fichiers = readdirSync(new URL("public", import.meta.url)).filter((f) => /\.(js|css)$/.test(f) && f !== "sw.js")
   // ScoreCourse.js n'est copié ici qu'à la mise en ligne (prepare-site).
   assert.deepEqual(JSON.parse(gardes).sort(), [...new Set(["./", "ScoreCourse.js", ...fichiers])].sort())
+})
+
+/** Écrit un message protobuf : [numéro, nombre | texte | sous-message]. */
+function proto(...champs) {
+  const entier = (n) => { const o = []; do { o.push((n % 128) + (n > 127 ? 128 : 0)); n = Math.floor(n / 128) } while (n); return o }
+  return champs.flatMap(([n, v]) => (typeof v === "number" ? [...entier(n * 8), ...entier(v)] : (() => {
+    const o = typeof v === "string" ? [...Buffer.from(v)] : v
+    return [...entier(n * 8 + 2), ...entier(o.length), ...o]
+  })()))
+}
+
+test("trains : arrivées des 2 heures, retard, rames doubles ; départs, TER et suppressions écartés", () => {
+  const t = +new Date("2026-12-31T10:00:00Z") / 1000
+  const arret = (stop, minutes, retard = 0, relation = 0) => [2, proto([2, proto([1, retard], [2, t + minutes * 60])], [4, `StopPoint:OCE${stop}`], [5, relation])]
+  const course = (relation, ...arrets) => [2, proto([1, "id"], [3, proto([1, proto([4, relation])], ...arrets)])]
+  const origine = arret("TGV INOUI-87755009", -100)
+  const flux = new Uint8Array(proto(
+    course(0, origine, arret("TGV INOUI-87686006", 20, 900)), course(0, origine, arret("TGV INOUI-87686006", 20, 900)),
+    course(0, arret("OUIGO-87391003", 5), arret("OUIGO-87755009", 90)), // part de Montparnasse
+    course(3, origine, arret("TGV INOUI-87391003", 30)), course(0, origine, arret("TGV INOUI-87391003", 30, 0, 1)),
+    course(0, origine, arret("Train TER-87686006", 10)), course(0, origine, arret("INTERCITES-87547000", 130)), course(0, origine, arret("OUIGO-87393702", 10), arret("OUIGO-87391003", 25)),
+  ))
+  assert.deepEqual(lireTrains(flux, new Date(t * 1000)).map((x) => [x.gare, x.train, x.retard, x.nombre]),
+    [["Massy TGV", "Ouigo", 0, 1], ["Gare de Lyon", "TGV", 15, 2], ["Montparnasse", "Ouigo", 0, 1]])
+  assert.throws(() => lireTrains(flux.subarray(0, 40), new Date(t * 1000)))
+})
+
+test("ma journée : frais répartis, moyennes sans les cases vides, nuit rattachée à la veille", () => {
+  const f = { locationMois: 520, nettoyageSemaine: 30, joursSemaine: 6, partCotisations: 10 } // 520 × 12 / 52 = 120 par semaine
+  assert.equal(fraisFixes(f), 25)
+  const j = { gains: 200, heures: 10, km: 200, carburant: 30, autres: 5 }
+  const b = bilan([j], f)
+  assert.deepEqual([b.frais, b.benefice, b.parHeure, b.parKm], [80, 120, 12, 0.6])
+  assert.equal(bilan([j, { gains: 500 }], f).parHeure, 12)
+  assert.equal(bilan([{ gains: 100 }], f).parHeure, null)
+  assert.equal(jourDeTravail(new Date(2027, 0, 1, 3)), "2026-12-31")
+  assert.equal(jourDeTravail(new Date(2027, 0, 1, 8)), "2027-01-01")
+  const toutes = { "2026-12-28": j, "2026-12-31": { ...j, gains: 300 }, "2026-12-30": { heures: 3 } }
+  assert.equal(entre(toutes, "2026-12-28", "2026-12-31").length, 2)
+  assert.deepEqual(meilleursJours(entre(toutes, "2026-12-01", "2026-12-31"), f).map((m) => m.jour), [4, 1])
 })

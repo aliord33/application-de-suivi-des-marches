@@ -2,7 +2,7 @@
 
 https://score-course.expo.app — sur iPhone : Safari › Partager › « Sur l'écran d'accueil ».
 
-Pages : affluence estimée, agenda des grandes salles, trafic par ligne, carburant, calcul d'une course. Le téléphone interroge directement les sources publiques ; réglages et jeton restent dans le navigateur, sauf si les alertes sont activées (serveur personnel, `../alertes`).
+Pages : affluence estimée, agenda des grandes salles, trafic par ligne, carburant, calcul d'une course, arrivées des trains, « Ma journée » (bénéfice réel, saisi à la main, gardé sur le téléphone). Le téléphone interroge directement les sources publiques ; réglages et jeton restent dans le navigateur, sauf si les alertes sont activées (serveur personnel, `../alertes`).
 
 | Donnée | Source | Limite |
 |---|---|---|
@@ -10,6 +10,7 @@ Pages : affluence estimée, agenda des grandes salles, trafic par ligne, carbura
 | Ligue 1 à domicile (PSG, Paris FC) | openfootball | heure souvent absente loin du match ; ni coupes ni rugby |
 | Carburant | data.economie.gouv.fr | prix déclarés, écartés après 7 jours |
 | RER, trains, métros, trams | PRIM, Île-de-France Mobilités | jeton gratuit personnel |
+| Arrivées TGV, Ouigo, Intercités | SNCF, GTFS-RT via proxy.transport.data.gouv.fr | 750 ko par lecture sans le serveur des alertes ; Eurostar souvent absents |
 
 **Estimations** : le niveau habituel par heure, les capacités des salles et les heures de sortie (`public/donnees.js`) sont des hypothèses, pas des mesures.
 

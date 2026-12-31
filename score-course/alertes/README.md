@@ -8,3 +8,5 @@ Petit serveur Cloudflare (offre gratuite) qui prévient le chauffeur, appli ferm
 - **Accès** : un seul chauffeur. Son jeton PRIM sert de mot de passe et reste dans la mémoire du serveur, jamais dans ce dépôt. Un autre jeton n'est accepté que depuis le même téléphone, ou si l'ancien est révoqué : tout est alors effacé.
 
 Test : `npm test`. Gares : `node gares.mjs`. Mise en ligne : `npm run deploy` avec `CLOUDFLARE_API_TOKEN`, puis reporter l'adresse dans `SERVEUR` (`../web/public/app.js`).
+
+`GET /trafic` et `GET /trains` (réservés au chauffeur abonné) renvoient à l'appli un résumé de quelques ko, au lieu de la source entière. Gardé 90 s en mémoire vive.

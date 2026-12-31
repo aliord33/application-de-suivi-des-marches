@@ -2,7 +2,7 @@
 const test = require("node:test")
 const assert = require("node:assert/strict")
 const {
-  REGLAGES, lireOffre, analyser, reference, meilleurTaux, memoriser, moment, correctionApprise, chrono, noterDurees, rejuger,
+  REGLAGES, lireOffre, analyser, reference, meilleurTaux, memoriser, moment, correctionApprise, ouEtQuand, chrono, noterDurees, rejuger,
   brutActuel, minutesAvecTrafic,
 } = require("./ScoreCourse.js")
 const { simuler, strategies, scenarios } = require("./simulation.js")
@@ -301,4 +301,12 @@ test("la simulation confirme la stratégie", () => {
     assert.ok(gain("marché appris, orange et vert") >= gain("tout accepter"), nom)
     assert.ok(gain("marché appris, orange et vert") > gain("30 €/h et 1 €/min"), nom)
   }
+})
+
+test("où et quand : classé par gain horaire, à partir de 5 offres", () => {
+  const offre = (heure, dep, net) => ({ t: +new Date(2026, 11, 29, heure), net, min: 30, dep })
+  const offres = [...Array(5).fill(offre(19, "75", 15)), ...Array(5).fill(offre(10, "91", 10)), offre(4, "93", 90)]
+  const { ou, quand } = ouEtQuand(offres)
+  assert.deepEqual(quand.map((g) => [g.nom, g.offres, g.taux]), [["18 h – 21 h", 5, 30], ["9 h – 12 h", 5, 20]])
+  assert.deepEqual(ou.map((g) => g.nom), ["Paris", "Essonne"])
 })

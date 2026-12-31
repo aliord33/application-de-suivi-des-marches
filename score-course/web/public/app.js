@@ -1,7 +1,8 @@
 import {
-  affluence, CARBURANTS, classerStations, distanceKm, libelleAffluence, lireEvenements, lireFootball, lirePerturbations, lireStations,
-  URL_PERTURBATIONS, urlCarburant, urlEvenements, urlFootball,
+  affluence, CARBURANTS, classerStations, distanceKm, libelleAffluence, lireEvenements, lireFootball, lirePerturbations, lireStations, lireTrains,
+  URL_PERTURBATIONS, URL_TRAINS, urlCarburant, urlEvenements, urlFootball,
 } from "./donnees.js"
+import { bilan, cleJour, dateDe, entre, fraisFixes, jourDeTravail, meilleursJours } from "./journee.js"
 
 const JOURS = 7
 /** Serveur des alertes (dossier ../alertes). Vide : la carte « Alertes » n'est pas affichée. */
@@ -45,7 +46,7 @@ function retrouver(nom, heuresMax) {
   const { date, valeur } = lire(MEMOIRE + nom, {})
   if (!Array.isArray(valeur) || !(Date.now() - date < heuresMax * 36e5)) return null
   recues[nom] = date
-  for (const o of valeur) for (const c of ["debut", "fin", "maj"]) if (o[c]) o[c] = new Date(o[c])
+  for (const o of valeur) for (const c of ["debut", "fin", "maj", "heure"]) if (o[c]) o[c] = new Date(o[c])
   return valeur
 }
 const age = (nom) => Math.max(0, Math.round((Date.now() - (recues[nom] ?? 0)) / 60000))
@@ -53,7 +54,7 @@ const ilYa = (minutes) => (minutes < 60 ? `il y a ${minutes} min` : minutes < 14
 /** Prévient quand les données affichées datent. Toujours présent : le reste de la page ne se décale pas dans la liste. */
 const fraicheur = (nom, minutes) => (recues[nom] && age(nom) > minutes ? `<p class="gris">Dernières informations reçues ${ilYa(age(nom))}.</p>` : "<p hidden></p>")
 
-const PAR_DEFAUT = { ...REGLAGES, coutParKm: 0.12, carburant: "e10", clePrim: "", alertes: false, rayonKm: 5 }
+const PAR_DEFAUT = { ...REGLAGES, coutParKm: 0.12, carburant: "e10", clePrim: "", alertes: false, rayonKm: 5, locationMois: 0, nettoyageSemaine: 0, joursSemaine: 6, partCotisations: 0 }
 const gardes = lire("reglages", {})
 if (!gardes.v) {
   // La première version gardait aussi les valeurs par défaut : elles masqueraient les nouvelles.
@@ -70,6 +71,7 @@ const etat = {
   onglet: "accueil", filtre: "tout", jour: "", recherchePosition: false,
   evenements: null, agenda: null, football: null, erreurEvenements: false, footballAbsent: false,
   lignes: null, erreurTrafic: "",
+  trains: null, erreurTrains: false, gare: "", jourSaisi: "",
   stations: null, erreurCarburant: "", position: null, positionLue: 0,
   alertes: null, erreurAlertes: "", alertesOccupees: false,
   course: { prix: "", approcheMin: "", approcheKm: "", km: "", depart: "", arrivee: "", arrets: "" },
@@ -103,6 +105,7 @@ const TRACES = {
   trafic: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4M9 14h.01M15 14h.01"/>',
   carburant: '<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 8h4M14 11h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
   calcul: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+  journee: '<path d="M17 6.5A7 7 0 1 0 17 17.5M3 10.5h10M3 13.5h10"/>',
   concert: '<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
   sport: '<circle cx="12" cy="12" r="9"/><path d="M12 8l3.8 2.8-1.5 4.4H9.7l-1.5-4.4zM12 8V3M15.8 10.8l4.8-1.5M14.3 15.2l3 4M9.7 15.2l-3 4M8.2 10.8L3.4 9.3"/>',
   salon: '<path d="M3 9l2-5h14l2 5M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8M10 20v-4h4v4"/>',
@@ -112,6 +115,7 @@ const TRACES = {
   probleme: '<path d="M12 4L2.5 20h19zM12 10v5M12 17.6v.01"/>',
   fermer: '<path d="M6 6l12 12M18 6L6 18"/>',
 }
+TRACES.trains = TRACES.trafic
 const icone = (nom) => `<svg viewBox="0 0 24 24" aria-hidden="true">${TRACES[nom]}</svg>`
 const pastille = (nom, ton = nom) => `<span class="pastille ${ton}">${icone(nom)}</span>`
 /** Rien à lister, ou une panne : une icône et une phrase. */
@@ -142,8 +146,11 @@ function pageAccueil() {
     const e = duJour.filter((x) => x.type === type && x.heureConnue !== false && x.fin > maintenant).sort((a, b) => a.fin - b.fin)[0]
     return e ? `${type === "salon" ? "ferme" : "sortie"} ≈ ${heure(e.fin)}` : aucune
   }
+  const trainsAVenir = etat.trains?.filter((t) => t.heure > maintenant)
+  const jour = journees()[jourDeTravail(maintenant)]
+  const aujourdhui = jour?.gains > 0 && bilan([jour], reglages)
   const tuile = (page, ic, nom, valeur, detail, filtre = "") =>
-    `<button class="tuile" data-page="${page}" data-filtre="${filtre}">${pastille(ic)}<b${valeur === null ? ' class="attente"' : ""}>${valeur ?? "–"}</b><span>${nom}<span class="gris">${detail}</span></span></button>`
+    `<button class="tuile" data-page="${page}" data-filtre="${filtre}">${pastille(ic)}<b${valeur === null ? ' class="attente"' : /€/.test(valeur) ? ' class="somme"' : ""}>${valeur ?? "–"}</b><span>${nom}<span class="gris">${detail}</span></span></button>`
   return `
     <header><h1>Score Course</h1><button class="rond" data-page="reglages" aria-label="Réglages">${icone("reglages")}</button></header>
     <section class="affluence">
@@ -162,6 +169,8 @@ function pageAccueil() {
       ${tuile("agenda", "salon", "Salons", nombre("salon"), prochaine("salon", "aucun ouvert"), "salon")}
       ${tuile("trafic", "trafic", "Perturbations", etat.lignes ? incidentsReels().length : reglages.clePrim && !etat.erreurTrafic ? null : "–",
     !reglages.clePrim ? "à activer" : !etat.lignes ? etat.erreurTrafic ? "indisponible" : "chargement…" : age("lignes") > 15 ? ilYa(age("lignes")) : incidentsReels().slice(0, 2).map((l) => h(l.nom)).join(", ") || "aucune ligne")}
+      ${tuile("trains", "trains", "Trains", trainsAVenir && age("trains") < 20 ? trainsAVenir.filter((t) => t.heure - maintenant < 36e5).length : "–", trainsAVenir && age("trains") < 20 ? "arrivées dans l'heure" : "arrivées en gare")}
+      ${tuile("journee", "journee", "Ma journée", aujourdhui ? `${entier(aujourdhui.benefice)}\u00a0€` : "–", aujourdhui ? "bénéfice du jour" : "à remplir")}
     </div>
     <p class="gris">Affluence estimée d'après les habitudes de la journée et les sorties de salles. Distances à vol d'oiseau.</p>`
 }
@@ -320,6 +329,87 @@ function resultat() {
     <p>${euros(r.memo.net)} € nets, voiture déduite (${euros(reglages.coutParKm)}\u00a0€/km)</p></div>`
 }
 
+const RAFRAICHIR_TRAINS = 5 // minutes
+
+function pageTrains() {
+  const maintenant = new Date()
+  const trains = (etat.trains || []).filter((t) => t.heure > maintenant)
+  const gares = [...new Set(trains.map((t) => t.gare))].sort((a, b) => a.localeCompare(b, "fr"))
+  const choisis = gares.includes(etat.gare) ? trains.filter((t) => t.gare === etat.gare) : trains
+  const ligne = (t) => `
+    <a class="ligne sortie souple" href="${itineraire(t)}">
+      <div><b>${h(t.gare)}</b><span class="gris">${h(t.train)}${t.nombre > 1 ? ` × ${t.nombre}` : ""} · ${heure(t.heure)}${t.retard >= 5 ? ` · <span class="orange">+${t.retard} min</span>` : ""}${loin(t)}</span></div>
+      <div class="droite"><span class="gris">dans</span><b${t.heure - maintenant < 30 * 60000 ? ' class="vert"' : ""}>${dans(t.heure)}</b></div>
+    </a>`
+  return `
+    <header><h1>Trains</h1><button class="rond" data-page="accueil" aria-label="Fermer les trains">${icone("fermer")}</button></header>${fraicheur("trains", 10)}
+    ${gares.length ? `<div class="choix">${["", ...gares].map((g) => `<button data-gare="${h(g)}" aria-pressed="${g === (gares.includes(etat.gare) ? etat.gare : "")}">${h(g || "Toutes")}</button>`).join("")}</div>` : ""}
+    ${choisis.length ? `<div class="liste">${choisis.slice(0, 40).map(ligne).join("")}</div>`
+    : etat.erreurTrains ? message("Trains indisponibles. Vérifiez votre connexion.", "probleme", "travaux") : etat.trains ? message("Aucune arrivée connue dans les 2 heures.", "trains", "neutre") : ATTENTE}
+    <p class="gris">Arrivées des 2 prochaines heures, retards compris (+) : TGV, Ouigo, Intercités. Source SNCF ; un train peut manquer, surtout les Eurostar. Touchez une ligne pour y aller avec Waze.</p>`
+}
+
+// ---------- Ma journée ----------
+
+const journees = () => lire("journees", {})
+const SAISIES = [["gains", "Gains nets de frais (€)", "ex. 210,50"], ["heures", "Heures en ligne", "ex. 10,5"], ["km", "Km parcourus", "ex. 240"], ["carburant", "Carburant (€)", "ex. 30"], ["autres", "Autres frais (€)", "0"]]
+const nombreOuVide = (n) => (n || n === 0 ? h(String(n).replace(".", ",")) : "")
+const jourChoisi = () => etat.jourSaisi || jourDeTravail(new Date())
+const entier = (n) => `${n < 0 ? "−" : ""}${Math.abs(Math.round(n)).toLocaleString("fr-FR")}`
+
+/** Partie calculée de la page, seule réécrite pendant la saisie. */
+function bilanJour() {
+  const toutes = journees()
+  const jour = toutes[jourChoisi()]
+  if (!(jour?.gains > 0)) return `<div class="resultat neutre"><p>Remplissez vos gains du jour, tels qu'affichés par Uber.</p></div>`
+  const b = bilan([jour], reglages)
+  const bloc = (valeur, unite) => `<div><b>${valeur}</b>${unite}</div>`
+  return `<div class="resultat ${b.benefice > 0 ? "vert" : "rouge"}"><strong>Bénéfice du jour</strong>${bloc(entier(b.benefice), "€")}${bloc(b.parHeure === null ? "–" : entier(b.parHeure), "€/h")}${bloc(b.parKm === null ? "–" : euros(b.parKm), "€/km")}
+    <p>${entier(b.gains)} € de gains − ${entier(b.frais)} € de frais</p></div>`
+}
+
+function bilanPeriodes() {
+  const toutes = journees()
+  const jour = dateDe(jourChoisi())
+  const decaler = (n) => cleJour(new Date(jour.getFullYear(), jour.getMonth(), jour.getDate() + n, 12))
+  const lundi = -((jour.getDay() + 6) % 7)
+  const mois = cleJour(jour).slice(0, 7)
+  const ligne = (nom, l) => {
+    const b = bilan(l, reglages)
+    return `<div class="ligne souple"><div><b>${nom}</b><span class="gris">${b.jours} jour${b.jours > 1 ? "s" : ""} · ${euros(b.heures, 1)} h · ${entier(b.gains)} € de gains</span></div>
+      <div class="droite prix"><b class="${b.benefice > 0 ? "vert" : "rouge"}">${entier(b.benefice)} €</b><span class="gris">${b.parHeure === null ? "" : `${entier(b.parHeure)} €/h`}</span></div></div>`
+  }
+  const semaine = entre(toutes, decaler(lundi), decaler(lundi + 6))
+  const duMois = entre(toutes, `${mois}-01`, `${mois}-31`)
+  const meilleurs = meilleursJours(entre(toutes, decaler(-60), decaler(0)), reglages)
+  const nomJour = (j) => ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"][j]
+  return `${duMois.length || semaine.length ? `<h2>Bénéfice</h2><div class="liste">${semaine.length ? ligne("Semaine", semaine) : ""}${duMois.length ? ligne(jour.toLocaleDateString("fr-FR", { month: "long", year: "numeric" }).replace(/^./, (c) => c.toUpperCase()), duMois) : ""}</div>` : ""}
+    ${meilleurs.length > 1 ? `<h2>Vos meilleurs jours</h2><div class="liste">${meilleurs.map((m, i) => `<div class="ligne"><div><b>${nomJour(m.jour)}</b><span class="gris">${m.jours} journée${m.jours > 1 ? "s" : ""}</span></div><div class="droite prix"><b${i ? "" : ' class="vert"'}>${entier(m.parHeure)} €/h</b></div></div>`).join("")}</div><p class="gris">Sur 60 jours, frais déduits.</p>` : ""}`
+}
+
+function pageJournee() {
+  const choisi = jourChoisi()
+  const valeurs = journees()[choisi] || {}
+  const dernier = dateDe(jourDeTravail(new Date()))
+  const jours = Array.from({ length: 14 }, (_, i) => cleJour(new Date(dernier.getFullYear(), dernier.getMonth(), dernier.getDate() - i, 12)))
+  const nom = (cle, i) => ["Aujourd'hui", "Hier"][i] || dateDe(cle).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" })
+  const frais = (cle, texte) => `<label>${texte}<input name="${cle}" inputmode="decimal" autocomplete="off" value="${nombreOuVide(reglages[cle])}"></label>`
+  return `
+    <header><h1>Ma journée</h1><button class="rond" data-page="accueil" aria-label="Fermer ma journée">${icone("fermer")}</button></header>
+    <div class="choix">${jours.map((cle, i) => `<button data-date="${cle}" aria-pressed="${cle === choisi}">${nom(cle, i)}</button>`).join("")}</div>
+    <div id="bilan" aria-live="polite">${bilanJour()}</div>
+    <form class="carte" id="journee" data-jour-saisi="${choisi}">
+      ${SAISIES.map(([cle, texte, exemple]) => `<label>${texte}<input name="${cle}" inputmode="decimal" autocomplete="off" placeholder="${exemple}" value="${nombreOuVide(valeurs[cle])}"></label>`).join("")}
+    </form>
+    <div id="periodes">${bilanPeriodes()}</div>
+    <h2>Vos frais fixes</h2>
+    <form class="carte" id="frais">
+      ${frais("locationMois", "Location par mois (€)")}${frais("nettoyageSemaine", "Nettoyage par semaine (€)")}${frais("joursSemaine", "Jours travaillés par semaine")}${frais("partCotisations", "Cotisations et impôts (%)")}
+    </form>
+    <p class="gris" id="parJour">${partFixe()}</p>`
+}
+const partFixe = () => `Soit ${entier(fraisFixes(reglages))} € par jour travaillé.${reglages.partCotisations ? "" : " Bénéfice avant cotisations et impôts."} Tout reste sur ce téléphone.`
+
 function pageReglages() {
   const champ = (cle, nom) => `<label>${nom}<input name="${cle}" inputmode="decimal" value="${h(String(reglages[cle]).replace(".", ","))}"></label>`
   return `
@@ -333,7 +423,7 @@ function pageReglages() {
     ${reglages.clePrim ? `<button class="bouton danger" id="oublier">Effacer mon jeton Trafic</button>` : ""}`
 }
 
-const PAGES = { accueil: pageAccueil, agenda: pageAgenda, trafic: pageTrafic, carburant: pageCarburant, calcul: pageCalcul, reglages: pageReglages }
+const PAGES = { accueil: pageAccueil, agenda: pageAgenda, trafic: pageTrafic, carburant: pageCarburant, calcul: pageCalcul, reglages: pageReglages, trains: pageTrains, journee: pageJournee }
 
 /** Remplace seulement les morceaux qui ont changé : pas de saut, pas de toucher perdu. Rend les morceaux neufs. */
 function poser(parent, html) {
@@ -456,7 +546,8 @@ async function chargerTrafic() {
 }
 async function lireTrafic(cle) {
   try {
-    const lignes = lirePerturbations(await json(URL_PERTURBATIONS, { headers: { apikey: cle } }, 20000), new Date()) // plusieurs Mo
+    // Alertes activées : le serveur connaît déjà le jeton et renvoie un résumé, au lieu de plusieurs Mo.
+    const lignes = (await parServeur("/trafic"))?.lignes || lirePerturbations(await json(URL_PERTURBATIONS, { headers: { apikey: cle } }, 20000), new Date())
     if (cle !== reglages.clePrim) return // jeton effacé ou changé entre-temps
     for (const i of lignes.flatMap((l) => l.incidents)) {
       i.titre = sansHtml(i.titre)
@@ -479,6 +570,27 @@ async function lireTrafic(cle) {
   }
   rafraichir("accueil", "trafic")
 }
+
+/** Résumé préparé par le serveur des alertes, ou null : on lit alors la source nous-mêmes. */
+const parServeur = (chemin) => (SERVEUR && reglages.alertes ? json(SERVEUR + chemin, { headers: { "x-cle": reglages.clePrim } }, 12000).catch(() => null) : null)
+
+/** `direct` : près d'1 Mo sans le serveur, donc seulement quand la page Trains est ouverte. */
+const chargerTrains = (direct) => uneFois("trains", async () => {
+  try {
+    const recu = await parServeur("/trains")
+    if (recu) etat.trains = recu.trains.map((t) => ({ ...t, heure: new Date(t.heure) }))
+    else if (direct) {
+      const reponse = await fetch(URL_TRAINS, { signal: AbortSignal.timeout?.(20000) })
+      if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`)
+      etat.trains = lireTrains(new Uint8Array(await reponse.arrayBuffer()), new Date())
+    } else return
+    etat.erreurTrains = false
+    conserver("trains", etat.trains)
+  } catch (e) {
+    etat.erreurTrains = true
+  }
+  rafraichir("accueil", "trains")
+})
 
 /** Signale les incidents apparus depuis la dernière lecture, avec le nom des lignes. */
 function annoncerNouveautes() {
@@ -677,6 +789,7 @@ const ouvrir = (page) => {
   afficher()
   scrollTo(0, 0)
   if (page === "carburant" && (!etat.stations || age(nomStations()) >= 30)) chargerCarburant()
+  if (page === "trains" && age("trains") >= 1) chargerTrains(true)
 }
 navigator.serviceWorker?.addEventListener("message", (e) => (e.data?.maj ? versionPrete() : ouvrir(e.data?.page)))
 
@@ -712,6 +825,12 @@ document.addEventListener("click", (e) => {
     ouvrir(b.dataset.page)
   } else if (b.dataset.jour) {
     etat.jour = b.dataset.jour
+    afficher()
+  } else if (b.dataset.date) {
+    etat.jourSaisi = b.dataset.date === jourDeTravail(new Date()) ? "" : b.dataset.date
+    afficher()
+  } else if ("gare" in b.dataset) {
+    etat.gare = b.dataset.gare
     afficher()
   } else if (b.dataset.filtre) {
     etat.filtre = b.dataset.filtre
@@ -773,6 +892,24 @@ document.addEventListener("input", (e) => {
   if (formulaire === "course") {
     etat.course[e.target.name] = e.target.value
     $("resultat").innerHTML = resultat()
+  } else if (formulaire === "journee" || formulaire === "frais") {
+    const texte = e.target.value.trim().replace(/\s/g, "").replace(",", ".")
+    const n = texte === "" ? 0 : Number(texte)
+    if (!(n >= 0 && n <= 20000)) return
+    if (formulaire === "frais") {
+      reglages[e.target.name] = n
+      garderReglages()
+      $("parJour").textContent = partFixe()
+    } else {
+      const toutes = journees()
+      const cle = e.target.form.dataset.jourSaisi // le jour affiché, même si minuit est passé
+      const jour = { ...toutes[cle], [e.target.name]: n }
+      if (Object.values(jour).some(Boolean)) toutes[cle] = jour
+      else delete toutes[cle]
+      garder("journees", toutes)
+    }
+    $("bilan").innerHTML = bilanJour()
+    $("periodes").innerHTML = bilanPeriodes()
   } else if (formulaire === "reglages") {
     const n = parseFloat(e.target.value.replace(",", "."))
     if (n >= 0 && n <= 200) {
@@ -784,7 +921,8 @@ document.addEventListener("input", (e) => {
 
 function actualiser() {
   if (document.hidden) return
-  rafraichir("accueil", "agenda", "trafic") // heures et âges
+  rafraichir("accueil", "agenda", "trafic", "trains") // heures et âges
+  if (age("trains") >= RAFRAICHIR_TRAINS) chargerTrains(etat.onglet === "trains")
   if (age("lignes") >= 1) chargerTrafic()
   suivreAlertes()
   if (etat.erreurCarburant) chargerCarburant()
@@ -805,12 +943,13 @@ try { // d'abord les dernières données gardées, avec leur âge ; elles sont r
   etat.agenda = retrouver("agenda", 48)
   etat.football = retrouver("football", 48)
   if (reglages.clePrim) etat.lignes = retrouver("lignes", 2)
+  etat.trains = retrouver("trains", 1)
   reunir()
   afficher()
 } catch (e) { // données abîmées : on repart de zéro plutôt que de rester sur un écran vide
   oublierDonnees()
   for (const nom in recues) delete recues[nom]
-  Object.assign(etat, { agenda: null, football: null, evenements: null, lignes: null })
+  Object.assign(etat, { agenda: null, football: null, evenements: null, lignes: null, trains: null })
   afficher()
 }
 if (etat.onglet === "carburant") chargerCarburant()

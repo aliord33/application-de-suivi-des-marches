@@ -1,6 +1,6 @@
 // Alertes Score Course : le téléphone envoie sa position, ce serveur prévient des incidents et des sorties proches.
 import { DurableObject } from "cloudflare:workers"
-import { lireEvenements, lireFootball, lirePerturbations, URL_PERTURBATIONS, urlEvenements, urlFootball } from "../../web/public/donnees.js"
+import { lireEvenements, lireFootball, lirePerturbations, lireTrains, URL_PERTURBATIONS, URL_TRAINS, urlEvenements, urlFootball } from "../../web/public/donnees.js"
 import { creerCles, envoyer } from "./push.js"
 import { choisir, VALIDITE_POSITION } from "./regles.js"
 
@@ -52,6 +52,8 @@ export class Chauffeur extends DurableObject {
     // Le jeton Île-de-France Mobilités sert de mot de passe : seul ce chauffeur le connaît.
     if (!profil || !cle || cle !== profil.cle) return repondre({ erreur: "refusé" }, 403)
     if (chemin === "POST /position") return this.situer(corps)
+    if (chemin === "GET /trafic") return this.resume(async () => ({ lignes: await this.trafic(profil.cle) }))
+    if (chemin === "GET /trains") return this.resume(async () => ({ trains: await this.trains() }))
     if (chemin === "GET /etat") return repondre(await this.etat(profil))
     if (chemin === "DELETE /abonnement") {
       await this.effacer()
@@ -59,6 +61,31 @@ export class Chauffeur extends DurableObject {
     }
     return repondre({ erreur: "inconnu" }, 404)
   }
+
+  /** Version courte d'une source trop lourde pour un téléphone. */
+  async resume(lire) {
+    try {
+      return repondre(await lire())
+    } catch (e) {
+      return repondre({ erreur: "source indisponible" }, 502)
+    }
+  }
+
+  /** Gardé 90 s en mémoire vive : l'appli et les alertes ne relisent pas deux fois la même chose. */
+  recent = {}
+  async garderPeu(nom, lire) {
+    const connu = this.recent[nom]
+    if (connu && Date.now() - connu.t < 90000) return connu.valeur
+    const valeur = await lire()
+    this.recent[nom] = { t: Date.now(), valeur }
+    return valeur
+  }
+  trafic = (cle) => this.garderPeu(`trafic ${cle}`, async () => lirePerturbations(await json(URL_PERTURBATIONS, { headers: { apikey: cle } }), new Date()))
+  trains = () => this.garderPeu("trains", async () => {
+    const reponse = await fetch(URL_TRAINS, { signal: AbortSignal.timeout(20000) })
+    if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`)
+    return lireTrains(new Uint8Array(await reponse.arrayBuffer()), new Date())
+  })
 
   async cles() {
     const connues = await this.lire("cles")
@@ -75,6 +102,7 @@ export class Chauffeur extends DurableObject {
     await this.ctx.storage.deleteAlarm()
     await this.ctx.storage.deleteAll()
     await this.garder("cles", cles)
+    this.recent = {}
   }
 
   /** null si Île-de-France Mobilités accepte le jeton, sinon la raison. */
@@ -167,7 +195,7 @@ export class Chauffeur extends DurableObject {
     let lignes = []
     let erreur = ""
     try {
-      lignes = lirePerturbations(await json(URL_PERTURBATIONS, { headers: { apikey: profil.cle } }), maintenant)
+      lignes = await this.trafic(profil.cle)
     } catch (e) {
       erreur = e.statut === 401 || e.statut === 403 ? "Jeton refusé" : "Trafic indisponible"
       console.log("trafic", e.message)

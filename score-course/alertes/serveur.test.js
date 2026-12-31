@@ -39,6 +39,8 @@ function installer(t) {
       await monde.pendantEnvoi?.()
       return new Response("", { status: monde.push })
     }
+    if (adresse.includes("sncf")) return new Response(new Uint8Array(), { status: 200 })
+    if (adresse.includes("prim.")) monde.lecturesPrim = (monde.lecturesPrim || 0) + 1
     if (adresse.includes("prim.")) return monde.jetons.includes(options.headers.apikey) ? Response.json(monde.trafic) : new Response("", { status: 401 })
     if (adresse.includes("opendatasoft")) return Response.json({ results: monde.agenda, total_count: monde.agenda.length })
     return monde.football ? Response.json(monde.football) : new Response("", { status: 500 })
@@ -174,4 +176,16 @@ test("panne ou demande énorme : une vraie réponse, lisible par l'appli", async
   assert.deepEqual([panne.status, panne.headers.get("Access-Control-Allow-Origin")], [500, "https://score-course.expo.app"])
   const gros = new Request("http://x/abonnement", { method: "POST", headers: { "content-length": "9000000" }, body: "{}" })
   assert.equal((await entree.fetch(gros, env(async () => assert.fail("lue")))).status, 413)
+})
+
+test("résumés : réservés au chauffeur, une seule lecture de la source en 90 secondes", async (t) => {
+  const s = installer(t)
+  assert.equal((await s.appel("GET", "/trafic")).statut, 403)
+  await s.activer()
+  const avant = s.monde.lecturesPrim
+  assert.equal((await s.appel("GET", "/trafic")).lignes[0].nom, "RER D")
+  await s.appel("GET", "/trafic")
+  assert.equal(s.monde.lecturesPrim, avant + 1)
+  assert.deepEqual((await s.appel("GET", "/trains")).trains, [])
+  assert.equal((await s.appel("GET", "/trains", undefined, "autre")).statut, 403)
 })

@@ -1,6 +1,6 @@
 // 1. Ouvre l'appli depuis le téléphone, même sans réseau, puis vérifie en arrière-plan s'il existe une nouvelle version.
 //    Les fichiers changent tous ensemble ou pas du tout : jamais un mélange de deux versions. Aucun numéro à changer à la main.
-const FICHIERS = ["./", "app.js", "donnees.js", "ScoreCourse.js", "style.css"]
+const FICHIERS = ["./", "app.js", "donnees.js", "journee.js", "ScoreCourse.js", "style.css"]
 const PREFIXE = "appli-"
 const NAVIGATION_MS = 3000 // laisse la page finir de s'ouvrir avant de vérifier
 

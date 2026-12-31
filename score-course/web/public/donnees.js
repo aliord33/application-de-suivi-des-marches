@@ -286,3 +286,66 @@ export function lirePerturbations(donnees, maintenant) {
   const poids = (l) => (l.incidents[0].prevu ? 2 : 0) + (l.incidents[0].bloquant ? 0 : 1)
   return lignes.sort((a, b) => poids(a) - poids(b) || a.rang - b.rang || a.nom.localeCompare(b.nom, "fr", { numeric: true }))
 }
+
+// ---------- Trains : arrivées en gare (SNCF, horaires en direct) ----------
+
+export const URL_TRAINS = "https://proxy.transport.data.gouv.fr/resource/sncf-gtfs-rt-trip-updates"
+export const GARES_TRAINS = {
+  87686006: ["Gare de Lyon", 48.8443, 2.3735], 87271007: ["Gare du Nord", 48.8809, 2.3553], 87113001: ["Gare de l'Est", 48.8768, 2.3592],
+  87391003: ["Montparnasse", 48.8412, 2.3205], 87384008: ["Saint-Lazare", 48.8763, 2.3254], 87547000: ["Austerlitz", 48.8424, 2.365], 87686667: ["Bercy", 48.8391, 2.3829],
+  87393702: ["Massy TGV", 48.7257, 2.2614], 87271494: ["CDG 2 TGV", 49.0041, 2.5711], 87111849: ["Marne-la-Vallée TGV", 48.8704, 2.7826],
+}
+/** Grandes lignes seulement : leurs voyageurs ont des bagages, et arrivent tous ensemble. */
+const GRANDES_LIGNES = /^(TGV INOUI|OUIGO|INTERCITES|INTERCITES de nuit|ICE|Lyria|Train)$/
+
+/** Lecture minimale du format protobuf : liste de [numéro, valeur], valeur = nombre ou octets. */
+function champs(octets) {
+  const lus = []
+  let i = 0
+  const entier = () => {
+    let r = 0
+    for (let poids = 1; ; poids *= 128) {
+      if (i >= octets.length) throw new Error("données coupées")
+      const o = octets[i++]
+      r += (o & 127) * poids
+      if (o < 128) return r
+    }
+  }
+  while (i < octets.length) {
+    const cle = entier()
+    const genre = cle & 7
+    const taille = genre === 2 ? entier() : { 1: 8, 5: 4 }[genre]
+    if (genre === 0) lus.push([cle >> 3, entier()])
+    else if (taille === undefined || i + taille > octets.length) throw new Error("données coupées ou format inconnu")
+    else lus.push([cle >> 3, octets.subarray(i, (i += taille))])
+  }
+  return lus
+}
+const un = (message, numero) => message.find(([n]) => n === numero)?.[1]
+const tous = (message, numero) => message.filter(([n]) => n === numero).map(([, v]) => v)
+
+/** Arrivées des deux prochaines heures : { gare, lat, lon, train, heure, retard (min), nombre }. */
+export function lireTrains(octets, maintenant) {
+  const texte = new TextDecoder()
+  const arrivees = new Map()
+  for (const entite of tous(champs(octets), 2)) {
+    const course = un(champs(entite), 3)
+    if (!course) continue
+    const trajet = champs(course)
+    if (un(champs(un(trajet, 1)), 4) === 3) continue // supprimé
+    tous(trajet, 2).map(champs).forEach((arret, rang) => {
+      const [, train, code] = /^StopPoint:OCE(.*)-(\d{8})$/.exec(texte.decode(un(arret, 4) || new Uint8Array())) || []
+      const gare = GARES_TRAINS[code]
+      if (!gare || !rang || !GRANDES_LIGNES.test(train) || un(arret, 5) === 1 || !un(arret, 2)) return // 1 : arrêt supprimé
+      const arrivee = champs(un(arret, 2))
+      const heure = new Date((un(arrivee, 2) || 0) * 1000)
+      if (heure < maintenant || heure - maintenant > 2 * 36e5) return
+      const retard = un(arrivee, 1) || 0
+      const cle = `${code} ${+heure} ${train}`
+      const deja = arrivees.get(cle)
+      if (deja) deja.nombre++
+      else arrivees.set(cle, { gare: gare[0], lat: gare[1], lon: gare[2], train: train.replace("INTERCITES", "Intercités").replace("OUIGO", "Ouigo").replace("INOUI", "").trim(), heure, retard: retard < 86400 ? Math.round(retard / 60) : 0, nombre: 1 })
+    })
+  }
+  return [...arrivees.values()].sort((a, b) => a.heure - b.heure || a.gare.localeCompare(b.gare, "fr"))
+}

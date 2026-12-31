@@ -368,11 +368,11 @@ function analyser(texte, { date = new Date(), offres = [], reglages = REGLAGES, 
     message: `${pastille.repeat(LARGEUR_BARRE)}${s.objectifAtteint ? "⭐️" : ""}\n` +
       `${virgule(s.parKm, 2)} €/km | ${s.estime ? "≈ " : ""}${s.minTrajet} min | ${Math.round(s.tauxHoraire)} €/h`,
     pastille,
-    // Ni adresse ni texte de l'offre : seulement les chiffres utiles à la référence.
+    // Ni adresse ni texte de l'offre : seulement les chiffres utiles, et le département de départ.
     memo: {
       t: date.getTime(), prix: offre.prix, km: offre.trajet.km, net: s.net, min: s.min,
       brut: estimation.estime ? Math.max(offre.dureeMini, Math.round(estimation.minTrajet / correction)) : null, // durée estimée avant correction
-      trajet: s.minTrajet, approche: offre.approche.min, zone,
+      trajet: s.minTrajet, approche: offre.approche.min, zone, dep: offre.depart,
       temoin: dureeTemoin({ t: date.getTime(), km: offre.trajet.km, zone }),
     },
   }
@@ -400,6 +400,36 @@ function lireMemoire(json) {
 
 const heure = (o) => new Date(o.t).toLocaleString("fr-FR", { weekday: "short", hour: "2-digit", minute: "2-digit" })
 const etiquette = (o) => `${heure(o)} · ${virgule(o.prix, 2)} € · ${virgule(o.km, 1)} km`
+
+const DEPARTEMENTS = { 75: "Paris", 77: "Seine-et-Marne", 78: "Yvelines", 91: "Essonne", 92: "Hauts-de-Seine", 93: "Seine-Saint-Denis", 94: "Val-de-Marne", 95: "Val-d'Oise" }
+const ASSEZ = 5 // offres pour qu'une moyenne veuille dire quelque chose
+
+/** Net par heure des offres reçues en 30 jours, par tranche de 3 h et par département de départ, du meilleur au moins bon. */
+function ouEtQuand(offres, reglages = REGLAGES) {
+  const jugees = rejuger(offres, reglages).filter((o) => o.min > 0)
+  const classer = (etiquetteDe) => {
+    const groupes = {}
+    for (const o of jugees) {
+      const nom = etiquetteDe(o)
+      if (nom) (groupes[nom] ||= []).push(o)
+    }
+    const somme = (l, cle) => l.reduce((s, o) => s + o[cle], 0)
+    return Object.entries(groupes).filter(([, l]) => l.length >= ASSEZ)
+      .map(([nom, l]) => ({ nom, offres: l.length, taux: (60 * somme(l, "net")) / somme(l, "min") })).sort((a, b) => b.taux - a.taux)
+  }
+  const debut = (o) => Math.floor(new Date(o.t).getHours() / 3) * 3
+  return { quand: classer((o) => `${debut(o)} h – ${debut(o) + 3} h`), ou: classer((o) => DEPARTEMENTS[o.dep] || (o.zone === "paris" ? "Paris" : null)) }
+}
+
+async function montrerOuEtQuand(offres) {
+  const { ou, quand } = ouEtQuand(offres)
+  const lister = (l) => l.map((g) => `${g.nom} : ${Math.round(g.taux)} €/h (${g.offres} offres)`).join("\n") || `Pas encore ${ASSEZ} offres au même endroit ou moment.`
+  const a = new Alert()
+  a.title = "Où et quand"
+  a.message = `Offres analysées en 30 jours, attente non comprise.\n\nQUAND\n${lister(quand)}\n\nOÙ (départ du client)\n${lister(ou)}`
+  a.addCancelAction("Retour")
+  await a.presentAlert()
+}
 
 /** Ajoute les minutes saisies (client à bord) à ces courses : 0 = course refusée, case vide = inchangée. */
 function noterDurees(offres, choisies, textes) {
@@ -439,11 +469,16 @@ async function ouvrirBilan(offres, enregistrer) {
     const groupe = aNoter.length > 1 ? 1 : 0
     if (groupe) bilan.addAction(`Noter ${aNoter.length} courses d'un coup`)
     for (const o of recentes) bilan.addAction(etiquette(o) + (o.reel ? ` · ${o.reel} min ✓` : ""))
+    bilan.addAction("Où et quand ça paie le mieux")
     bilan.addAction(`Durée avec trafic : ${Keychain.contains(TRAFIC) ? "activée" : "désactivée"}`)
     bilan.addCancelAction("Fermer")
     const choix = await bilan.presentSheet()
     if (choix < 0) return
     if (choix === recentes.length + groupe) {
+      await montrerOuEtQuand(offres)
+      continue
+    }
+    if (choix === recentes.length + groupe + 1) {
       await reglerTrafic()
       continue
     }
@@ -598,7 +633,7 @@ async function principal() {
 if (typeof Script !== "undefined") principal()
 else module.exports = {
   REGLAGES, lireOffre, analyser, reference, referenceNationale, meilleurTaux, memoriser, lireMemoire, moment,
-  correctionApprise, chrono, noterDurees, rejuger, brutActuel, minutesAvecTrafic,
+  correctionApprise, ouEtQuand, chrono, noterDurees, rejuger, brutActuel, minutesAvecTrafic,
 }
 
 // Fin du script : si cette ligne est visible dans Scriptable, tout a été copié.
