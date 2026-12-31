@@ -1,48 +1,55 @@
 {
- "maj": "2026-12-31T08:07:00+00:00",
- "ouverture": "Londres",
+ "maj": "2026-12-31T14:39:00+00:00",
+ "ouverture": "Wall Street",
  "items": [
   {
-   "t": "41,50 dollars franchis : l'argent (XAG/USD) rebondit",
-   "s": "TMGM (FXStreet)",
+   "t": "États-Unis : les inscriptions hebdomadaires au chômage ont légèrement augmenté la semaine dernière",
+   "s": "Yahoo Finance",
    "d": "2026-12-31",
-   "u": "https://www.tmgm.com/eng/analysis/market-news/article/silver-price-forecast-xag-usd-surges-above-4150-ahead-of-christmas-eve-202612310320",
-   "a": "Argent"
-  },
-  {
-   "t": "L'or se dirige vers sa plus forte baisse annuelle depuis 2013, le platine et le palladium rebondissent",
-   "s": "Shanghai Metals Market",
-   "d": "2026-12-31",
-   "u": "https://news.metal.com/newscontent/5SSQ2VC3XW2U6NWCWYJNAYQWTH7QS77HK3BLFTA-gold-heads-for-biggest-annual-decline-since-2013-as-platinum-and-palladium-rebound",
-   "a": "Or"
-  },
-  {
-   "t": "Le Bitcoin bondit au-dessus de 51 000 dollars, ZEC et DASH volent la vedette",
-   "s": "CoinDesk",
-   "d": "2026-12-31",
-   "u": "https://www.coindesk.com/markets/2026/12/31/bitcoin-jumps-above-usd51-000-and-zec-and-dash-steal-the-show",
-   "a": "Bitcoin, Ethereum"
-  },
-  {
-   "t": "Trump signe la loi interdisant les voitures chinoises sur le marché américain jusqu'en 2042",
-   "s": "CnEVPost",
-   "d": "2026-12-31",
-   "u": "https://cnevpost.com/2026/12/31/trump-signs-bill-banning-chinese-cars-from-us-2042/",
-   "a": "BYD"
-  },
-  {
-   "t": "Wall Street recule, les minutes de la Fed signalant de nouvelles hausses de taux",
-   "s": "Eurasia Business News",
-   "d": "2026-12-31",
-   "u": "https://eurasiabusinessnews.com/2026/12/31/stock-market-today-december-30-2026-wall-street-falls-for-a-third-day-after-hawkish-fed-minutes/",
+   "u": "https://finance.yahoo.com/economy/articles/us-weekly-jobless-claims-edged-140924925.html",
    "a": "Macro"
   },
   {
-   "t": "New York baisse pour la troisième séance de suite, le Dow perd 493 points ; Nvidia cède 2,5 % sur les craintes de concurrence dans les puces IA",
-   "s": "BigGo Finance",
-   "d": "2026-12-30",
-   "u": "https://finance.biggo.com/news/a415d2e9-53ab-4783-ac66-cad17a21e291",
-   "a": "Nvidia"
+   "t": "Cours de l'argent : l'argent gagne 3,70 % le 31 décembre 2026",
+   "s": "Yahoo Finance",
+   "d": "2026-12-31",
+   "u": "https://finance.yahoo.com/markets/commodities/articles/silver-price-today-silver-rises-110918613.html",
+   "a": "Argent"
+  },
+  {
+   "t": "Les prix du cuivre s'envolent, Trump imposant 15 % de droits de douane sur le métal raffiné",
+   "s": "CNBC",
+   "d": "2026-12-31",
+   "u": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+   "a": "Macro"
+  },
+  {
+   "t": "Le taux américain à 10 ans bondit au-dessus de 5,1 %, le pétrole grimpant après des informations sur l'Iran",
+   "s": "CNBC",
+   "d": "2026-12-31",
+   "u": "https://cnbc.com/2026/12/31/treasury-yields-iran-war.html",
+   "a": "Taux"
+  },
+  {
+   "t": "Le pétrole bondit de plus de 5 % et se dirige vers sa plus forte hausse annuelle en cinq ans",
+   "s": "Euronews",
+   "d": "2026-12-31",
+   "u": "https://euronews.com/2026/12/31/oil-prices-jump-more-than-5-as-crude-heads-for-biggest-annual-gain-in-five-years",
+   "a": "TotalEnergies, Macro"
+  },
+  {
+   "t": "BTC et ETH bondissent de près de 5 % alors qu'un accord sur un correctif quantique se rapproche",
+   "s": "Coindoo",
+   "d": "2026-12-31",
+   "u": "https://coindoo.com/btc-and-eth-jump-nearly-5-as-a-quantum-fix-deal-gets-closer/",
+   "a": "Bitcoin, Ethereum"
+  },
+  {
+   "t": "Grandes valeurs technologiques : Nvidia chute de 2,46 %, les minutes de la Fed signalent le risque lié aux dépenses d'IA",
+   "s": "FX Leaders",
+   "d": "2026-12-31",
+   "u": "https://www.fxleaders.com/news/2026/12/31/top-big-tech-movers-nvidia-stock-google-ai-chips/",
+   "a": "Nvidia, Google"
   },
   {
    "t": "L'or et l'argent creusent leurs pertes : les minutes restrictives de la Fed font chuter Wall Street, le pétrole dévisse",
@@ -52,38 +59,31 @@
    "a": "Argent, Or"
   },
   {
-   "t": "L'Europe finit en légère hausse, Wall Street attend la Fed (OAT 10 ans vers 4,74 %, Bund vers 3,30 %)",
-   "s": "Boursorama",
-   "d": "2026-12-30T18:00:00+01:00",
-   "u": "https://boursorama.com/bourse/actualites/l-europe-finit-en-legere-hausse-wall-street-attend-la-fed-6ac5157f5f6fc94777e699380243b87b",
-   "a": "Taux"
-  },
-  {
-   "t": "Le taux américain à 10 ans au-dessus de 5 % avant les minutes de la Fed",
-   "s": "IG",
-   "d": "2026-12-30",
-   "u": "https://www.ig.com/uk/news/bond-yields-treasury-5-percent-fed-minutes-261230",
-   "a": "Taux"
-  },
-  {
-   "t": "L'or pourrait retrouver 4 500 dollars en 2027, tandis que le potentiel de reprise de l'argent se renforce (Saxo)",
+   "t": "L'or pourrait retrouver les 4 500 dollars en 2027, tandis que le potentiel de reprise de l'argent se renforce",
    "s": "Kitco",
    "d": "2026-12-30",
    "u": "https://www.kitco.com/news/article/2026-12-30/gold-could-reclaim-4500-2027-even-silvers-recovery-potential-builds-saxo",
    "a": "Argent, Or"
   },
   {
-   "t": "Coinbase attribue à un bug de dépôt Solana le piratage de 87,5 millions de dollars de fonds propres",
-   "s": "CoinDesk",
+   "t": "L'or au plus bas de cinq semaines, l'argent proche de 40 dollars, les investisseurs attendent les minutes de la Fed",
+   "s": "Kitco",
    "d": "2026-12-30",
-   "u": "https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds",
-   "a": "Solana"
+   "u": "https://www.kitco.com/news/article/2026-12-30/gold-falls-five-week-low-silver-approaches-40-investors-await-fed-minutes",
+   "a": "Argent, Or"
+  },
+  {
+   "t": "Action Anthropic à 153 dollars : 3 séances avant le déblocage de 303 millions de titres",
+   "s": "NewsBreak",
+   "d": "2026-12-30",
+   "u": "https://www.newsbreak.com/news/5098886290379-anthropic-stock-153-3-sessions-before-a-303m-share-unlock",
+   "a": "Anthropic"
   },
   {
    "t": "Les taux de la zone euro proches de leurs plus hauts d'un mois, au terme d'une année 2026 marquée par l'inflation",
    "s": "Investing.com",
    "d": "2026-12-30",
-   "u": "https://www.investing.com/news/forex-news/euro-yields-hover-near-1month-highs-capping-inflationscarred-2026-5107181",
+   "u": "https://ca.investing.com/news/forex-news/euro-yields-hover-near-1month-highs-capping-inflationscarred-2026-5031761",
    "a": "Taux"
   }
  ]
