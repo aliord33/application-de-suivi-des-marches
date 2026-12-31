@@ -138,5 +138,6 @@ test("incident avec un nombre dans le titre : pas pris pour des travaux ; noms d
 test("ouverture sans réseau : sw.js garde tous les fichiers de l'appli", () => {
   const gardes = readFileSync(new URL("public/sw.js", import.meta.url), "utf8").match(/FICHIERS = (\[.*\])/)[1]
   const fichiers = readdirSync(new URL("public", import.meta.url)).filter((f) => /\.(js|css)$/.test(f) && f !== "sw.js")
-  assert.deepEqual(JSON.parse(gardes).sort(), ["./", ...fichiers].sort())
+  // ScoreCourse.js n'est copié ici qu'à la mise en ligne (prepare-site).
+  assert.deepEqual(JSON.parse(gardes).sort(), [...new Set(["./", "ScoreCourse.js", ...fichiers])].sort())
 })
