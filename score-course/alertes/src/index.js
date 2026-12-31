@@ -8,13 +8,20 @@ const SITE = "https://score-course.expo.app"
 const PERIODE = 5 * 60000
 const RAYONS = [5, 10, 20]
 const SERVICES = /^https:\/\/([a-z0-9-]+\.)*(push\.apple\.com|fcm\.googleapis\.com|push\.services\.mozilla\.com)\//
-const ENTETES = { "Access-Control-Allow-Origin": SITE, "Access-Control-Allow-Headers": "content-type, x-cle", "Access-Control-Allow-Methods": "GET, POST, DELETE" }
+const ENTETES = { "Access-Control-Allow-Origin": SITE, "Access-Control-Allow-Headers": "content-type, x-cle", "Access-Control-Allow-Methods": "GET, POST, DELETE", "Cache-Control": "no-store" }
 const repondre = (corps, status = 200) => Response.json(corps, { status, headers: ENTETES })
 
 export default {
   async fetch(requete, env) {
     if (requete.method === "OPTIONS") return new Response(null, { headers: ENTETES })
-    return env.CHAUFFEUR.get(env.CHAUFFEUR.idFromName("moi")).fetch(requete)
+    // L'accès est public : une demande normale fait moins de 1 ko, on n'en lit pas d'énormes.
+    if (+requete.headers.get("content-length") > 5000) return repondre({ erreur: "demande trop longue" }, 413)
+    try {
+      return await env.CHAUFFEUR.get(env.CHAUFFEUR.idFromName("moi")).fetch(requete)
+    } catch (e) { // sans ces en-têtes, l'appli afficherait « Serveur injoignable »
+      console.log("panne", e.message)
+      return repondre({ erreur: "panne, réessayez" }, 500)
+    }
   },
 }
 
@@ -47,19 +54,37 @@ export class Chauffeur extends DurableObject {
     if (chemin === "POST /position") return this.situer(corps)
     if (chemin === "GET /etat") return repondre(await this.etat(profil))
     if (chemin === "DELETE /abonnement") {
-      const cles = await this.cles()
-      await this.ctx.storage.deleteAlarm()
-      await this.ctx.storage.deleteAll()
-      await this.garder("cles", cles)
+      await this.effacer()
       return repondre({})
     }
     return repondre({ erreur: "inconnu" }, 404)
   }
 
   async cles() {
-    const cles = (await this.lire("cles")) || (await creerCles())
+    const connues = await this.lire("cles")
+    if (connues) return connues
+    const neuves = await creerCles()
+    const cles = (await this.lire("cles")) || neuves // une autre demande a pu en créer entre-temps
     await this.garder("cles", cles)
     return cles
+  }
+
+  /** Oublie tout (jeton, abonnement, position), sauf les clés du serveur. */
+  async effacer() {
+    const cles = await this.cles()
+    await this.ctx.storage.deleteAlarm()
+    await this.ctx.storage.deleteAll()
+    await this.garder("cles", cles)
+  }
+
+  /** null si Île-de-France Mobilités accepte le jeton, sinon la raison. */
+  async refusJeton(cle) {
+    try {
+      await json(URL_PERTURBATIONS, { headers: { apikey: cle } })
+      return null
+    } catch (e) {
+      return e.statut === 401 || e.statut === 403 ? "jeton refusé" : "trafic indisponible"
+    }
   }
 
   async abonner(cle, { abonnement, rayonKm }, profil) {
@@ -68,19 +93,20 @@ export class Chauffeur extends DurableObject {
       return repondre({ erreur: "abonnement invalide" }, 400)
     }
     const memeTelephone = profil?.abonnement.endpoint === abonnement.endpoint
-    if (profil && cle !== profil.cle && !memeTelephone) return repondre({ erreur: "déjà utilisé" }, 403)
     if (cle !== profil?.cle) {
-      try {
-        await json(URL_PERTURBATIONS, { headers: { apikey: cle } }) // le jeton doit marcher depuis ici aussi
-      } catch (e) {
-        return repondre({ erreur: e.statut === 401 || e.statut === 403 ? "jeton refusé" : "trafic indisponible" }, 502)
+      const refus = await this.refusJeton(cle) // le jeton doit marcher depuis ici aussi
+      if (refus) return repondre({ erreur: refus }, 502)
+      if (profil && !memeTelephone) {
+        // Appli réinstallée avec un nouveau jeton : la place n'est libre que si l'ancien jeton ne vaut plus rien.
+        if (await this.refusJeton(profil.cle) !== "jeton refusé") return repondre({ erreur: "déjà utilisé" }, 403)
+        await this.effacer()
       }
     }
     if (!memeTelephone) {
       const statut = await envoyer(await this.cles(), abonnement, {
         titre: "Alertes activées", texte: `Trains et sorties de salles à moins de ${rayonKm} km de vous.`, page: "trafic",
-      })
-      if (statut >= 300) return repondre({ erreur: `notification refusée (${statut})` }, 502)
+      }).catch(() => 0)
+      if (statut !== 201) return repondre({ erreur: `notification refusée (${statut})` }, 502)
     }
     const nouveau = { cle, abonnement: { endpoint: abonnement.endpoint, keys: { p256dh: abonnement.keys.p256dh, auth: abonnement.keys.auth } }, rayonKm }
     await this.garder("profil", nouveau)
@@ -126,13 +152,15 @@ export class Chauffeur extends DurableObject {
     const lus = await Promise.allSettled([agenda(), json(urlFootball(maintenant)).then((d) => lireFootball(d, maintenant, 1))])
     if (lus[0].status === "rejected") return memoire ? dates(memoire.liste) : []
     const liste = lus.flatMap((l) => l.value || [])
-    await this.garder("agenda", { t: +maintenant, liste: liste.map((e) => ({ ...e, debut: +e.debut, fin: +e.fin })) })
+    // Sans le football, on n'attend pas une heure pour réessayer : la sortie du match serait manquée.
+    const t = +maintenant - (lus[1].status === "rejected" ? 3600000 : 0)
+    await this.garder("agenda", { t, liste: liste.map((e) => ({ ...e, debut: +e.debut, fin: +e.fin })) })
     return liste
   }
 
   async alarm() {
     const maintenant = new Date()
-    const [profil, position] = [await this.lire("profil"), await this.lire("position")]
+    let [profil, position] = [await this.lire("profil"), await this.lire("position")]
     if (!profil || !position || maintenant - position.t >= VALIDITE_POSITION) return // la prochaine position relancera les passages
     await this.ctx.storage.setAlarm(+maintenant + PERIODE)
     await this.garder("dernier", +maintenant)
@@ -144,19 +172,26 @@ export class Chauffeur extends DurableObject {
       erreur = e.statut === 401 || e.statut === 403 ? "Jeton refusé" : "Trafic indisponible"
       console.log("trafic", e.message)
     }
-    const { notifications, memoire } = choisir({
-      lignes, evenements: await this.evenements(maintenant), position, rayonKm: profil.rayonKm, maintenant, envoyes: (await this.lire("envoyes")) || {},
-    })
+    const evenements = await this.evenements(maintenant)
+    // Ces lectures prennent plusieurs secondes : l'arrêt, un autre rayon ou une autre position ont pu arriver entre-temps.
+    ;[profil, position] = [await this.lire("profil"), await this.lire("position")]
+    if (!profil || !position) return
+    const envoyes = (await this.lire("envoyes")) || {}
+    const { notifications, memoire, sujets } = choisir({ lignes, evenements, position, rayonKm: profil.rayonKm, maintenant, envoyes })
     await this.garder("envoyes", memoire) // avant l'envoi : mieux vaut une alerte perdue que répétée
     const cles = await this.cles()
-    for (const n of notifications.slice(0, 4)) {
+    for (const [i, n] of notifications.entries()) {
       const statut = await envoyer(cles, profil.abonnement, n).catch(() => 0)
-      if (statut === 404 || statut === 410) {
-        await this.ctx.storage.delete("profil") // l'appli proposera de réactiver
-        await this.ctx.storage.deleteAlarm()
-        return
+      if ((await this.lire("profil"))?.abonnement.endpoint !== profil.abonnement.endpoint) return // arrêté ou réactivé pendant l'envoi
+      if (statut === 404 || statut === 410) return this.effacer() // abonnement mort : l'appli proposera de réactiver
+      if (statut === 201) continue
+      erreur ||= statut ? `Notification refusée (${statut})` : "Notification non envoyée"
+      if (!statut) continue // sans réponse, elle a pu partir : pas de répétition
+      for (const s of sujets[i]) { // refusée, donc pas reçue : on la retentera au prochain passage
+        if (envoyes[s]) memoire[s] = envoyes[s]
+        else delete memoire[s]
       }
-      if (statut !== 201) erreur ||= `Notification refusée (${statut})`
+      await this.garder("envoyes", memoire)
     }
     await this.garder("erreur", erreur)
   }

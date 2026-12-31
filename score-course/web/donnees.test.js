@@ -2,7 +2,8 @@
 process.env.TZ = "Europe/Paris"
 import test from "node:test"
 import assert from "node:assert/strict"
-import { affluence, classerStations, lireEvenements, lireFootball, lirePerturbations, lireStations, urlFootball } from "./public/donnees.js"
+import { readdirSync, readFileSync } from "node:fs"
+import { affluence, classerStations, lireEvenements, lireFootball, lirePerturbations, lireStations, urlEvenements, urlFootball } from "./public/donnees.js"
 
 const maintenant = new Date("2026-12-24T15:00")
 const ligne = (titre, lieu, seances, ville = "PARIS") => ({
@@ -61,6 +62,20 @@ test("affluence : une grosse sortie déplace le pic", () => {
   assert.equal(affluence([], lundi).heures.length, 24)
 })
 
+test("nuit du Nouvel An : forte, avec les spectacles qui finissent après minuit", () => {
+  const { heures, pic } = affluence([], new Date("2026-12-31T15:00"))
+  assert.deepEqual([pic.debut.getDate(), pic.debut.getHours()], [1, 0])
+  assert.ok(heures.filter((x) => x.debut.getDate() === 1 && x.debut.getHours() < 4).every((x) => x.niveau >= 9))
+  const url = (d) => decodeURIComponent(urlEvenements(new Date(d), 7))
+  assert.match(url("2027-01-01T00:10"), /lastdate_end>=date'2026-12-31'/)
+  assert.match(url("2027-01-01T09:00"), /lastdate_end>=date'2027-01-01'/)
+})
+
+test("un bar « Châtelet » n'est pas le Théâtre du Châtelet", () => {
+  const soir = [["2026-12-26T20:00", "2026-12-26T22:00"]]
+  assert.deepEqual(evenements(ligne("DJ", "Hide Pub / Club Châtelet", soir), ligne("Les Misérables", "THEATRE DU CHATELET", soir)).map((e) => e.titre), ["Les Misérables"])
+})
+
 test("stations : prix récents, du moins cher au plus cher", () => {
   const s = (prix, maj) => ({ adresse: "a", ville: "V", cp: "75000", prix, maj, geom: { lat: 48.9, lon: 2.35 } })
   const lues = lireStations([s(1.9, "2026-12-24"), s(1.8, "2026-12-23"), s(1.1, "2026-11-01"), s(0, "2026-12-24")], { lat: 48.8, lon: 2.35 }, maintenant)
@@ -106,4 +121,22 @@ test("perturbations : lignes touchées maintenant, incidents avant travaux", () 
   assert.deepEqual(vraies.map((x) => [x.nom, x.incidents[0].titre, x.incidents[0].prevu]), [
     ["RER B", "Interruption Antony", false], ["Train H", "Adaptation de l'offre", true], ["Train K", "Du 21/12 au 03/01", true]])
   assert.equal(vraies[1].incidents[0].message, "Un train sur deux.")
+})
+
+test("incident avec un nombre dans le titre : pas pris pour des travaux ; noms de lignes voisins", () => {
+  const lu = (title, shortName, mode = "RapidTransit") => lirePerturbations({
+    disruptions: [{ id: "x", severity: "PERTURBEE", cause: "PERTURBATION", title, applicationPeriods: [{ begin: "20261224T140000", end: "20261224T180000" }] }],
+    lines: [{ id: "1", mode, shortName, impactedObjects: [{ disruptionIds: ["x"] }] }],
+  }, maintenant)[0].incidents[0]
+  assert.equal(lu("Panne de signalisation à hauteur du 8 Mai 1945", "B").prevu, false)
+  assert.equal(lu("Offre réduite du 21 décembre au 3 janvier", "B").prevu, true)
+  assert.equal(lu("Ligne 14 : panne", "1", "Metro").titre, "Ligne 14 : panne")
+  assert.equal(lu("Ligne 1 : panne", "1", "Metro").titre, "Panne")
+  assert.equal(lu("Panne", "TER (Nord", "LocalTrain").titre, "Panne")
+})
+
+test("ouverture sans réseau : sw.js garde tous les fichiers de l'appli", () => {
+  const gardes = readFileSync(new URL("public/sw.js", import.meta.url), "utf8").match(/FICHIERS = (\[.*\])/)[1]
+  const fichiers = readdirSync(new URL("public", import.meta.url)).filter((f) => /\.(js|css)$/.test(f) && f !== "sw.js")
+  assert.deepEqual(JSON.parse(gardes).sort(), ["./", ...fichiers].sort())
 })

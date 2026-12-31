@@ -71,3 +71,10 @@ test("les heures restent celles de Paris sur un serveur à l'heure universelle",
   const [soir] = lireEvenements([{ title_fr: "Concert", location_name: "La Cigale", timings: JSON.stringify([{ begin: "2026-12-28T19:30:00+01:00", end: "2026-12-28T21:30:00+01:00" }]) }], maintenant, 1)
   assert.equal(soir.fin.toISOString(), "2026-12-28T21:00:00.000Z") // spectacle du soir : 2 h 30
 })
+
+test("position ancienne signalée, accents codés reconnus", () => {
+  const [n] = choisir({ lignes: [D], evenements: [], position: { ...VIGNEUX, t: +maintenant - 95 * 60000 }, rayonKm: 5, maintenant, envoyes: {} }).notifications
+  assert.equal(n.texte, "Trafic interrompu\nVigneux-sur-Seine, à 0 km de vous (position de 18 h 25)")
+  const nord = ligne("C01742", "RER A", 0, { message: "Interrompu entre Ch&acirc;telet&nbsp;- Les Halles et Gare&#32;de Lyon." })
+  assert.deepEqual(noms([nord], { lat: 48.77, lon: 2.47 }, 5), []) // au sud-est, loin du tronçon cité
+})

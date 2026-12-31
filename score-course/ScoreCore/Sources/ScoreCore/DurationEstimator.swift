@@ -24,6 +24,11 @@ enum DurationEstimator {
     }
 
     private static let motorwaySpeed = 95.0
+    /// Kilomètres roulés en ville à chaque bout du trajet.
+    private static let parisCityKm = 3.0
+    private static let suburbCityKm = 2.5
+    /// Non sourcé : tiré de la seule remarque du chauffeur, sauf la nuit. Voir CALCULS.md.
+    private static let driverAdjustment = 1.1
     /// Détour et attente à chaque arrêt demandé par le client.
     private static let minutesPerStop = 3.0
     private static let ileDeFrance: Set = ["75", "77", "78", "91", "92", "93", "94", "95"]
@@ -31,9 +36,9 @@ enum DurationEstimator {
 
     private static func speeds(at date: Date, calendar: Calendar) -> Speeds {
         switch DayPart(date, calendar: calendar) {
-        case .rush: return Speeds(paris: 10, suburb: 17, road: 40)
-        case .day: return Speeds(paris: 12, suburb: 22, road: 55)
-        case .night: return Speeds(paris: 20, suburb: 28, road: 70)
+        case .rush: return Speeds(paris: 9.5, suburb: 15.5, road: 48)
+        case .day: return Speeds(paris: 11, suburb: 18.5, road: 59)
+        case .night: return Speeds(paris: 15, suburb: 24, road: 75)
         }
     }
 
@@ -41,9 +46,12 @@ enum DurationEstimator {
     static func tripMinutes(_ offer: RideOffer, at date: Date, calendar: Calendar, factor: Double) -> Int {
         let speeds = Self.speeds(at: date, calendar: calendar)
         func citySpeed(_ department: String?) -> Double { department == "75" ? speeds.paris : speeds.suburb }
+        func cityKm(_ department: String?) -> Double { department == "75" ? parisCityKm : suburbCityKm }
         let km = offer.trip.km
-        let staysInParis = offer.pickupDepartment == "75" && offer.dropoffDepartment == "75"
-        let cityKm = min(km, staysInParis ? 8 : 5)
+        // Trajet court : tout en ville.
+        let cityShare = min(1, km / (cityKm(offer.pickupDepartment) + cityKm(offer.dropoffDepartment)))
+        let startKm = cityKm(offer.pickupDepartment) * cityShare
+        let endKm = cityKm(offer.dropoffDepartment) * cityShare
 
         // L'approche affichée par Uber tient compte du trafic du moment : elle corrige la vitesse au départ.
         var startSpeed = citySpeed(offer.pickupDepartment)
@@ -51,9 +59,10 @@ enum DurationEstimator {
             let observed = min(35, max(8, 60 * offer.pickup.km / Double(minutes)))
             startSpeed = (startSpeed + observed) / 2
         }
-        let hours = cityKm * 0.6 / startSpeed + cityKm * 0.4 / citySpeed(offer.dropoffDepartment)
-            + roadHours(km - cityKm, speed: speeds.road)
-        let minutes = (hours * 60 + Double(offer.stops) * minutesPerStop) * factor
+        let hours = startKm / startSpeed + endKm / citySpeed(offer.dropoffDepartment)
+            + roadHours(max(0, km - startKm - endKm), speed: speeds.road)
+        let adjustment = DayPart(date, calendar: calendar) == .night ? 1 : driverAdjustment
+        let minutes = (hours * 60 * adjustment + Double(offer.stops) * minutesPerStop) * factor
         return max(offer.minimumTripMinutes, Int(minutes.rounded()))
     }
 

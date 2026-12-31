@@ -1,6 +1,8 @@
 // Score Course : script pour l'appli Scriptable, lancé par un raccourci.
 // Reçoit le texte de la capture d'écran, renvoie le texte de la notification.
-// Lancé à la main dans Scriptable, il affiche le bilan et permet de saisir la durée réelle d'une course.
+// Avec le texte « chrono » (second raccourci, triple tap) : montée puis dépose du client, pour mesurer la vraie durée.
+// Avec le texte « position » : envoie seulement la position (action à placer après la notification).
+// Lancé à la main dans Scriptable, il affiche le bilan et permet de saisir plusieurs durées réelles.
 // Explication des calculs et sources : score-course/CALCULS.md
 
 // ----- Vos réglages -----
@@ -20,19 +22,24 @@ const REGLAGES = {
 const MARCHE = { prix: 17.3, trajetMin: 21.8, approcheMin: 6, km: 12 }
 const POIDS_MARCHE = 20      // la référence nationale pèse comme 20 offres face aux vôtres
 const POIDS_AUTRE_MOMENT = 0.1 // une offre de nuit renseigne peu sur la pointe
-const MINUTES_AVANT_CORRECTION = 60 // plus haut = correction des durées plus prudente
+// Apprentissage des durées, en nombre de courses : plus haut = plus prudent. Voir CALCULS.md.
+const PRUDENCE = { general: 1.5, moment: 4, zone: 4 }
+const ECART_MAX = 0.45       // une course ne s'écarte pas de plus de ×1,57 (e^0,45) de vos courses habituelles
 const REFERENCE_MIN = 15     // €/h : jamais de vert en dessous, même si toutes les offres sont mauvaises
 const VERT = 1.1             // 10 % au-dessus de la référence
 const ORANGE = 0.9
 const LARGEUR_BARRE = 10      // carrés de couleur en haut de la notification
 const MINUTES_PAR_ARRET = 3   // détour et attente à chaque arrêt demandé par le client
 
-// km/h selon le moment. Estimations : voir CALCULS.md.
+// km/h selon le moment, calés sur 76 durées moyennes publiées par Uber et sur TomTom : voir CALCULS.md.
 const VITESSES = {
-  pointe: { paris: 10, banlieue: 17, route: 40 },
-  jour: { paris: 12, banlieue: 22, route: 55 },
-  nuit: { paris: 20, banlieue: 28, route: 70 },
+  pointe: { paris: 9.5, banlieue: 15.5, route: 48 },
+  jour: { paris: 11, banlieue: 18.5, route: 59 },
+  nuit: { paris: 15, banlieue: 24, route: 75 },
 }
+const KM_VILLE = { paris: 3, banlieue: 2.5 } // roulés en ville à chaque bout du trajet
+// Non sourcé : ajouté car le chauffeur a mesuré 33 à 36 min pour 26 affichées (30/12/2026). Remettre 1 pour l'enlever.
+const AJUSTEMENT_CHAUFFEUR = 1.1 // sauf la nuit
 
 const AUTOROUTE = 95        // au-delà de 35 km de route
 
@@ -68,6 +75,17 @@ function departement(texte) {
   return code ? code[1] : null
 }
 
+/**
+ * Adresse à chercher sur la carte : les lignes jusqu'au code postal, sans le numéro de rue
+ * (inutile pour une durée, et c'est autant de moins à envoyer). null sans code postal lisible.
+ */
+function lireAdresse(texte) {
+  const lignes = texte.split("\n").map((l) => l.trim()).filter((l) => /\p{L}/u.test(l) || /\b\d{5}\b/.test(l))
+  const fin = lignes.findIndex((l) => /\b\d{5}\b/.test(l))
+  if (fin < 0) return null
+  return lignes.slice(Math.max(0, fin - 1), fin + 1).join(" ").replace(/^\d{1,4}\s*(?:bis|ter|quater)?\b[\s,]*/i, "")
+}
+
 function lireOffre(brut) {
   // On retire nos propres notifications, si l'une d'elles est encore à l'écran.
   const texte = brut.split("\n").filter((l) => !/€\s*\/\s*h|€\s*net\b(?!\s+de)/i.test(l)).join("\n")
@@ -94,6 +112,7 @@ function lireOffre(brut) {
     netDeFrais: /net\s+de\s+frais/i.test(texte),
     depart: departement(texte.slice(approche.index + approche[0].length, trajet.index)),
     arrivee: departement(arrivee),
+    adresses: { depart: lireAdresse(texte.slice(approche.index + approche[0].length, trajet.index)), arrivee: lireAdresse(arrivee) },
     versAeroport: /a[ée]roport|\bCDG\b|\bORY\b/i.test(arrivee),
   }
 }
@@ -116,19 +135,25 @@ function moment(date) {
 /** Durée du trajet en minutes : départ et arrivée en ville, le reste sur route. */
 function estimerTrajet(offre, date, reglages) {
   const vitesses = VITESSES[moment(date)]
-  const enVille = (zone) => (zone === "75" ? vitesses.paris : vitesses.banlieue)
+  const ajustement = moment(date) === "nuit" ? 1 : AJUSTEMENT_CHAUFFEUR
+  const zone = (departement) => (departement === "75" ? "paris" : "banlieue")
+  const depart = zone(offre.depart)
+  const arrivee = zone(offre.arrivee)
   const { km } = offre.trajet
-  const kmVille = Math.min(km, offre.depart === "75" && offre.arrivee === "75" ? 8 : 5)
+  const partVille = Math.min(1, km / (KM_VILLE[depart] + KM_VILLE[arrivee])) // trajet court : tout en ville
+  const kmDepart = KM_VILLE[depart] * partVille
+  const kmArrivee = KM_VILLE[arrivee] * partVille
+  const kmRoute = Math.max(0, km - kmDepart - kmArrivee)
 
   // L'approche affichée par Uber tient compte du trafic du moment : elle corrige la vitesse au départ.
-  let vitesseDepart = enVille(offre.depart)
+  let vitesseDepart = vitesses[depart]
   if (offre.approche.km >= 0.5 && offre.approche.min >= 2) {
     const observee = Math.min(35, Math.max(8, (60 * offre.approche.km) / offre.approche.min))
     vitesseDepart = (vitesseDepart + observee) / 2
   }
-  const heures = (kmVille * 0.6) / vitesseDepart + (kmVille * 0.4) / enVille(offre.arrivee) +
-    Math.min(km - kmVille, 35) / vitesses.route + Math.max(0, km - kmVille - 35) / AUTOROUTE
-  const minutes = (heures * 60 + offre.arrets * MINUTES_PAR_ARRET) * reglages.correctionDuree
+  const heures = kmDepart / vitesseDepart + kmArrivee / vitesses[arrivee] +
+    Math.min(kmRoute, 35) / vitesses.route + Math.max(0, kmRoute - 35) / AUTOROUTE
+  const minutes = (heures * 60 * ajustement + offre.arrets * MINUTES_PAR_ARRET) * reglages.correctionDuree
   return Math.max(offre.dureeMini, Math.round(minutes))
 }
 
@@ -194,23 +219,148 @@ function reference(offres, reglages, date) {
   return Math.max(REFERENCE_MIN, melange)
 }
 
-/** Rapport entre vos durées réelles et les durées estimées ; 1 tant que rien n'est saisi. */
-function correctionApprise(offres) {
-  const mesurees = offres.filter((o) => o.reel)
-  const somme = (cle) => mesurees.reduce((s, o) => s + o[cle], MINUTES_AVANT_CORRECTION)
-  return Math.min(2, Math.max(0.5, somme("reel") / somme("brut")))
+// ---------- Apprentissage des durées (client à bord) ----------
+
+/** Type de trajet, pour apprendre séparément. Pas d'adresse : seulement cette étiquette est gardée. */
+const typeZone = (offre) => (offre.trajet.km > 15 ? "route" : offre.depart === "75" ? "paris" : "banlieue")
+
+/**
+ * Repère de version : durée que la formule du jour donne à un trajet type de même longueur, sans l'approche.
+ * Mémorisé avec l'offre, il permet de convertir l'ancien apprentissage quand la formule change.
+ */
+function dureeTemoin({ t, km, zone }) {
+  const type = { approche: { min: 0, km: 0 }, trajet: { min: null, km }, arrets: 0, dureeMini: 0, depart: zone === "paris" ? "75" : "94", arrivee: "94" }
+  return estimerTrajet(type, new Date(t), { ...REGLAGES, correctionDuree: 100 }) / 100 // ×100 : évite l'arrondi à la minute
+}
+
+/** Le même repère avec la toute première formule (décembre 2026), pour les offres mémorisées sans `temoin`. Ne pas modifier. */
+function premierTemoin({ t, km }) {
+  const [ville, route] = { pointe: [17, 40], jour: [22, 55], nuit: [28, 70] }[moment(new Date(t))]
+  const kmVille = Math.min(km, 5)
+  return 60 * (kmVille / ville + Math.min(km - kmVille, 35) / route + Math.max(0, km - kmVille - 35) / 95)
+}
+
+/** Durée estimée d'une offre mémorisée, avant correction, ramenée à la formule actuelle. */
+const brutActuel = (o) => (o.km > 0 ? (o.brut * dureeTemoin(o)) / (o.temoin || premierTemoin(o)) : o.brut)
+
+/**
+ * Rapport entre vos durées réelles et les durées estimées ; `depart` (réglage correctionDuree) tant que rien n'est saisi.
+ * Trois étages : toutes vos courses, puis l'écart propre au moment, puis celui du type de trajet.
+ */
+function correctionApprise(offres, contexte = {}, depart = 1) {
+  const courses = offres.filter((o) => o.reel && o.brut).map((o) => ({
+    general: true, moment: moment(new Date(o.t)), zone: o.zone,
+    poids: o.approx ? 0.5 : 1, ecart: Math.log(o.reel / (brutActuel(o) * depart)),
+  })).filter((c) => Math.abs(c.ecart) < 1.1) // au-delà de 3 fois plus ou moins : faute de frappe ou chrono oublié
+
+  // Valeurs aberrantes ramenées près de la médiane ; les deux zéros la retiennent tant qu'il y a peu de courses.
+  const tri = [0, 0, ...courses.map((c) => c.ecart)].sort((a, b) => a - b)
+  const mediane = (tri[(tri.length - 1) >> 1] + tri[tri.length >> 1]) / 2
+  for (const c of courses) c.ecart = Math.min(mediane + ECART_MAX, Math.max(mediane - ECART_MAX, c.ecart))
+
+  let total = 0
+  for (const [etage, prudence] of Object.entries(PRUDENCE)) {
+    const effets = {}
+    for (const c of courses) {
+      const e = (effets[c[etage]] ||= { somme: 0, poids: prudence })
+      e.somme += c.poids * c.ecart
+      e.poids += c.poids
+    }
+    const effet = (cle) => (cle && effets[cle] ? effets[cle].somme / effets[cle].poids : 0)
+    for (const c of courses) c.ecart -= effet(c[etage])
+    total += effet({ general: true, ...contexte }[etage])
+  }
+  return Math.min(2, Math.max(0.5, depart * Math.exp(total)))
+}
+
+const contexteDe = (o) => ({ moment: moment(new Date(o.t)), zone: o.zone })
+
+/** Offres passées avec la durée qu'on leur donnerait aujourd'hui : sinon le marché paraîtrait meilleur qu'il n'est. */
+function rejuger(offres, reglages) {
+  const corrections = {}
+  return offres.map((o) => {
+    if (!o.brut) return o
+    const c = contexteDe(o)
+    const correction = (corrections[c.moment + c.zone] ||= correctionApprise(offres, c, reglages.correctionDuree))
+    return { ...o, min: o.min + Math.round(brutActuel(o) * correction) - (o.trajet || o.brut) }
+  })
+}
+
+/**
+ * Un geste à la montée du client, un autre à la dépose. Les oublis se rattrapent :
+ * - montée oubliée : à la dépose, on part de l'heure de l'offre et on retire l'approche (`approx`, compte moitié moins) ;
+ * - dépose oubliée : la course est abandonnée au bout du double du temps prévu.
+ */
+function chrono(offres, date = new Date(), reglages = REGLAGES) {
+  const t = date.getTime()
+  const prevu = (o) => brutActuel(o) * correctionApprise(offres, contexteDe(o), reglages.correctionDuree)
+  const remplacer = (o, ajout) => offres.map((x) => (x === o ? { ...o, ...ajout } : x))
+  const finir = (o, minutes, approx) => {
+    const reel = Math.max(1, Math.round(minutes))
+    const suite = remplacer(o, { reel, fin: t, ...(approx && { approx }) })
+    return {
+      offres: suite,
+      message: `🏁 ${approx ? "≈ " : ""}${reel} min client à bord (prévu ${o.trajet || o.brut})\n` +
+        `Vos trajets : ${Math.round(100 * correctionApprise(suite, contexteDe(o), reglages.correctionDuree))} % de l'estimation`,
+    }
+  }
+
+  const enCours = offres.filter((o) => o.bord && !o.reel).pop()
+  if (enCours) {
+    const minutes = (t - enCours.bord) / 60000
+    if (minutes < 1) return { offres, message: "⏱ Client à bord" } // geste répété
+    if (minutes >= prevu(enCours) * 0.5 && minutes <= prevu(enCours) * 2) return finir(enCours, minutes, false)
+  }
+
+  const derniere = offres[offres.length - 1]
+  const rien = { offres, message: "⏱ Aucune course en cours\nDouble tap sur l'offre d'abord" }
+  if (!derniere || !derniere.brut || derniere.reel) return rien
+  const approche = (derniere.approche ?? MARCHE.approcheMin) + reglages.margeMinutes
+  // Course enchaînée : son approche commence à la dépose précédente.
+  const minutes = (t - Math.max(derniere.t, ...offres.map((o) => o.fin || 0))) / 60000
+  if (minutes > (approche + prevu(derniere)) * 2) return rien
+  if (!derniere.bord && minutes > approche + prevu(derniere) * 0.6) return finir(derniere, minutes - approche, true)
+  return { offres: remplacer(derniere, { bord: t }), message: "⏱ Client à bord\nRefaites le geste à la dépose" }
+}
+
+// ---------- Durée réelle avec trafic (facultatif, TomTom) ----------
+
+const TRAFIC = "score-course-trafic" // la clé TomTom est dans le trousseau de l'iPhone, jamais dans ce fichier
+const DELAI_TRAFIC = 2.5     // secondes ; au-delà, l'estimation s'affiche
+
+/**
+ * Minutes en voiture avec le trafic du moment, ou null si l'itinéraire n'est pas fiable.
+ * `lire` reçoit une adresse web et renvoie le JSON. Uber donne les km : un itinéraire trop
+ * différent veut dire qu'une adresse a été mal lue ou mal trouvée.
+ */
+async function minutesAvecTrafic({ depart, arrivee }, km, cle, lire) {
+  if (!depart || !arrivee) return null
+  const fin = `key=${encodeURIComponent(cle)}`
+  const chercher = async (adresse) => {
+    const { results } = await lire(`https://api.tomtom.com/search/2/geocode/${encodeURIComponent(adresse)}.json?countrySet=FR&limit=1&${fin}`)
+    return `${results[0].position.lat},${results[0].position.lon}`
+  }
+  const points = await Promise.all([chercher(depart), chercher(arrivee)])
+  const { routes } = await lire(`https://api.tomtom.com/routing/1/calculateRoute/${points.join(":")}/json?traffic=true&routeType=fastest&travelMode=car&${fin}`)
+  const { travelTimeInSeconds, lengthInMeters } = routes[0].summary
+  if (km && Math.abs(lengthInMeters / 1000 - km) > Math.max(1.5, km * 0.25)) return null
+  return travelTimeInSeconds > 0 ? Math.max(1, Math.round(travelTimeInSeconds / 60)) : null
 }
 
 // ---------- Résultat ----------
 
-function analyser(texte, { date = new Date(), offres = [], reglages = REGLAGES } = {}) {
+/** `minutesTrafic` : durée réelle du trajet client, si elle a pu être obtenue ; elle remplace l'estimation. */
+function analyser(texte, { date = new Date(), offres = [], reglages = REGLAGES, minutesTrafic = null } = {}) {
   const offre = lireOffre(texte || "")
   if (!offre) return { message: "⚪️ Offre non lue, recommencez" }
   if (estDouteuse(offre)) return { message: "⚪️ Lecture douteuse, vérifiez l'offre" }
 
-  const correction = reglages.correctionDuree * correctionApprise(offres)
-  const s = evaluer(offre, { ...reglages, correctionDuree: correction }, date)
-  const ref = reference(offres, reglages, date)
+  const zone = typeZone(offre)
+  const correction = correctionApprise(offres, { moment: moment(date), zone }, reglages.correctionDuree)
+  const estimation = evaluer(offre, { ...reglages, correctionDuree: correction }, date)
+  const minutes = minutesTrafic && Math.max(offre.dureeMini, minutesTrafic + offre.arrets * MINUTES_PAR_ARRET)
+  const s = estimation.estime && minutes ? evaluer({ ...offre, trajet: { ...offre.trajet, min: minutes } }, reglages, date) : estimation
+  const ref = reference(rejuger(offres, reglages), reglages, date)
   const rapport = s.tauxHoraire / ref
   const pastille = s.net <= 0 || rapport < ORANGE ? "🟥" : rapport < VERT ? "🟧" : "🟩"
   return {
@@ -221,7 +371,9 @@ function analyser(texte, { date = new Date(), offres = [], reglages = REGLAGES }
     // Ni adresse ni texte de l'offre : seulement les chiffres utiles à la référence.
     memo: {
       t: date.getTime(), prix: offre.prix, km: offre.trajet.km, net: s.net, min: s.min,
-      brut: s.estime ? Math.max(offre.dureeMini, Math.round(s.minTrajet / correction)) : null, // durée estimée avant correction
+      brut: estimation.estime ? Math.max(offre.dureeMini, Math.round(estimation.minTrajet / correction)) : null, // durée estimée avant correction
+      trajet: s.minTrajet, approche: offre.approche.min, zone,
+      temoin: dureeTemoin({ t: date.getTime(), km: offre.trajet.km, zone }),
     },
   }
 }
@@ -230,38 +382,113 @@ function analyser(texte, { date = new Date(), offres = [], reglages = REGLAGES }
 function memoriser(offres, memo) {
   const dejaVue = offres.some((o) => o.prix === memo.prix && o.km === memo.km && memo.t - o.t < 120000)
   const unMois = memo.t - 30 * 24 * 3600 * 1000
-  return (dejaVue ? offres : [...offres, memo]).filter((o) => o.t > unMois).slice(-200)
+  // Les 200 dernières offres, et toutes les courses mesurées du mois : elles sont plus rares et plus utiles.
+  return (dejaVue ? offres : [...offres, memo]).filter((o) => o.t > unMois).filter((o, i, l) => o.reel || i >= l.length - 200)
+}
+
+/** Offres enregistrées ; toute entrée abîmée est écartée, pour ne jamais bloquer le résultat. */
+function lireMemoire(json) {
+  try {
+    const lues = JSON.parse(json)
+    return Array.isArray(lues) ? lues.filter((o) => o && [o.t, o.net, o.min].every(Number.isFinite)) : []
+  } catch (e) {
+    return [] // Mémoire illisible : on repart de la référence nationale.
+  }
 }
 
 // ---------- Scriptable ----------
 
-/** Bilan et saisie d'une durée réelle. Renvoie les offres mises à jour, ou null si rien ne change. */
-async function ouvrirBilan(offres) {
-  const heure = (o) => new Date(o.t).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
-  const recentes = offres.filter((o) => o.brut).slice(-6).reverse()
-  const bilan = new Alert()
-  bilan.title = "Score Course"
-  bilan.message = `Marché en ce moment : ${Math.round(reference(offres, REGLAGES, new Date()))} €/h\n` +
-    `Offres analysées en 30 jours : ${offres.length}\n` +
-    `Vos trajets durent ${Math.round(100 * correctionApprise(offres))} % de l'estimation\n\n` +
-    (recentes.length ? "Course terminée ? Touchez-la pour saisir la durée réelle du trajet." : "Aucune offre pour l'instant.")
-  for (const o of recentes) {
-    bilan.addAction(`${heure(o)} · ${virgule(o.prix, 2)} € · ${virgule(o.km, 1)} km${o.reel ? ` · ${o.reel} min ✓` : ""}`)
-  }
-  bilan.addCancelAction("Fermer")
-  const choix = await bilan.presentSheet()
-  if (choix < 0) return null
+const heure = (o) => new Date(o.t).toLocaleString("fr-FR", { weekday: "short", hour: "2-digit", minute: "2-digit" })
+const etiquette = (o) => `${heure(o)} · ${virgule(o.prix, 2)} € · ${virgule(o.km, 1)} km`
 
+/** Ajoute les minutes saisies (client à bord) à ces courses : 0 = course refusée, case vide = inchangée. */
+function noterDurees(offres, choisies, textes) {
+  return offres.map((o) => {
+    const minutes = parseInt(textes[choisies.indexOf(o)], 10)
+    const { reel, approx, refusee, ...reste } = o
+    if (minutes === 0) return { ...reste, refusee: true }
+    return minutes >= 1 && minutes <= 600 ? { ...reste, reel: minutes } : o
+  })
+}
+
+/** Saisie des durées de ces courses sur un seul écran. Renvoie les offres mises à jour, ou null. */
+async function saisirDurees(offres, choisies) {
   const saisie = new Alert()
-  saisie.title = "Durée réelle du trajet"
-  saisie.message = "En minutes, client à bord, sans l'approche."
-  saisie.addTextField("minutes").setNumberPadKeyboard()
+  saisie.title = "Minutes client à bord"
+  saisie.message = "Sans l'approche.\n\n" + choisies.map((o, i) => `${i + 1}. ${etiquette(o)}`).join("\n") +
+    "\n\nCase vide : inchangée. 0 : course refusée."
+  choisies.forEach((o, i) => saisie.addTextField(`${i + 1}. prévu ${o.trajet || o.brut} min`).setNumberPadKeyboard())
   saisie.addAction("Enregistrer")
   saisie.addCancelAction("Annuler")
   if ((await saisie.presentAlert()) < 0) return null
-  const minutes = parseInt(saisie.textFieldValue(0), 10)
-  if (!(minutes >= 1 && minutes <= 600)) return null
-  return offres.map((o) => (o === recentes[choix] ? { ...o, reel: minutes } : o))
+  return noterDurees(offres, choisies, choisies.map((o, i) => saisie.textFieldValue(i)))
+}
+
+/** Bilan, puis saisie autant de fois que voulu. */
+async function ouvrirBilan(offres, enregistrer) {
+  while (true) {
+    const recentes = offres.filter((o) => o.brut && !o.refusee).slice(-12).reverse()
+    const aNoter = recentes.filter((o) => !o.reel).slice(0, 5)
+    const part = (m) => Math.round(100 * correctionApprise(offres, { moment: m }, REGLAGES.correctionDuree))
+    const bilan = new Alert()
+    bilan.title = "Score Course"
+    bilan.message = `Marché en ce moment : ${Math.round(reference(rejuger(offres, REGLAGES), REGLAGES, new Date()))} €/h\n` +
+      `En 30 jours : ${offres.length} offres, ${offres.filter((o) => o.reel).length} courses mesurées\n` +
+      `Vos trajets, face à l'estimation :\npointe ${part("pointe")} % · jour ${part("jour")} % · nuit ${part("nuit")} %\n\n` +
+      (recentes.length ? "Touchez une course pour noter ou corriger sa durée." : "Aucune offre pour l'instant.")
+    const groupe = aNoter.length > 1 ? 1 : 0
+    if (groupe) bilan.addAction(`Noter ${aNoter.length} courses d'un coup`)
+    for (const o of recentes) bilan.addAction(etiquette(o) + (o.reel ? ` · ${o.reel} min ✓` : ""))
+    bilan.addAction(`Durée avec trafic : ${Keychain.contains(TRAFIC) ? "activée" : "désactivée"}`)
+    bilan.addCancelAction("Fermer")
+    const choix = await bilan.presentSheet()
+    if (choix < 0) return
+    if (choix === recentes.length + groupe) {
+      await reglerTrafic()
+      continue
+    }
+    const modifiees = await saisirDurees(offres, choix < groupe ? aNoter : [recentes[choix - groupe]])
+    if (modifiees) enregistrer((offres = modifiees))
+  }
+}
+
+/** Durée avec trafic, ou null dès que le délai est dépassé ou que quoi que ce soit échoue. */
+async function demanderTrafic(adresses, km, cle, delaiSecondes) {
+  const lire = (url) => {
+    const requete = new Request(url)
+    requete.timeoutInterval = delaiSecondes
+    return requete.loadJSON()
+  }
+  let minuterie
+  const limite = new Promise((fini) => { minuterie = Timer.schedule(delaiSecondes * 1000, false, () => fini(null)) })
+  const minutes = await Promise.race([minutesAvecTrafic(adresses, km, cle, lire).catch(() => null), limite])
+  minuterie.invalidate()
+  return minutes
+}
+
+/** Activer (coller la clé TomTom, essayée aussitôt sur un trajet entre deux places connues) ou désactiver. */
+async function reglerTrafic() {
+  const saisie = new Alert()
+  saisie.title = "Durée avec trafic"
+  saisie.message = "À chaque offre, la rue et la ville de départ et d'arrivée (sans le numéro) seront envoyées à TomTom. " +
+    "Collez votre clé TomTom."
+  saisie.addTextField("clé TomTom")
+  saisie.addAction("Activer")
+  if (Keychain.contains(TRAFIC)) saisie.addDestructiveAction("Désactiver")
+  saisie.addCancelAction("Annuler")
+  const choix = await saisie.presentAlert()
+  if (choix === 1) Keychain.remove(TRAFIC)
+  if (choix !== 0) return
+
+  const cle = saisie.textFieldValue(0).trim()
+  const essai = { depart: "Place de la Nation, 75012 Paris", arrivee: "Place Charles de Gaulle, 75008 Paris" }
+  const minutes = cle && (await demanderTrafic(essai, null, cle, 10))
+  if (minutes) Keychain.set(TRAFIC, cle)
+  const message = new Alert()
+  message.title = minutes ? "Durée avec trafic activée ✓" : "Ça n'a pas marché"
+  message.message = minutes ? `Essai : de Nation à l'Étoile, ${minutes} min en ce moment. Comparez avec Waze.` : "Rien n'est changé. Vérifiez la clé et le réseau, puis recommencez."
+  message.addAction("OK")
+  await message.presentAlert()
 }
 
 // ---------- Position, pour les alertes de l'appli web ----------
@@ -274,13 +501,14 @@ async function relier({ serveur, cle }) {
   const recue = await envoyerPosition(15)
   const message = new Alert()
   message.title = recue ? "Double tap relié ✓" : "Position non envoyée"
-  message.message = recue ? "Chaque offre analysée mettra votre position à jour." : "Autorisez la position pour Scriptable dans Réglages, puis touchez de nouveau « Relier »."
+  message.message = recue ? "Dernière étape, une seule fois : dans Raccourcis, ouvrez votre raccourci et ajoutez tout en bas, sous la notification, l'action Scriptable « Run Script ». Script : ScoreCourse. Parameter : position. Run In App : désactivé." : "Autorisez la position pour Scriptable dans Réglages, puis touchez de nouveau « Relier »."
   message.addAction("OK")
   await message.presentAlert()
 }
 
-/** Au plus une fois toutes les 5 minutes, et sans jamais retarder ni empêcher le résultat au-delà du délai. */
+/** Au plus une fois toutes les 5 minutes. Jamais pendant l'analyse d'une offre : la notification attendrait. */
 async function envoyerPosition(delaiSecondes) {
+  let minuterie
   try {
     if (!Keychain.contains(LIAISON)) return false
     const liaison = JSON.parse(Keychain.get(LIAISON))
@@ -297,22 +525,28 @@ async function envoyerPosition(delaiSecondes) {
       if (ok) Keychain.set(LIAISON, JSON.stringify({ ...liaison, envoi: Date.now() }))
       return ok === true
     }
-    const limite = new Promise((fini) => Timer.schedule(delaiSecondes * 1000, false, () => fini(false)))
+    const limite = new Promise((fini) => { minuterie = Timer.schedule(delaiSecondes * 1000, false, () => fini(false)) })
     return await Promise.race([envoi(), limite])
   } catch (e) {
     return false
+  } finally {
+    if (minuterie) minuterie.invalidate()
   }
 }
 
+const TEXTE_MAXI = 5000 // un écran en compte dix fois moins ; au-delà, la lecture ralentit
+
+/** Texte transmis par le raccourci : une chaîne, ou une liste de blocs. */
+function texteRecu() {
+  const recu = args.shortcutParameter || args.plainTexts || ""
+  return (Array.isArray(recu) ? recu.join("\n") : String(recu)).slice(-TEXTE_MAXI)
+}
+
 async function principal() {
-  const fichiers = FileManager.local()
-  const chemin = fichiers.joinPath(fichiers.documentsDirectory(), "score-course.json")
-  const enregistrer = (offres) => fichiers.writeString(chemin, JSON.stringify(offres))
-  let offres = []
-  try {
-    if (fichiers.fileExists(chemin)) offres = JSON.parse(fichiers.readString(chemin))
-  } catch (e) {
-    offres = [] // Mémoire illisible : on repart de la référence nationale.
+  const recu = texteRecu()
+  if (/^\s*position\s*$/i.test(recu)) {
+    await envoyerPosition(5) // iOS arrête un script après 8 à 10 s environ
+    return Script.complete()
   }
 
   const lien = args.queryParameters || {}
@@ -321,20 +555,50 @@ async function principal() {
     return Script.complete()
   }
 
-  const recu = args.shortcutParameter || args.plainTexts.join("\n")
-  if (!recu && config.runsInApp) {
-    const modifiees = await ouvrirBilan(offres)
-    if (modifiees) enregistrer(modifiees)
-  } else {
-    const resultat = analyser(String(recu || ""), { offres })
-    if (resultat.memo) enregistrer(memoriser(offres, resultat.memo))
-    Script.setShortcutOutput(resultat.message)
-    await envoyerPosition(2)
+  const fichiers = FileManager.local()
+  const chemin = fichiers.joinPath(fichiers.documentsDirectory(), "score-course.json")
+  const enregistrer = (offres) => fichiers.writeString(chemin, JSON.stringify(offres))
+  let offres = []
+  let accessible = true
+  try {
+    if (fichiers.fileExists(chemin)) offres = lireMemoire(fichiers.readString(chemin))
+  } catch (e) {
+    accessible = false // Fichier momentanément inaccessible : ne pas l'écraser.
   }
+
+  if (!recu && config.runsInApp) {
+    await ouvrirBilan(offres, (l) => accessible && enregistrer(l))
+    return Script.complete()
+  }
+  if (/^\s*chrono\s*$/i.test(recu)) {
+    const mesure = chrono(offres)
+    Script.setShortcutOutput(mesure.message)
+    if (mesure.offres !== offres && accessible) enregistrer(mesure.offres)
+    return Script.complete()
+  }
+
+  // Seule attente possible avant le résultat : la durée avec trafic, si elle est activée.
+  let resultat
+  try {
+    const cle = Keychain.contains(TRAFIC) && Keychain.get(TRAFIC)
+    const offre = cle ? lireOffre(recu) : null
+    const minutesTrafic = offre && offre.trajet.min === null && !estDouteuse(offre)
+      ? await demanderTrafic(offre.adresses, offre.trajet.km, cle, DELAI_TRAFIC) : null
+    resultat = analyser(recu, { offres, minutesTrafic })
+  } catch (e) {
+    resultat = { message: `⚪️ Erreur du script : ${e.message}` } // la dire plutôt que rester muet
+  }
+  Script.setShortcutOutput(resultat.message)
+  try {
+    if (resultat.memo && accessible) enregistrer(memoriser(offres, resultat.memo))
+  } catch (e) {} // Mémoire pleine : le résultat compte davantage.
   Script.complete()
 }
 
 if (typeof Script !== "undefined") principal()
-else module.exports = { REGLAGES, lireOffre, analyser, reference, referenceNationale, meilleurTaux, memoriser, moment, correctionApprise }
+else module.exports = {
+  REGLAGES, lireOffre, analyser, reference, referenceNationale, meilleurTaux, memoriser, lireMemoire, moment,
+  correctionApprise, chrono, noterDurees, rejuger, brutActuel, minutesAvecTrafic,
+}
 
 // Fin du script : si cette ligne est visible dans Scriptable, tout a été copié.

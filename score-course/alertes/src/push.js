@@ -52,6 +52,7 @@ export async function envoyer(cles, abonnement, notification) {
       "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "1800", Urgency: "high",
     },
     body: await chiffrer(abonnement, JSON.stringify(notification)),
+    signal: AbortSignal.timeout(10000),
   })
   return reponse.status
 }

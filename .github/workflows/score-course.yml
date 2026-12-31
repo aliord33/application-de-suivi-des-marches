@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: node --test score-course/raccourci/ScoreCourse.test.js
+      - run: node --test score-course/raccourci/ScoreCourse.test.js score-course/raccourci/Lancement.test.js
       - run: npm test --prefix score-course/web
       - run: npm test --prefix score-course/alertes
 

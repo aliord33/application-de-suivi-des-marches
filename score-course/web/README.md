@@ -13,4 +13,6 @@ Pages : affluence estimée, agenda des grandes salles, trafic par ligne, carbura
 
 **Estimations** : le niveau habituel par heure, les capacités des salles et les heures de sortie (`public/donnees.js`) sont des hypothèses, pas des mesures.
 
+**Ouverture** : `public/sw.js` garde l'appli sur le téléphone (ouverture sans réseau) et cherche une nouvelle version 3 s après chaque ouverture ; aucun numéro à changer. Nouveau fichier `.js` ou `.css` : l'ajouter à `FICHIERS` (un test le vérifie). Les dernières données reçues sont gardées et affichées avec leur âge ; si leur forme change, augmenter `MEMOIRE` dans `app.js`.
+
 Test : `npm test`. Mise en ligne : `npm run deploy` (compte Expo `aliord`). Le calcul est celui de `../raccourci/ScoreCourse.js`, copié au déploiement.

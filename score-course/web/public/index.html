@@ -12,13 +12,15 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
+<link rel="modulepreload" href="donnees.js">
+<link rel="preconnect" href="https://public.opendatasoft.com" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>var module = {} // ScoreCourse.js, le script du raccourci, est repris tel quel.</script>
-<script src="ScoreCourse.js"></script>
+<script defer src="ScoreCourse.js"></script>
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<main id="page" tabindex="-1"></main>
+<main id="page" tabindex="-1"><header><h1>Score Course</h1></header></main>
 <div id="annonce" role="status"></div>
 <nav id="onglets" aria-label="Pages"></nav>
 </body>

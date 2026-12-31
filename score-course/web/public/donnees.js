@@ -20,7 +20,7 @@ const SALLES = [
   [/op[ée]ra bastille/i, "Opéra Bastille", 2700],
   [/pleyel/i, "Salle Pleyel", 2500],
   [/philharmonie/i, "Philharmonie de Paris", 2400],
-  [/ch[âa]telet/i, "Théâtre du Châtelet", 2000],
+  [/th[ée][âa]tre (musical )?du ch[âa]telet/i, "Théâtre du Châtelet", 2000],
   [/olympia/i, "L'Olympia", 2000],
   [/garnier/i, "Palais Garnier", 1900],
   [/folies berg[èe]re/i, "Folies Bergère", 1700],
@@ -47,7 +47,8 @@ const SPORT = /basket|handball|rugby|football|boxe|judo|hockey|tennis|\bmma\b|\b
 const jour = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
 
 /** Heure de Paris, où que tourne le code : le serveur d'alertes vit à l'heure universelle. */
-const heureParis = (d) => +d.toLocaleString("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", hourCycle: "h23" })
+const HEURE_PARIS = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", hourCycle: "h23" }) // un seul : le créer est très lent
+const heureParis = (d) => (isNaN(d) ? NaN : +HEURE_PARIS.format(d))
 function dateParis(an, mois, j, h, min) {
   const utc = Date.UTC(an, mois - 1, j, h, min)
   const ecart = (heureParis(new Date(utc)) - new Date(utc).getUTCHours() + 24) % 24
@@ -59,9 +60,10 @@ function dateParis(an, mois, j, h, min) {
 
 export function urlEvenements(maintenant, jours, decalage = 0) {
   const fin = jour(new Date(+maintenant + (jours + 1) * 24 * H))
+  const debut = jour(new Date(+maintenant - 6 * H)) // après minuit, les spectacles de la veille finissent encore
   const lieux = RECHERCHES.map((r) => `search(location_name,'${r}')`).join(" or ")
   const parametres = new URLSearchParams({
-    where: `location_region='Île-de-France' and lastdate_end>=date'${jour(maintenant)}' and firstdate_begin<=date'${fin}'` +
+    where: `location_region='Île-de-France' and lastdate_end>=date'${debut}' and firstdate_begin<=date'${fin}'` +
       ` and not search(location_name,'parcours') and (${lieux})`,
     select: "uid,title_fr,location_name,location_city,location_coordinates,timings",
     order_by: "uid", limit: 100, offset: decalage,
@@ -173,6 +175,11 @@ const VENDREDI = [2, 1, 1, 1, 2, 4, 5, 8, 9, 7, 5, 5, 6, 6, 6, 7, 8, 9, 10, 9, 8
 const SAMEDI = [8, 7, 6, 5, 4, 4, 3, 3, 4, 5, 6, 6, 6, 6, 6, 7, 7, 8, 9, 9, 8, 7, 8, 9]
 const DIMANCHE = [9, 8, 6, 5, 4, 4, 3, 3, 4, 5, 6, 6, 6, 6, 6, 7, 8, 9, 8, 7, 6, 5, 4, 3]
 const PROFILS = [DIMANCHE, SEMAINE, SEMAINE, SEMAINE, SEMAINE, VENDREDI, SAMEDI]
+const NOUVEL_AN = [10, 10, 10, 9, 8, 6, ...DIMANCHE.slice(6)]
+function profil(d) {
+  const date = `${d.getDate()}/${d.getMonth() + 1}`
+  return date === "31/12" ? SAMEDI : date === "1/1" ? NOUVEL_AN : PROFILS[d.getDay()]
+}
 
 /** 24 heures à partir de maintenant : niveau habituel, plus les sorties de salles de l'heure. */
 export function affluence(evenements, maintenant) {
@@ -182,7 +189,7 @@ export function affluence(evenements, maintenant) {
     const debut = new Date(+depart + i * H)
     const sorties = evenements.filter((e) => e.heureConnue !== false && e.fin >= debut && +e.fin < +debut + H)
     const bonus = sorties.reduce((s, e) => s + e.capacite, 0) / 8000
-    return { debut, niveau: PROFILS[debut.getDay()][debut.getHours()] + Math.min(5, bonus), sorties }
+    return { debut, niveau: profil(debut)[debut.getHours()] + Math.min(5, bonus), sorties }
   })
   const pic = heures.reduce((a, b) => (b.niveau > a.niveau ? b : a))
   return { heures, pic }
@@ -243,12 +250,13 @@ function estPrevu(d) {
   if (d.cause === "TRAVAUX") return true
   if (d.severity === "BLOQUANTE") return false
   const bornes = (d.applicationPeriods || []).flatMap((p) => [dateCompacte(p.begin), dateCompacte(p.end)]).filter(Boolean)
-  return /adaptation|\bdu \d{1,2}[ /]/i.test(d.title || "") || Math.max(...bornes) - Math.min(...bornes) > 48 * H
+  return /adaptation|\bdu \d{1,2}[ /].*\bau \d/i.test(d.title || "") || Math.max(...bornes) - Math.min(...bornes) > 48 * H
 }
 
 /** « Ligne H : adaptation… » → « Adaptation… » : le nom de la ligne est affiché à côté. */
 function sansNomDeLigne(titre, nom) {
-  const court = titre.replace(new RegExp(`^(ligne|rer|train|m[ée]tro|tram)\\s+${nom}\\s*[:–-]?\\s*`, "i"), "")
+  const exact = String(nom).replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&")
+  const court = titre.replace(new RegExp(`^(ligne|rer|train|m[ée]tro|tram)\\s+${exact}(?![\\p{L}\\p{N}])\\s*[:–-]?\\s*`, "iu"), "")
   return court ? court[0].toUpperCase() + court.slice(1) : titre
 }
 

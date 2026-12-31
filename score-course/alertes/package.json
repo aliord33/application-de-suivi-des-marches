@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test alertes.test.js",
+    "test": "node --test alertes.test.js serveur.test.js",
     "deploy": "npx wrangler@4 deploy"
   }
 }

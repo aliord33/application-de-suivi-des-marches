@@ -21,17 +21,56 @@ const lire = (cle, defaut) => {
 const garder = (cle, valeur) => {
   try {
     localStorage.setItem(cle, JSON.stringify(valeur))
-  } catch (e) { /* stockage plein ou bloqué : l'appli marche quand même, sans mémoire */ }
+  } catch (e) { // stockage plein ou bloqué : l'appli marche quand même, sans mémoire
+    if (!cle.startsWith(MEMOIRE) && oublierDonnees()) garder(cle, valeur) // les réglages passent avant les données gardées
+  }
 }
-const reglages = { ...REGLAGES, coutParKm: 0.12, carburant: "e10", clePrim: "", alertes: false, rayonKm: 5, ...lire("reglages", {}) }
+/** Dernières données reçues, pour ouvrir l'appli sans attendre. Changer le numéro si leur forme change. */
+const MEMOIRE = "vu1-"
+function oublierDonnees() {
+  try {
+    const cles = Object.keys(localStorage).filter((c) => /^vu\d+-/.test(c))
+    cles.forEach((c) => localStorage.removeItem(c))
+    return cles.length
+  } catch (e) {
+    return 0
+  }
+}
+const recues = {} // nom → heure de réception
+function conserver(nom, valeur, surTelephone = true) {
+  recues[nom] = Date.now()
+  if (surTelephone) garder(MEMOIRE + nom, { date: recues[nom], valeur })
+}
+function retrouver(nom, heuresMax) {
+  const { date, valeur } = lire(MEMOIRE + nom, {})
+  if (!Array.isArray(valeur) || !(Date.now() - date < heuresMax * 36e5)) return null
+  recues[nom] = date
+  for (const o of valeur) for (const c of ["debut", "fin", "maj"]) if (o[c]) o[c] = new Date(o[c])
+  return valeur
+}
+const age = (nom) => Math.max(0, Math.round((Date.now() - (recues[nom] ?? 0)) / 60000))
+const ilYa = (minutes) => (minutes < 60 ? `il y a ${minutes} min` : minutes < 1440 ? `il y a ${Math.floor(minutes / 60)} h` : `il y a ${Math.floor(minutes / 1440)} j`)
+/** Prévient quand les données affichées datent. Toujours présent : le reste de la page ne se décale pas dans la liste. */
+const fraicheur = (nom, minutes) => (recues[nom] && age(nom) > minutes ? `<p class="gris">Dernières informations reçues ${ilYa(age(nom))}.</p>` : "<p hidden></p>")
+
+const PAR_DEFAUT = { ...REGLAGES, coutParKm: 0.12, carburant: "e10", clePrim: "", alertes: false, rayonKm: 5 }
+const gardes = lire("reglages", {})
+if (!gardes.v) {
+  // La première version gardait aussi les valeurs par défaut : elles masqueraient les nouvelles.
+  const ANCIENS = { coutParKm: 0.12, cotisations: 0, commission: 25, margeMinutes: 3, attenteMinutes: 7.5, objectifHeure: 30, objectifMinute: 1, correctionDuree: 1 }
+  for (const cle in ANCIENS) if (gardes[cle] === ANCIENS[cle]) delete gardes[cle]
+}
+const reglages = { ...PAR_DEFAUT, ...gardes, v: 2 }
+/** Seulement ce qui diffère des valeurs par défaut. */
+const garderReglages = () => garder("reglages", Object.fromEntries(Object.entries(reglages).filter(([cle, valeur]) => valeur !== PAR_DEFAUT[cle])))
 
 // ---------- État ----------
 
 const etat = {
   onglet: "accueil", filtre: "tout", jour: "", recherchePosition: false,
-  evenements: null, erreurEvenements: false, footballAbsent: false,
+  evenements: null, agenda: null, football: null, erreurEvenements: false, footballAbsent: false,
   lignes: null, erreurTrafic: "",
-  stations: null, erreurCarburant: "", position: null,
+  stations: null, erreurCarburant: "", position: null, positionLue: 0,
   alertes: null, erreurAlertes: "", alertesOccupees: false,
   course: { prix: "", approcheMin: "", approcheKm: "", km: "", depart: "", arrivee: "", arrets: "" },
 }
@@ -39,7 +78,14 @@ const etat = {
 const $ = (id) => document.getElementById(id)
 const h = (texte) => String(texte).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 /** Les messages officiels contiennent du HTML : on n'en garde que le texte. */
-const sansHtml = (html) => new DOMParser().parseFromString(html.replace(/<(br|\/p|\/li)[^>]*>/gi, " "), "text/html").body.textContent.replace(/\s+/g, " ").trim()
+const brouillon = document.implementation.createHTMLDocument("") // document inerte : aucun script ni image n'y est chargé
+const sansHtml = (html) => {
+  if (/[<&]/.test(html)) {
+    brouillon.body.innerHTML = html.replace(/<(br|\/p|\/li)[^>]*>/gi, " ")
+    html = brouillon.body.textContent
+  }
+  return html.replace(/\s+/g, " ").trim()
+}
 const heure = (d) => d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }).replace(":", "\u00a0h\u00a0")
 const memeJour = (a, b) => a.toDateString() === b.toDateString()
 /** Temps restant avant une heure, pour ne pas avoir à compter. */
@@ -61,15 +107,20 @@ const TRACES = {
   sport: '<circle cx="12" cy="12" r="9"/><path d="M12 8l3.8 2.8-1.5 4.4H9.7l-1.5-4.4zM12 8V3M15.8 10.8l4.8-1.5M14.3 15.2l3 4M9.7 15.2l-3 4M8.2 10.8L3.4 9.3"/>',
   salon: '<path d="M3 9l2-5h14l2 5M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8M10 20v-4h4v4"/>',
   reglages: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+  cloche: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
+  valide: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  probleme: '<path d="M12 4L2.5 20h19zM12 10v5M12 17.6v.01"/>',
   fermer: '<path d="M6 6l12 12M18 6L6 18"/>',
 }
 const icone = (nom) => `<svg viewBox="0 0 24 24" aria-hidden="true">${TRACES[nom]}</svg>`
 const pastille = (nom, ton = nom) => `<span class="pastille ${ton}">${icone(nom)}</span>`
+/** Rien à lister, ou une panne : une icône et une phrase. */
+const message = (texte, ic, ton) => `<div class="carte message">${pastille(ic, ton)}<p>${h(texte)}</p></div>`
 /** Pendant un chargement : des lignes vides à la place de la liste. */
 const ATTENTE = `<div class="liste" role="img" aria-label="Chargement">${'<div class="ligne"><div class="attente"><i></i><i></i></div></div>'.repeat(4)}</div>`
-/** « 108 AV DU GENERAL DE GAULLE » → « 108 Av du General de Gaulle ». Les sigles courts et les numéros de route restent. */
+/** « 108 AV DU GENERAL DE GAULLE » → « 108 Av du General de Gaulle ». Les autres sigles courts et les numéros de route restent. */
 const sansCapitales = (t) => t.replace(/[\p{L}\d]+/gu, (m) => /^(DE|DU|DES|LA|LE|LES|ET|SUR)$/.test(m) ? m.toLowerCase()
-  : /^\p{Lu}{3,}$/u.test(m) && !/^(ZAC|RER|CDG)$/.test(m) ? m[0] + m.slice(1).toLowerCase() : m)
+  : /^(AV|BD|PL|CH|\p{Lu}{3,})$/u.test(m) && !/^(ZAC|RER|CDG)$/.test(m) ? m[0] + m.slice(1).toLowerCase() : m)
 
 // ---------- Pages ----------
 
@@ -82,11 +133,12 @@ function pageAccueil() {
   const maintenant = new Date()
   const { heures, pic } = affluence(etat.evenements || [], maintenant)
   const duJour = (etat.evenements || []).filter((e) => e.debut < maintenant || memeJour(e.debut, maintenant))
-  const nombre = (type) => (etat.evenements ? duJour.filter((e) => e.type === type && (e.heureConnue === false || e.fin > maintenant)).length : null)
+  const nombre = (type) => (etat.evenements ? duJour.filter((e) => e.type === type && (e.heureConnue === false || e.fin > maintenant)).length : etat.erreurEvenements ? "–" : null)
   const sorties = (etat.evenements || []).filter((e) => e.heureConnue !== false && e.fin > maintenant && e.fin - maintenant < 12 * 36e5 && e.capacite >= 1500)
     .sort((a, b) => a.fin - b.fin).slice(0, 4)
-  const quand = `${memeJour(pic.debut, maintenant) ? "" : "demain "}vers ${pic.debut.getHours()} h`
+  const quand = `${memeJour(pic.debut, maintenant) ? "" : pic.debut.getHours() < 6 ? "cette nuit " : "demain "}vers ${pic.debut.getHours()} h`
   const prochaine = (type, aucune) => {
+    if (!etat.evenements) return etat.erreurEvenements ? "indisponible" : "chargement…"
     const e = duJour.filter((x) => x.type === type && x.heureConnue !== false && x.fin > maintenant).sort((a, b) => a.fin - b.fin)[0]
     return e ? `${type === "salon" ? "ferme" : "sortie"} ≈ ${heure(e.fin)}` : aucune
   }
@@ -101,7 +153,7 @@ function pageAccueil() {
         ${heures.map((x) => `<i class="${x === pic ? "pic" : x.niveau >= 7 ? "fort" : ""}" style="height:${Math.round((100 * x.niveau) / Math.max(10, pic.niveau))}%"></i>`).join("")}</div>
       <div class="heures">${[0, 6, 12, 18].map((i) => `<span>${heures[i].debut.getHours()} h</span>`).join("")}</div>
     </section>
-    <h2>Prochaines sorties</h2>
+    <h2>Prochaines sorties</h2>${fraicheur("agenda", 60)}
     ${sorties.length ? `<div class="liste">${sorties.map(ligneSortie).join("")}</div>${boutonPosition("Voir les distances")}` : messageAgenda("Aucune grosse sortie dans les 12 heures.")}
     <h2>Opportunités du jour</h2>
     <div class="tuiles">
@@ -109,22 +161,23 @@ function pageAccueil() {
       ${tuile("agenda", "sport", "Sport", nombre("sport"), prochaine("sport", "aucun match"), "sport")}
       ${tuile("agenda", "salon", "Salons", nombre("salon"), prochaine("salon", "aucun ouvert"), "salon")}
       ${tuile("trafic", "trafic", "Perturbations", etat.lignes ? incidentsReels().length : reglages.clePrim && !etat.erreurTrafic ? null : "–",
-    !reglages.clePrim ? "à activer" : incidentsReels().slice(0, 2).map((l) => h(l.nom)).join(", ") || "aucune ligne")}
+    !reglages.clePrim ? "à activer" : !etat.lignes ? etat.erreurTrafic ? "indisponible" : "chargement…" : age("lignes") > 15 ? ilYa(age("lignes")) : incidentsReels().slice(0, 2).map((l) => h(l.nom)).join(", ") || "aucune ligne")}
     </div>
     <p class="gris">Affluence estimée d'après les habitudes de la journée et les sorties de salles. Distances à vol d'oiseau.</p>`
 }
 
 function messageAgenda(vide) {
   if (!etat.evenements && !etat.erreurEvenements) return ATTENTE
-  return `<p class="carte gris">${etat.erreurEvenements ? "Agenda indisponible. Vérifiez votre connexion, puis rouvrez l'appli." : vide}</p>`
+  return etat.erreurEvenements ? message("Agenda indisponible. Vérifiez votre connexion, puis rouvrez l'appli.", "probleme", "travaux") : message(vide, "agenda", "neutre")
 }
 
-const boutonPosition = (texte) => (etat.position ? "" : `<button class="bouton doux" id="localiser" ${etat.recherchePosition ? "disabled" : ""}>${etat.recherchePosition ? "Recherche…" : texte}</button>`)
+const RECENTE = 15 * 60000 // au-delà, le chauffeur a bougé : on propose de relire la position
+const boutonPosition = (texte) => (etat.position && Date.now() - etat.positionLue < RECENTE ? "" : `<button class="bouton doux" id="localiser" ${etat.recherchePosition ? "disabled" : ""}>${etat.recherchePosition ? "Recherche…" : etat.position ? "Actualiser ma position" : texte}</button>`)
 
 const ligneSortie = (e) => `
   <a class="ligne sortie" href="${itineraire(e)}">
     <div><b>${h(e.lieu)}</b><span class="gris">${e.type === "salon" ? "Fermeture" : "Sortie"} ≈ ${heure(e.fin)}${loin(e)}</span></div>
-    <div class="droite">${e.fin - new Date() < 90000 ? "<b>maintenant</b>" : `<span class="gris">dans</span><b>≈ ${dans(e.fin)}</b>`}</div>
+    <div class="droite">${e.fin - new Date() < 90000 ? '<b class="vert">maintenant</b>' : `<span class="gris">dans</span><b${e.fin - new Date() < 30 * 60000 ? ' class="vert"' : ""}>${dans(e.fin)}</b>`}</div>
   </a>`
 
 const PETITE_SALLE = 1500
@@ -141,32 +194,31 @@ function pageAgenda() {
   const bloc = (titre, evenements) => (evenements.length ? `${titre}<div class="liste">${evenements.map(ligneEvenement).join("")}</div>` : "")
   const grandes = liste.filter((e) => e.capacite >= PETITE_SALLE)
   return `
-    <header><h1>Agenda</h1></header>
+    <header><h1>Agenda</h1></header>${fraicheur("agenda", 60)}
     <div class="choix">${jours.map((j, i) => `<button data-jour="${j.toDateString()}" aria-pressed="${j === choisi}">${nomCourt(j, i)}</button>`).join("")}</div>
-    <div class="choix">${[["tout", "Tout"], ...Object.entries(TYPES)].map(([cle, nom]) => `<button data-filtre="${cle}" aria-pressed="${etat.filtre === cle}">${nom}</button>`).join("")}</div>
+    <div class="segments">${[["tout", "Tout"], ...Object.entries(TYPES)].map(([cle, nom]) => `<button data-filtre="${cle}" aria-pressed="${etat.filtre === cle}">${nom}</button>`).join("")}</div>
     ${bloc("", grandes)}${bloc("<h2>Petites salles</h2>", liste.filter((e) => e.capacite < PETITE_SALLE))}
     ${liste.length ? "" : messageAgenda("Rien de trouvé pour ce jour.")}
     <p class="gris">Classé par heure de sortie, estimée. Touchez une ligne pour y aller avec Waze. Sources : OpenAgenda (grandes salles) et openfootball (Ligue 1) ; un événement peut manquer.${etat.footballAbsent ? " Football indisponible pour l'instant." : ""}</p>`
 }
 
 function ligneEvenement(e) {
-  const horaire = e.heureConnue === false ? "Heure à confirmer" : e.type === "salon"
-    ? `${heure(e.debut)} à ${heure(e.fin)}` : `Début ${heure(e.debut)}`
+  const salon = e.type === "salon"
   const contenu = `
     ${pastille(e.type)}
-    <div><b>${h(e.lieu)}</b><span class="gris">${h(e.titre)}</span><span class="gris">${horaire}${loin(e)}</span></div>
-    ${e.type === "salon" || e.heureConnue === false ? "" : `<div class="droite"><b>≈ ${heure(e.fin)}</b><span class="gris">sortie</span></div>`}`
-  return e.lat ? `<a class="ligne" href="${itineraire(e)}">${contenu}</a>` : `<div class="ligne">${contenu}</div>`
+    <div><b>${h(e.lieu)}</b><span class="gris">${e.heureConnue === false ? "Heure à confirmer" : `${salon ? "Ouvre" : "Début"} ${heure(e.debut)}`}${loin(e)}</span></div>
+    ${e.heureConnue === false ? "" : `<div class="droite"><b>≈ ${heure(e.fin)}</b><span class="gris">${salon ? "fermeture" : "sortie"}</span></div>`}
+    <span class="gris titre">${h(e.titre)}</span>`
+  return e.lat ? `<a class="ligne evenement" href="${itineraire(e)}">${contenu}</a>` : `<div class="ligne evenement">${contenu}</div>`
 }
 
 function pageTrafic() {
   const entete = "<header><h1>Trafic</h1></header>"
   if (!reglages.clePrim) {
     return `${entete}
-      <section class="carte"><b>Activez les alertes RER, trains et métros</b>
-        <p class="gris" style="margin:8px 0">Île-de-France Mobilités donne une clé gratuite :</p>
-        <p>1. Créez un compte sur <a class="bleu" href="https://prim.iledefrance-mobilites.fr" target="_blank" rel="noopener">prim.iledefrance-mobilites.fr</a>.<br>
-        2. Dans votre compte, générez un jeton d'API.<br>3. Collez-le ici. Il reste sur ce téléphone, sauf si vous activez ensuite les alertes.</p>
+      <section class="carte"><div class="tete">${pastille("trafic")}<div><b>Activez les alertes RER, trains et métros</b><span class="gris">Clé gratuite d'Île-de-France Mobilités</span></div></div>
+        <ol><li>Créez un compte sur <a class="bleu" href="https://prim.iledefrance-mobilites.fr" target="_blank" rel="noopener">prim.iledefrance-mobilites.fr</a></li>
+        <li>Dans votre compte, générez un jeton d'API.</li><li>Collez-le ici. Il reste sur ce téléphone, sauf si vous activez ensuite les alertes.</li></ol>
         <form id="cle"><input class="long" name="cle" type="password" autocomplete="off" placeholder="Votre jeton" aria-label="Votre jeton"><button class="bouton">Activer</button></form>
         ${etat.erreurTrafic ? `<p class="rouge" style="margin-top:10px">${h(etat.erreurTrafic)}</p>` : ""}
       </section>`
@@ -176,54 +228,61 @@ function pageTrafic() {
     const choisies = lignes.filter((l) => l.incidents.every((i) => i.prevu) === prevus)
     return choisies.length ? `<h2>${titre}</h2><div class="liste">${choisies.map(ligneTrafic).join("")}</div>` : ""
   }
+  const calme = lignes.length && !incidentsReels().length && !etat.erreurTrafic ? message("Aucun incident en ce moment.", "valide", "ok") : ""
   const vide = etat.erreurTrafic || (etat.lignes ? "Aucune perturbation sur les RER, trains, métros et trams." : "")
-  return `${entete}${carteAlertes()}${bloc("Incidents en cours", false)}${bloc("Prévu : travaux et service réduit", true)}
-    ${lignes.length && !etat.erreurTrafic ? "" : vide ? `<p class="carte gris">${h(vide)}</p>` : ATTENTE}
+  return `${entete}${fraicheur("lignes", 5)}${carteAlertes()}${calme}${bloc("Incidents en cours", false)}${bloc("Prévu : travaux et service réduit", true)}
+    ${lignes.length && !etat.erreurTrafic ? "" : vide ? message(vide, ...(etat.erreurTrafic ? ["probleme", "travaux"] : ["valide", "ok"])) : ATTENTE}
     <p class="gris">Mis à jour toutes les 2 minutes quand l'appli est ouverte.</p>`
 }
 
 function carteAlertes() {
   if (!SERVEUR) return ""
-  const carte = (contenu) => `<section class="carte alertes"><b>Alertes près de vous</b>${contenu}${etat.erreurAlertes ? `<p class="rouge">${h(etat.erreurAlertes)}</p>` : ""}</section>`
+  const carte = (contenu, suivi = "", ton = "neutre") => `<section class="carte alertes"><div class="tete">${pastille("cloche", ton)}<div><b>Alertes près de vous</b>${suivi && `<span class="gris">${suivi}</span>`}</div></div>${contenu}${etat.erreurAlertes ? `<p class="rouge">${h(etat.erreurAlertes)}</p>` : ""}</section>`
   if (!("PushManager" in window && "serviceWorker" in navigator)) {
     return carte(`<p class="gris">Ouvrez l'appli depuis l'écran d'accueil pour les activer : dans Safari, touchez Partager, puis « Sur l'écran d'accueil ».</p>`)
   }
   const occupe = etat.alertesOccupees ? "disabled" : ""
   if (!reglages.alertes) {
     return carte(`<p class="gris">Une notification quand un train est touché ou qu'une salle se vide autour de vous, même appli fermée. Votre jeton et votre dernière position, au kilomètre près, sont alors enregistrés sur votre serveur Cloudflare.</p>
-      <button class="bouton" id="activer" ${occupe}>${occupe ? "Un instant…" : "Activer les alertes"}</button>`)
+      <button class="bouton" id="activer" ${occupe}>${occupe ? "Un instant…" : "Activer les alertes"}</button>`, "Désactivées")
   }
   const a = etat.alertes
   const age = a?.positionRecue ? Math.round((Date.now() - a.positionRecue) / 60000) : null
   const quand = age === null ? "" : age < 1 ? "à l'instant" : age < 60 ? `il y a ${age} min` : `il y a ${Math.floor(age / 60)} h`
-  const suivi = !a ? "Vérification…" : a.actif ? `<span class="vert">●</span> Actives · position reçue ${quand}`
-    : `<span class="orange">●</span> En pause · ${age === null ? "aucune position reçue" : `dernière position ${quand}`}`
-  return carte(`<p>${suivi}</p>${a?.erreur ? `<p class="orange">${h(a.erreur)}</p>` : ""}
-    <div class="choix">${[5, 10, 20].map((km) => `<button data-rayon="${km}" aria-pressed="${reglages.rayonKm === km}">${km} km</button>`).join("")}</div>
-    <button class="bouton" id="situer" ${occupe}>${occupe ? "Un instant…" : "Envoyer ma position"}</button>
-    <details data-id="alertes"><summary><div>Position automatique et arrêt</div></summary>
-      <p class="gris">Reliez le double tap : chaque offre analysée enverra votre position. Sans position depuis 3 heures, les alertes se mettent en pause.</p>
+  const suivi = !a ? (etat.erreurAlertes ? "" : "Vérification…") : a.actif && age < 180 ? `<strong class="vert">Actives</strong> · position ${quand}`
+    : `<strong class="orange">En pause</strong> · ${age === null ? "aucune position" : `position ${quand}`}`
+  return carte(`${a?.erreur ? `<p class="orange">${h(a.erreur)}</p>` : ""}
+    <button class="bouton ${a && !a.actif ? "" : "doux"}" id="situer" ${occupe}>${occupe ? "Un instant…" : "Envoyer ma position"}</button>
+    <details data-id="alertes"><summary><div>Rayon de ${h(reglages.rayonKm)} km et réglages</div></summary>
+      <div class="segments" role="group" aria-label="Rayon des alertes">${[5, 10, 20].map((km) => `<button data-rayon="${km}" aria-pressed="${reglages.rayonKm === km}">${km} km</button>`).join("")}</div>
+      <p class="gris">Reliez le double tap : votre position partira après chaque offre, sans retarder le résultat. Sans position depuis 3 heures, les alertes se mettent en pause.</p>
       <button class="bouton doux" id="copier">1. Copier le nouveau script</button>
       <a class="bouton doux" href="scriptable:///run/ScoreCourse?serveur=${encodeURIComponent(SERVEUR)}&cle=${encodeURIComponent(reglages.clePrim)}">2. Relier le double tap</a>
-      <button class="bouton danger" id="arreter" ${occupe}>Arrêter les alertes</button></details>`)
+      <p class="gris">3. Dans Raccourcis, ouvrez votre raccourci et ajoutez tout en bas, sous la notification, l'action Scriptable « Run Script » : script ScoreCourse, paramètre position.</p>
+      <button class="bouton danger" id="arreter" ${occupe}>Arrêter les alertes</button></details>`, suivi, !a ? "neutre" : a.actif ? "ok" : "travaux")
 }
 
-const ligneTrafic = (l) => `
-  <details data-id="${h(l.id)}"><summary>${pastille("trafic", l.incidents[0].bloquant ? "trafic" : "travaux")}<div><b>${h(l.nom)}</b><span class="gris">${h(sansHtml(l.incidents[0].titre))}</span></div>
-    <span class="badge ${l.incidents[0].bloquant ? "rouge" : "orange"}">${l.incidents[0].bloquant ? "Interrompu" : "Perturbé"}</span></summary>
-    ${l.incidents.map((i) => `<p><b>${h(sansHtml(i.titre))}</b><br><span class="gris">${h(sansHtml(i.message))}</span></p>`).join("")}</details>`
+/** Une ligne touchée ; le premier titre est déjà dans l'en-tête, qui se déplie en entier. */
+const ligneTrafic = (l) => {
+  const { titre, bloquant, prevu } = l.incidents[0]
+  return `
+  <details data-id="${h(l.id)}"><summary>${pastille("trafic", bloquant ? "trafic" : "travaux")}<div><b>${h(l.nom)}${prevu && !bloquant ? "" : ` <span class="badge ${bloquant ? "rouge" : "orange"}">${bloquant ? "Interrompu" : "Perturbé"}</span>`}</b><span class="gris">${h(titre)}</span></div></summary>
+    ${l.incidents.map((i, n) => `<p>${n ? `<b>${h(i.titre)}</b><br>` : ""}<span class="gris">${h(i.message)}</span></p>`).join("")}</details>`
+}
+
+const nomStations = () => `stations-${reglages.carburant}`
 
 function pageCarburant() {
   const stations = etat.position ? classerStations(etat.stations || [], reglages.coutParKm) : etat.stations || []
   return `
-    <header><h1>Carburant</h1></header>
+    <header><h1>Carburant</h1></header>${fraicheur(nomStations(), 60)}
     <div class="choix">${Object.entries(CARBURANTS).map(([cle, nom]) => `<button data-carburant="${cle}" aria-pressed="${reglages.carburant === cle}">${nom}</button>`).join("")}</div>
     ${boutonPosition("Trouver autour de moi")}
     ${stations.length ? `<h2>${etat.position ? "Les plus avantageuses près de vous" : "Les moins chères, Paris centre"}</h2><div class="liste">${stations.slice(0, 8).map((s, i) => `
       <a class="ligne" href="${itineraire(s)}">
-        <div><b>${h(sansCapitales(s.adresse))}</b><span class="gris">${euros(s.km, 1)} km · ${h(s.ville)}</span></div>
-        <div class="droite"><b class="${i < 3 ? "vert" : ""}">${euros(s.prix, 3)} €</b><span class="gris">${memeJour(s.maj, new Date()) ? "aujourd'hui" : `le ${s.maj.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`}</span></div>
-      </a>`).join("")}</div>` : etat.erreurCarburant || etat.stations ? `<p class="carte gris">${h(etat.erreurCarburant || "Aucune station trouvée à moins de 10 km.")}</p>` : ATTENTE}
+        <div><b>${h(sansCapitales(s.adresse))}</b><span class="gris">${euros(s.km, 1)} km · ${h(s.ville.replace(/^(?!75)\d{5} /, ""))}</span></div>
+        <div class="droite prix"><b class="${i < 3 ? "vert" : ""}">${euros(s.prix, 3)} €</b><span class="gris">${memeJour(s.maj, new Date()) ? "aujourd'hui" : `le ${s.maj.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`}</span></div>
+      </a>`).join("")}</div>` : etat.erreurCarburant ? message(etat.erreurCarburant, "probleme", "travaux") : etat.stations ? message("Aucune station trouvée à moins de 10 km.", "carburant", "neutre") : ATTENTE}
     <p class="gris">Prix officiels déclarés par les stations. Rayon de 10 km à vol d'oiseau.${etat.position ? " Classement estimé pour un plein de 40 L, trajet aller-retour compris." : ""}</p>`
 }
 
@@ -236,8 +295,8 @@ function pageCalcul() {
     <header><h1>Calcul</h1></header>
     <div id="resultat" aria-live="polite">${resultat()}</div>
     <form class="carte" id="course">
-      ${champ("prix", "Prix affiché (€)", "28,49")}${champ("approcheMin", "Approche (min)", "9")}${champ("approcheKm", "Approche (km)", "2,1")}
-      ${champ("km", "Course (km)", "28,5")}${champ("arrets", "Arrêts", "0")}${lieu("depart", "Départ")}${lieu("arrivee", "Arrivée")}
+      ${champ("prix", "Prix affiché (€)", "ex. 28,49")}${champ("approcheMin", "Approche (min)", "ex. 9")}${champ("approcheKm", "Approche (km)", "ex. 2,1")}
+      ${champ("km", "Course (km)", "ex. 28,5")}${champ("arrets", "Arrêts", "0")}${lieu("depart", "Départ")}${lieu("arrivee", "Arrivée")}
     </form>
     <p class="gris">Prix « net de frais », comme sur la carte Uber. Même calcul que le double tap ; les minutes sont le trajet client estimé, à l'heure actuelle.</p>`
 }
@@ -247,19 +306,18 @@ function resultat() {
   const c = etat.course
   const n = (cle) => parseFloat(String(c[cle]).replace(",", "."))
   if (![n("prix"), n("approcheMin"), n("approcheKm"), n("km")].every((x) => x >= 0) || !n("prix") || !n("km")) {
-    return `<div class="resultat neutre"><div><b>–</b>€/km</div><div><b>–</b>min</div><div><b>–</b>€/h</div></div>
-    <p class="carte gris">Remplissez le prix, l'approche et la course.</p>`
+    return `<div class="resultat neutre"><div><b>–</b>€/km</div><div><b>–</b>min</div><div><b>–</b>€/h</div><p>Remplissez le prix, l'approche et la course.</p></div>`
   }
   const texte = [`${n("prix").toFixed(2)} €`, "Montant net de frais", `${Math.round(n("approcheMin"))} min (${n("approcheKm").toFixed(1)} km)`,
     c.depart && `${c.depart}000`, n("arrets") > 0 && `${Math.round(n("arrets"))} arrêts`, `Course de ${n("km").toFixed(1)} km`, c.arrivee && `${c.arrivee}000`]
     .filter(Boolean).join("\n")
   const r = analyser(texte, { reglages })
-  if (!r.memo) return `<p class="carte gris">Ces chiffres semblent impossibles. Vérifiez la saisie.</p>`
+  if (!r.memo) return `<div class="resultat neutre"><p>Ces chiffres semblent impossibles. Vérifiez la saisie.</p></div>`
   const [parKm, minutes, parHeure] = r.message.split("\n")[1].split(" | ").map((x) => x.replace("≈ ", "").split(" "))
   const [couleur, verdict] = { "🟩": ["vert", "Rentable"], "🟧": ["orange", "Moyen"], "🟥": ["rouge", "Peu rentable"] }[r.pastille]
   const bloc = ([valeur, unite]) => `<div><b>${h(valeur)}</b>${h(unite)}</div>`
-  return `<div class="resultat ${couleur}">${bloc(parKm)}${bloc(minutes)}${bloc(parHeure)}</div>
-    <p class="carte verdict"><b>${verdict}${r.message.includes("⭐️") ? " ⭐️ objectif atteint" : ""}</b><span class="gris">${euros(r.memo.net)} € nets, voiture déduite (${euros(reglages.coutParKm)} €/km)</span></p>`
+  return `<div class="resultat ${couleur}"><strong>${verdict}${r.message.includes("⭐️") ? " ⭐️ objectif atteint" : ""}</strong>${bloc(parKm)}${bloc(minutes)}${bloc(parHeure)}
+    <p>${euros(r.memo.net)} € nets, voiture déduite (${euros(reglages.coutParKm)}\u00a0€/km)</p></div>`
 }
 
 function pageReglages() {
@@ -270,70 +328,149 @@ function pageReglages() {
       ${champ("coutParKm", "Coût par km (€)")}${champ("cotisations", "Cotisations (%)")}${champ("attenteMinutes", "Attente entre 2 offres (min)")}
       ${champ("margeMinutes", "Montée et descente (min)")}${champ("objectifHeure", "Objectif ⭐️ (€/h)")}${champ("objectifMinute", "Objectif ⭐️ (€/min)")}
     </form>
-    <p class="gris">Ces réglages servent au calcul de cette appli. Ceux du double tap se changent dans Scriptable.</p>
+    <p class="gris">Le double tap reprend ces réglages quand vous recopiez le script dans Scriptable, à la place de l'ancien.</p>
+    <button class="bouton doux" id="copier">Copier le script du double tap</button>
     ${reglages.clePrim ? `<button class="bouton danger" id="oublier">Effacer mon jeton Trafic</button>` : ""}`
 }
 
 const PAGES = { accueil: pageAccueil, agenda: pageAgenda, trafic: pageTrafic, carburant: pageCarburant, calcul: pageCalcul, reglages: pageReglages }
 
-function afficher() {
-  const ouverts = [...document.querySelectorAll("details[open]")].map((d) => d.dataset.id)
-  $("page").innerHTML = PAGES[etat.onglet]()
-  document.querySelectorAll("details").forEach((d) => { d.open = ouverts.includes(d.dataset.id) })
-  document.querySelectorAll(".choix [aria-pressed=true]").forEach((c) => { // le choix actif reste visible
-    c.parentNode.scrollLeft = c.offsetLeft - (c.parentNode.clientWidth - c.offsetWidth) / 2
+/** Remplace seulement les morceaux qui ont changé : pas de saut, pas de toucher perdu. Rend les morceaux neufs. */
+function poser(parent, html) {
+  if (parent.pose === html) return []
+  parent.pose = html
+  const modele = document.createElement("template")
+  modele.innerHTML = html
+  const ouverts = [...parent.querySelectorAll("details[open]")].map((d) => d.dataset.id)
+  modele.content.querySelectorAll("details").forEach((d) => { d.open = ouverts.includes(d.dataset.id) })
+  const anciens = [...parent.children]
+  const neufs = [...modele.content.children]
+  anciens.slice(neufs.length).forEach((a) => a.remove())
+  return neufs.filter((n, i) => {
+    if (anciens[i]?.isEqualNode(n)) return false
+    if (anciens[i]) anciens[i].replaceWith(n)
+    else parent.append(n)
+    return true
   })
-  const incidents = incidentsReels().length
-  $("onglets").innerHTML = ONGLETS.map(([cle, nom]) => `<button data-page="${cle}" ${etat.onglet === cle ? 'aria-current="page"' : ""}>${icone(cle)}${nom}${cle === "trafic" && incidents ? `<em>${incidents}</em>` : ""}</button>`).join("")
 }
-/** Des données viennent d'arriver : on ne touche pas à un formulaire en cours de saisie. */
+
+document.documentElement.style.overflowAnchor = "none" // on garde la place nous-mêmes : Safari ne le fait pas
+
+function afficher() {
+  const page = $("page")
+  const haut = (i) => page.children[i]?.getBoundingClientRect().top
+  // Repère : le premier bloc dont le haut est à l'écran ; il doit rester où il est.
+  const repere = scrollY > 0 ? [...page.children].findIndex((c, i) => !c.hidden && haut(i) >= 0 && haut(i) < innerHeight) : -1
+  const avant = haut(repere)
+  page.className = page.dataset.nom === etat.onglet ? "" : "entre" // fondu au changement de page seulement
+  page.dataset.nom = etat.onglet
+  for (const morceau of poser(page, PAGES[etat.onglet]())) {
+    const c = morceau.matches(".choix") ? morceau.querySelector("[aria-pressed=true]") : null // le choix actif reste visible
+    if (c) morceau.scrollLeft = c.offsetLeft - (morceau.clientWidth - c.offsetWidth) / 2
+  }
+  if (repere >= 0 && haut(repere) !== undefined) scrollBy(0, haut(repere) - avant)
+  const incidents = age("lignes") > 15 ? 0 : incidentsReels().length // un vieux nombre tromperait
+  poser($("onglets"), ONGLETS.map(([cle, nom]) => `<button data-page="${cle}" ${etat.onglet === cle ? 'aria-current="page"' : ""}>${icone(cle)}${nom}${cle === "trafic" && incidents ? `<em>${incidents}</em>` : ""}</button>`).join(""))
+}
+
+/** Des données viennent d'arriver : on ne touche ni à un formulaire en cours de saisie, ni à l'écran sous le doigt. */
+let doigt = false
+let enAttente = false
 const rafraichir = (...pages) => {
-  if (pages.includes(etat.onglet) && !["INPUT", "SELECT"].includes(document.activeElement?.tagName)) afficher()
+  if (!pages.includes(etat.onglet) || ["INPUT", "SELECT"].includes(document.activeElement?.tagName)) return
+  if (doigt) enAttente = true
+  else afficher()
+}
+let relache
+document.addEventListener("touchstart", () => { // sert aussi à iOS pour appliquer :active
+  clearTimeout(relache)
+  doigt = true
+}, { passive: true })
+for (const fin of ["touchend", "touchcancel"]) {
+  document.addEventListener(fin, () => {
+    clearTimeout(relache)
+    relache = setTimeout(() => { // le clic arrive juste après le lever du doigt
+      doigt = false
+      if (enAttente) rafraichir(etat.onglet)
+      enAttente = false
+    }, 300)
+  }, { passive: true })
 }
 
 // ---------- Chargements ----------
 
-async function json(url, options) {
-  const reponse = await fetch(url, { ...options, signal: AbortSignal.timeout?.(20000) })
-  if (!reponse.ok) throw Object.assign(new Error(`HTTP ${reponse.status}`), { statut: reponse.status })
-  return reponse.json()
+/** Une coupure de réseau est retentée une fois ; un refus (4xx) ne l'est pas. */
+async function json(url, options, delai = 8000) {
+  for (let essai = 1; ; essai++) {
+    try {
+      const reponse = await fetch(url, { ...options, signal: AbortSignal.timeout?.(delai * essai) })
+      if (!reponse.ok) throw Object.assign(new Error(`HTTP ${reponse.status}`), { statut: reponse.status })
+      return await reponse.json()
+    } catch (e) {
+      if (essai > 1 || e.statut < 500 || !navigator.onLine) throw e
+      await new Promise((suite) => setTimeout(suite, 1000))
+    }
+  }
 }
 
-async function chargerEvenements() {
+/** Pas deux fois la même demande en même temps. */
+const enCours = new Set()
+async function uneFois(nom, charger) {
+  if (enCours.has(nom)) return
+  enCours.add(nom)
+  await charger().finally(() => enCours.delete(nom))
+}
+
+const reunir = () => {
+  etat.evenements = etat.agenda && [...etat.agenda, ...(etat.football || [])].sort((x, y) => x.debut - y.debut || y.capacite - x.capacite)
+}
+
+async function lireAgenda(maintenant) {
+  const page = (n) => json(urlEvenements(maintenant, JOURS, n * 100))
+  const premiere = await page(0)
+  const pages = Math.min(4, Math.ceil(premiere.total_count / 100))
+  const suite = await Promise.all(Array.from({ length: pages - 1 }, (_, i) => page(i + 1)))
+  return lireEvenements([premiere, ...suite].flatMap((p) => p.results), maintenant, JOURS)
+}
+
+/** L'agenda et le football arrivent chacun de leur côté ; en cas d'échec, les données précédentes restent. */
+function chargerEvenements() {
   const maintenant = new Date()
-  const agenda = (async () => {
-    const lignes = []
-    for (let page = 0; page < 4; page++) {
-      const { results, total_count: total } = await json(urlEvenements(maintenant, JOURS, page * 100))
-      lignes.push(...results)
-      if (lignes.length >= total || !results.length) break
-    }
-    return lireEvenements(lignes, maintenant, JOURS)
-  })()
-  const football = json(urlFootball(maintenant)).then((d) => lireFootball(d, maintenant, JOURS))
-  agenda.then((e) => { // n'attend pas le football, parfois plus lent
-    etat.evenements ??= e
+  const recevoir = (nom, demande) => uneFois(nom, async () => {
+    try {
+      etat[nom] = await demande()
+      conserver(nom, etat[nom])
+      reunir()
+    } catch (e) { /* l'âge des données, ou leur absence, est affiché */ }
+    if (nom === "agenda") etat.erreurEvenements = !etat.agenda
+    else etat.footballAbsent = !etat.football
     rafraichir("accueil", "agenda")
-  }, () => {})
-  const [a, f] = await Promise.allSettled([agenda, football])
-  etat.footballAbsent = f.status === "rejected"
-  etat.erreurEvenements = a.status === "rejected"
-  if (a.status === "fulfilled") {
-    etat.evenements = [...a.value, ...(f.value || [])].sort((x, y) => x.debut - y.debut || y.capacite - x.capacite)
-  }
-  rafraichir("accueil", "agenda")
+  })
+  if (age("agenda") >= 30) recevoir("agenda", () => lireAgenda(maintenant))
+  if (age("football") >= 180) recevoir("football", async () => lireFootball(await json(urlFootball(maintenant)), maintenant, JOURS))
 }
 
 async function chargerTrafic() {
-  if (!reglages.clePrim) return
+  const cle = reglages.clePrim
+  if (cle) await uneFois(`trafic ${cle}`, () => lireTrafic(cle))
+}
+async function lireTrafic(cle) {
   try {
-    etat.lignes = lirePerturbations(await json(URL_PERTURBATIONS, { headers: { apikey: reglages.clePrim } }), new Date())
+    const lignes = lirePerturbations(await json(URL_PERTURBATIONS, { headers: { apikey: cle } }, 20000), new Date()) // plusieurs Mo
+    if (cle !== reglages.clePrim) return // jeton effacé ou changé entre-temps
+    for (const i of lignes.flatMap((l) => l.incidents)) {
+      i.titre = sansHtml(i.titre)
+      i.message = sansHtml(i.message)
+    }
+    etat.lignes = lignes
     etat.erreurTrafic = ""
+    conserver("lignes", lignes)
     annoncerNouveautes()
   } catch (e) {
-    if (e.statut === 401 || e.statut === 403) {
+    if (cle !== reglages.clePrim) return
+    if (e.statut === 401) { // 403 : blocage passager possible, on garde le jeton
       reglages.clePrim = ""
-      garder("reglages", reglages)
+      garderReglages()
       etat.lignes = null
       etat.erreurTrafic = "Jeton refusé. Vérifiez-le, puis collez-le de nouveau."
     } else {
@@ -357,48 +494,60 @@ function annoncerNouveautes() {
 async function chargerCarburant() {
   const demande = reglages.carburant
   const position = etat.position || PARIS
+  if (!etat.stations && !etat.position) {
+    etat.stations = retrouver(nomStations(), 48)
+    rafraichir("carburant")
+  }
   try {
     const { results } = await json(urlCarburant(demande, position.lat, position.lon))
     if (demande !== reglages.carburant || position !== (etat.position || PARIS)) return // une demande plus récente est partie
     etat.stations = lireStations(results, position, new Date())
     etat.erreurCarburant = ""
+    conserver(nomStations(), etat.stations, !etat.position)
   } catch (e) {
+    if (demande !== reglages.carburant || position !== (etat.position || PARIS)) return
     etat.erreurCarburant = "Prix indisponibles. Vérifiez votre connexion."
   }
   rafraichir("carburant")
 }
 
+let finAnnonce
 function annoncer(texte, duree) {
+  clearTimeout(finAnnonce) // sinon la fin du message précédent masque celui-ci
   $("annonce").textContent = texte
   $("annonce").classList.add("visible")
-  setTimeout(() => $("annonce").classList.remove("visible"), duree)
+  finAnnonce = setTimeout(() => $("annonce").classList.remove("visible"), duree)
 }
 
-function localiser() {
-  const fini = () => {
-    etat.recherchePosition = false
-    rafraichir("accueil", "carburant", "agenda")
-  }
+/** iOS oublie parfois de répondre : après le délai, on rend la main. */
+const auPlus = (ms, message, promesse) => Promise.race([promesse, new Promise((_, ko) => { setTimeout(() => ko(new Error(message)), ms) })])
+
+const INTROUVABLE = "Position introuvable. Réessayez."
+const lirePosition = () => auPlus(30000, INTROUVABLE, new Promise((ok, ko) => {
+  navigator.geolocation.getCurrentPosition(({ coords }) => ok(coords),
+    (e) => ko(new Error(e.code === 1 ? "Position refusée. Autorisez-la pour Safari dans les Réglages." : INTROUVABLE)), { timeout: 10000, maximumAge: 60000 })
+}))
+
+async function localiser() {
   etat.recherchePosition = true
   afficher()
-  navigator.geolocation.getCurrentPosition(
-    ({ coords }) => {
-      etat.position = { lat: +coords.latitude.toFixed(3), lon: +coords.longitude.toFixed(3) } // au quartier près
-      etat.stations = null
-      fini()
-      chargerCarburant()
-    },
-    () => {
-      fini()
-      annoncer("Position refusée ou introuvable. Autorisez-la pour Safari dans les Réglages.", 6000)
-    },
-    { timeout: 10000, maximumAge: 60000 },
-  )
+  try {
+    const coords = await lirePosition()
+    etat.position = { lat: +coords.latitude.toFixed(3), lon: +coords.longitude.toFixed(3) } // au quartier près
+    etat.positionLue = Date.now()
+    etat.stations = null
+    etat.erreurCarburant = ""
+    chargerCarburant()
+  } catch (e) {
+    annoncer(e.message, 6000)
+  }
+  etat.recherchePosition = false
+  rafraichir("accueil", "carburant", "agenda")
 }
 
 // ---------- Alertes ----------
 
-const ERREURS_ALERTES = { 400: "Demande refusée par le serveur.", 403: "Ce serveur est déjà relié à un autre jeton." }
+const REFUSEES = "Notifications refusées. Autorisez-les dans Réglages › Notifications › Score Course."
 
 async function serveur(methode, chemin, corps) {
   const reponse = await fetch(SERVEUR + chemin, {
@@ -406,73 +555,119 @@ async function serveur(methode, chemin, corps) {
     body: corps && JSON.stringify(corps), signal: AbortSignal.timeout?.(30000),
   })
   const recu = await reponse.json().catch(() => ({}))
-  if (!reponse.ok) throw Object.assign(new Error(ERREURS_ALERTES[reponse.status] || `Serveur : ${recu.erreur || reponse.status}.`), { statut: reponse.status })
+  if (!reponse.ok) {
+    const message = reponse.status !== 403 ? `Serveur : ${recu.erreur || reponse.status}.`
+      : chemin === "/abonnement" && methode === "POST" ? "Ce serveur est déjà relié à un autre jeton." : "Les alertes se sont arrêtées. Activez-les de nouveau."
+    throw Object.assign(new Error(message), { statut: reponse.status })
+  }
   return recu
+}
+
+function messageAlertes(e) {
+  if (e.statut === 403) { // le serveur ne nous connaît plus : à réactiver d'un geste
+    reglages.alertes = false
+    garderReglages()
+  }
+  return e.name === "TypeError" || e.name === "TimeoutError" ? "Serveur injoignable. Réessayez."
+    : e.name === "NotAllowedError" ? REFUSEES : e.name === "Error" ? e.message : "Notifications indisponibles pour l'instant. Réessayez."
 }
 
 /** Une action à la fois ; l'erreur éventuelle s'affiche dans la carte. */
 async function agir(action) {
+  if (etat.alertesOccupees) return
   etat.alertesOccupees = true
   etat.erreurAlertes = ""
+  const travail = action()
   afficher()
   try {
-    await action()
+    await travail
   } catch (e) {
-    etat.erreurAlertes = e.name === "TypeError" || e.name === "TimeoutError" ? "Serveur injoignable. Réessayez." : e.message
+    etat.erreurAlertes = messageAlertes(e)
   }
   etat.alertesOccupees = false
   rafraichir("trafic")
 }
 
 async function abonner() {
-  const enregistrement = await navigator.serviceWorker.register("sw.js")
-  await navigator.serviceWorker.ready
+  const { pushManager } = await navigator.serviceWorker.register("sw.js")
+  await auPlus(15000, "Installation impossible. Fermez l'appli, puis rouvrez-la.", navigator.serviceWorker.ready)
   const { cle } = await serveur("GET", "/cle")
   const octets = Uint8Array.from(atob(cle.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0))
-  const abonnement = await enregistrement.pushManager.getSubscription() ||
-    await enregistrement.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octets })
-  etat.alertes = await serveur("POST", "/abonnement", { abonnement: abonnement.toJSON(), rayonKm: reglages.rayonKm })
+  const inscrire = async (abonnement) => serveur("POST", "/abonnement", {
+    abonnement: (abonnement || await auPlus(30000, "Notifications indisponibles. Réessayez.",
+      pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octets }))).toJSON(),
+    rayonKm: reglages.rayonKm,
+  })
+  let actuel = await pushManager.getSubscription()
+  const cleActuelle = actuel?.options?.applicationServerKey
+  if (cleActuelle && String(new Uint8Array(cleActuelle)) !== String(octets)) { // fait pour un ancien serveur
+    await actuel.unsubscribe()
+    actuel = null
+  }
+  try {
+    etat.alertes = await inscrire(actuel)
+  } catch (e) {
+    if (!actuel || !/notification refusée \(4/.test(e.message)) throw e
+    await actuel.unsubscribe() // abonnement mort : le téléphone redonnerait toujours le même
+    etat.alertes = await inscrire()
+  }
   reglages.alertes = true
-  garder("reglages", reglages)
+  garderReglages()
 }
 
 function activer() {
   const permission = Notification.requestPermission() // tout de suite : iOS l'exige pendant le toucher
   agir(async () => {
-    if (await permission !== "granted") throw new Error("Notifications refusées. Autorisez-les dans Réglages › Notifications › Score Course.")
+    if (await permission !== "granted") throw new Error(REFUSEES)
     await abonner()
     await envoyerPosition().catch(() => { etat.erreurAlertes = "Alertes activées. Il manque votre position : touchez « Envoyer ma position »." })
   })
 }
 
 async function envoyerPosition() {
-  const { coords } = await new Promise((ok, ko) => navigator.geolocation.getCurrentPosition(ok,
-    () => ko(new Error("Position refusée ou introuvable.")), { timeout: 10000, maximumAge: 60000 }))
+  const coords = await lirePosition()
   await serveur("POST", "/position", { lat: +coords.latitude.toFixed(2), lon: +coords.longitude.toFixed(2) })
   etat.alertes = await serveur("GET", "/etat")
 }
 
+async function changerRayon(km) {
+  const avant = reglages.rayonKm
+  reglages.rayonKm = km
+  try {
+    await abonner()
+  } catch (e) {
+    reglages.rayonKm = avant // le serveur est resté sur l'ancien
+    throw e
+  }
+}
+
 async function arreter() {
   const enregistrement = await navigator.serviceWorker.getRegistration()
-  await serveur("DELETE", "/abonnement")
-  await (await enregistrement?.pushManager.getSubscription())?.unsubscribe()
+  await serveur("DELETE", "/abonnement").catch((e) => { if (e.statut !== 403) throw e }) // 403 : déjà arrêtées
+  await enregistrement?.pushManager.getSubscription().then((a) => a?.unsubscribe()).catch(() => {})
   reglages.alertes = false
   etat.alertes = null
-  garder("reglages", reglages)
+  garderReglages()
 }
 
 async function suivreAlertes() {
   if (!SERVEUR || !reglages.alertes || !reglages.clePrim || etat.alertesOccupees) return
   try {
-    etat.alertes = await serveur("GET", "/etat")
+    const recu = await serveur("GET", "/etat")
+    if (etat.alertesOccupees) return
+    etat.alertes = recu
+    etat.erreurAlertes = Notification.permission === "granted" ? "" : REFUSEES
   } catch (e) {
-    if (e.statut !== 403) return
-    reglages.alertes = false // abonnement périmé : à réactiver d'un geste
-    garder("reglages", reglages)
-    etat.erreurAlertes = "Les alertes se sont arrêtées. Activez-les de nouveau."
+    if (etat.alertesOccupees) return
+    const message = messageAlertes(e)
+    if (e.statut === 403 || !etat.alertes) etat.erreurAlertes = message // sinon, l'état connu reste affiché
   }
   rafraichir("trafic")
 }
+
+/** Le script du double tap, avec les réglages de l'appli : les deux donnent alors le même résultat. */
+const avecReglages = (script) => ["coutParKm", "cotisations", "attenteMinutes", "margeMinutes", "objectifHeure", "objectifMinute"]
+  .reduce((t, cle) => t.replace(new RegExp(`^(  ${cle}: )[\\d.]+`, "m"), `$1${reglages[cle]}`), script)
 
 // ---------- Gestes ----------
 
@@ -481,23 +676,40 @@ const ouvrir = (page) => {
   etat.onglet = page
   afficher()
   scrollTo(0, 0)
+  if (page === "carburant" && (!etat.stations || age(nomStations()) >= 30)) chargerCarburant()
 }
-navigator.serviceWorker?.addEventListener("message", (e) => ouvrir(e.data?.page))
+navigator.serviceWorker?.addEventListener("message", (e) => (e.data?.maj ? versionPrete() : ouvrir(e.data?.page)))
 
-document.addEventListener("touchstart", () => {}, { passive: true }) // sans cela, iOS n'applique pas :active
+// ---------- Nouvelle version (voir sw.js) ----------
+
+let touchee = false // l'utilisateur s'est déjà servi de la page
+let prete = false
+document.addEventListener("pointerdown", () => { touchee = true }, { passive: true })
+function versionPrete() {
+  prete = true
+  if (!touchee) changerVersion()
+}
+/** Recharge depuis le téléphone, sans couper une saisie ou une activation. Une fois par minute au plus. */
+function changerVersion() {
+  if (!prete || etat.alertesOccupees || etat.recherchePosition || document.querySelector("#page input")) return
+  try {
+    if (Date.now() - (sessionStorage.getItem("maj") || 0) < 60000) return
+    sessionStorage.setItem("maj", Date.now())
+  } catch (e) {
+    return // sans mémoire, pas de garde-fou : la version servira à la prochaine ouverture
+  }
+  location.replace(`/?page=${etat.onglet}`)
+}
 
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button")
   if (!b) return
   if (b.dataset.page) {
-    etat.onglet = b.dataset.page
-    if (etat.onglet === "agenda") {
+    if (b.dataset.page === "agenda") {
       etat.filtre = b.dataset.filtre || "tout"
       etat.jour = ""
     }
-    afficher()
-    scrollTo(0, 0)
-    if (etat.onglet === "carburant" && !etat.stations) chargerCarburant()
+    ouvrir(b.dataset.page)
   } else if (b.dataset.jour) {
     etat.jour = b.dataset.jour
     afficher()
@@ -506,7 +718,7 @@ document.addEventListener("click", (e) => {
     afficher()
   } else if (b.dataset.carburant) {
     reglages.carburant = b.dataset.carburant
-    garder("reglages", reglages)
+    garderReglages()
     etat.stations = null
     etat.erreurCarburant = ""
     afficher()
@@ -518,11 +730,9 @@ document.addEventListener("click", (e) => {
   } else if (b.id === "situer") {
     agir(envoyerPosition)
   } else if (b.dataset.rayon) {
-    reglages.rayonKm = +b.dataset.rayon
-    garder("reglages", reglages)
-    agir(abonner)
+    agir(() => changerRayon(+b.dataset.rayon))
   } else if (b.id === "copier") {
-    const script = fetch("ScoreCourse.js").then((r) => r.text()).then((t) => new Blob([t], { type: "text/plain" }))
+    const script = fetch("ScoreCourse.js").then((r) => (r.ok ? r.text() : Promise.reject(new Error("absent")))).then((t) => new Blob([avecReglages(t)], { type: "text/plain" }))
     navigator.clipboard.write([new ClipboardItem({ "text/plain": script })]) // iOS exige la copie pendant le toucher
       .then(() => { b.textContent = "Copié ✓ Collez-le dans Scriptable" }, () => { b.textContent = "Copie impossible. Réessayez." })
   } else if (b.id === "arreter") {
@@ -531,11 +741,12 @@ document.addEventListener("click", (e) => {
     const oublier = () => {
       reglages.clePrim = ""
       reglages.alertes = false
-      garder("reglages", reglages)
+      garderReglages()
       etat.lignes = null
       afficher()
     }
-    if (reglages.alertes) arreter().catch(() => {}).then(oublier) // le serveur efface aussi sa copie du jeton
+    // Le serveur efface aussi sa copie du jeton : sans lui, on n'efface rien plutôt que de le laisser croire.
+    if (reglages.alertes) arreter().then(oublier, () => annoncer("Serveur injoignable : rien n'est effacé. Réessayez.", 6000))
     else oublier()
   }
 })
@@ -551,7 +762,7 @@ document.addEventListener("submit", (e) => {
     return afficher()
   }
   reglages.clePrim = cle
-  garder("reglages", reglages)
+  garderReglages()
   etat.erreurTrafic = ""
   afficher()
   chargerTrafic()
@@ -566,30 +777,42 @@ document.addEventListener("input", (e) => {
     const n = parseFloat(e.target.value.replace(",", "."))
     if (n >= 0 && n <= 200) {
       reglages[e.target.name] = n
-      garder("reglages", reglages)
+      garderReglages()
     }
   }
 })
 
-let dernierAgenda = Date.now()
 function actualiser() {
   if (document.hidden) return
-  chargerTrafic()
+  rafraichir("accueil", "agenda", "trafic") // heures et âges
+  if (age("lignes") >= 1) chargerTrafic()
   suivreAlertes()
   if (etat.erreurCarburant) chargerCarburant()
-  if (Date.now() - dernierAgenda > 30 * 60000 || etat.erreurEvenements) {
-    dernierAgenda = Date.now()
-    chargerEvenements()
-  } else {
-    rafraichir("accueil", "agenda")
-  }
+  chargerEvenements()
 }
-document.addEventListener("visibilitychange", actualiser)
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return
+  changerVersion()
+  navigator.serviceWorker?.controller?.postMessage("verifier")
+  actualiser()
+})
+addEventListener("online", actualiser)
 setInterval(actualiser, 120000)
 
 const demandee = new URLSearchParams(location.search).get("page")
 if (PAGES[demandee]) etat.onglet = demandee
-afficher()
-chargerEvenements()
-chargerTrafic()
-suivreAlertes()
+try { // d'abord les dernières données gardées, avec leur âge ; elles sont rafraîchies juste après
+  etat.agenda = retrouver("agenda", 48)
+  etat.football = retrouver("football", 48)
+  if (reglages.clePrim) etat.lignes = retrouver("lignes", 2)
+  reunir()
+  afficher()
+} catch (e) { // données abîmées : on repart de zéro plutôt que de rester sur un écran vide
+  oublierDonnees()
+  for (const nom in recues) delete recues[nom]
+  Object.assign(etat, { agenda: null, football: null, evenements: null, lignes: null })
+  afficher()
+}
+if (etat.onglet === "carburant") chargerCarburant()
+actualiser()
+navigator.serviceWorker?.register("sw.js").catch(() => {}) // ouverture sans réseau ; les notifications s'activent à part
