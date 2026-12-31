@@ -1,90 +1,76 @@
 {
- "maj": "2026-12-30T14:35:55+00:00",
- "ouverture": "Wall Street",
+ "maj": "2026-12-31T00:10:21+00:00",
+ "ouverture": "Tokyo",
  "items": [
   {
-   "t": "L'argent glisse vers 40 dollars et l'or touche un plus bas de cinq semaines avant les minutes de la Fed",
-   "s": "The Company Chronicle",
-   "d": "2026-12-30",
-   "u": "https://thecompanychronicle.com/story/gold-five-week-low-silver-40-55-fed-minutes-december-30-2026",
-   "a": "Argent, Or"
-  },
-  {
-   "t": "Le Bitcoin se maintient près de 49 000 dollars alors que les entrées dans les ETF atteignent 437 millions de dollars",
-   "s": "Invezz",
-   "d": "2026-12-30",
-   "u": "https://invezz.com/news/2026/12/30/bitcoin-holds-near-49k-as-etf-inflows-reach-437-million/",
-   "a": "Bitcoin"
-  },
-  {
-   "t": "Les contrats à terme de Wall Street manquent d'élan, les craintes sur l'IA persistent ; les minutes de la Fed au programme",
-   "s": "WABX",
-   "d": "2026-12-30",
-   "u": "https://wabx.net/2026/12/30/wall-st-futures-subdued-as-ai-jitters-persist-fed-minutes-on-tap/",
+   "t": "Wall Street recule, les minutes de la Fed signalant de nouvelles hausses de taux",
+   "s": "Eurasia Business News",
+   "d": "2026-12-31",
+   "u": "https://eurasiabusinessnews.com/2026/12/31/stock-market-today-december-30-2026-wall-street-falls-for-a-third-day-after-hawkish-fed-minutes/",
    "a": "Macro"
   },
   {
-   "t": "Prévision argent : XAG/USD se retourne à la baisse avant les minutes de la Fed",
-   "s": "TMGM",
-   "d": "2026-12-30T11:31:00+00:00",
-   "u": "https://www.tmgm.com/en/analysis/market-news/article/silver-price-forecast-xag-usd-turns-upside-down-ahead-of-fomc-minutes-202612301131",
-   "a": "Argent"
+   "t": "L'or et l'argent creusent leurs pertes : les minutes restrictives de la Fed font chuter Wall Street, le pétrole dévisse",
+   "s": "Kitco",
+   "d": "2026-12-30",
+   "u": "https://www.kitco.com/news/article/2026-12-30/gold-and-silver-extend-losses-hawkish-fed-minutes-sink-wall-street-crude",
+   "a": "Argent, Or"
   },
   {
-   "t": "Les taux de la zone euro restent proches de leurs plus hauts d'un mois, au terme d'une année 2026 marquée par l'inflation",
+   "t": "Marché crypto du 30 décembre : le Bitcoin tient au-dessus de 48 000 dollars alors que la Fed annonce de nouvelles difficultés",
    "s": "Yahoo Finance",
    "d": "2026-12-30",
-   "u": "https://finance.yahoo.com/economy/policy/articles/euro-yields-hover-near-1-104207877.html",
-   "a": "Taux"
+   "u": "https://finance.yahoo.com/markets/crypto/articles/crypto-market-today-dec-30-223702024.html",
+   "a": "Bitcoin"
   },
   {
-   "t": "Le taux américain à 10 ans au-dessus de 5 % avant les minutes de la Fed",
-   "s": "IG",
+   "t": "Les taux des Treasuries reculent alors que les minutes de la Fed signalent un resserrement",
+   "s": "Briefs",
    "d": "2026-12-30",
-   "u": "https://www.ig.com/uk/news/bond-yields-treasury-5-percent-fed-minutes-261230",
+   "u": "https://www.briefs.co/news/treasury-yields-inch-lower-as-fed-minutes-point-to-more-tigh/",
    "a": "Taux"
   },
   {
-   "t": "Le taux des Treasuries à 10 ans dépasse 5,1 % en séance, le dollar reste fort",
-   "s": "Seoul Economic Daily",
+   "t": "L'Europe finit en légère hausse, Wall Street attend la Fed (OAT 10 ans vers 4,74 %, Bund vers 3,30 %)",
+   "s": "Boursorama",
+   "d": "2026-12-30T18:00:00+01:00",
+   "u": "https://boursorama.com/bourse/actualites/l-europe-finit-en-legere-hausse-wall-street-attend-la-fed-6ac5157f5f6fc94777e699380243b87b",
+   "a": "Taux"
+  },
+  {
+   "t": "L'or au plus bas depuis cinq semaines, l'argent s'approche de 40 dollars avant les minutes de la Fed",
+   "s": "Kitco",
    "d": "2026-12-30",
-   "u": "https://en.sedaily.com/world/2026/12/30/us-10-year-treasury-yield-tops-51-percent-intraday-as",
+   "u": "https://www.kitco.com/news/article/2026-12-30/gold-falls-five-week-low-silver-approaches-40-investors-await-fed-minutes",
+   "a": "Argent, Or"
+  },
+  {
+   "t": "L'or pourrait retrouver 4 500 dollars en 2027, tandis que le potentiel de reprise de l'argent se renforce (Saxo)",
+   "s": "Kitco",
+   "d": "2026-12-30",
+   "u": "https://www.kitco.com/news/article/2026-12-30/gold-could-reclaim-4500-2027-even-silvers-recovery-potential-builds-saxo",
+   "a": "Argent, Or"
+  },
+  {
+   "t": "Coinbase attribue à un bug de dépôt Solana le piratage de 87,5 millions de dollars de fonds propres",
+   "s": "CoinDesk",
+   "d": "2026-12-30",
+   "u": "https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds",
+   "a": "Solana"
+  },
+  {
+   "t": "Le yen bondit sur la crainte d'une intervention, le pétrole glisse et le dollar reste ferme avant les minutes de la Fed",
+   "s": "ActionForex",
+   "d": "2026-12-30",
+   "u": "https://www.actionforex.com/action-insight/market-overview/665456-yen-jumps-on-intervention-nerves-oil-slides-and-dollar-holds-firm-ahead-of-fed-minutes/",
+   "a": "Yen, Dollar"
+  },
+  {
+   "t": "Les taux de la zone euro proches de leurs plus hauts d'un mois, au terme d'une année 2026 marquée par l'inflation",
+   "s": "Investing.com",
+   "d": "2026-12-30",
+   "u": "https://www.investing.com/news/forex-news/euro-yields-hover-near-1month-highs-capping-inflationscarred-2026-5107181",
    "a": "Taux"
-  },
-  {
-   "t": "L'or recule vers 3 540 dollars, l'argent efface ses gains alors que le dollar se renforce et que les taux des Treasuries montent",
-   "s": "Kitco",
-   "d": "2026-12-29",
-   "u": "https://www.kitco.com/news/article/2026-12-29/gold-falls-toward-3540-silver-surrenders-gains-us-dollar-strengthens",
-   "a": "Argent, Or"
-  },
-  {
-   "t": "L'or et l'argent se redressent avec le retour des acheteurs à bon compte, malgré un taux à 10 ans au-dessus de 5 %",
-   "s": "Kitco",
-   "d": "2026-12-29",
-   "u": "https://www.kitco.com/news/article/2026-12-29/gold-and-silver-recover-bargain-hunters-return-despite-10-year-yield",
-   "a": "Argent, Or"
-  },
-  {
-   "t": "Les investisseurs reviendront vers l'or et l'argent après un pivot tardif de la Fed ; les platinoïdes se stabiliseront sans rebondir en 2027",
-   "s": "Kitco",
-   "d": "2026-12-29",
-   "u": "https://www.kitco.com/news/article/2026-12-29/investors-will-return-gold-and-silver-after-late-fed-pivot-pgms-will",
-   "a": "Argent, Or"
-  },
-  {
-   "t": "Google annonce qu'un pirate a volé le code de deux modèles d'IA Gemini",
-   "s": "Yahoo Finance",
-   "d": "2026-12-29",
-   "u": "https://finance.yahoo.com/technology/article/google-says-hacker-stole-code-from-2-gemini-ai-models-144350942.html",
-   "a": "Google"
-  },
-  {
-   "t": "Rivian doit livrer 25 193 véhicules ce trimestre ; son record est de 19 248",
-   "s": "EVXL",
-   "d": "2026-12-29",
-   "u": "https://evxl.co/2026/12/29/rivian-25193-q4-deliveries-guidance-r2-majority/",
-   "a": "Rivian"
   }
  ]
 }
