@@ -1,13 +1,48 @@
 {
- "maj": "2026-12-31T00:10:21+00:00",
- "ouverture": "Tokyo",
+ "maj": "2026-12-31T08:07:00+00:00",
+ "ouverture": "Londres",
  "items": [
+  {
+   "t": "41,50 dollars franchis : l'argent (XAG/USD) rebondit",
+   "s": "TMGM (FXStreet)",
+   "d": "2026-12-31",
+   "u": "https://www.tmgm.com/eng/analysis/market-news/article/silver-price-forecast-xag-usd-surges-above-4150-ahead-of-christmas-eve-202612310320",
+   "a": "Argent"
+  },
+  {
+   "t": "L'or se dirige vers sa plus forte baisse annuelle depuis 2013, le platine et le palladium rebondissent",
+   "s": "Shanghai Metals Market",
+   "d": "2026-12-31",
+   "u": "https://news.metal.com/newscontent/5SSQ2VC3XW2U6NWCWYJNAYQWTH7QS77HK3BLFTA-gold-heads-for-biggest-annual-decline-since-2013-as-platinum-and-palladium-rebound",
+   "a": "Or"
+  },
+  {
+   "t": "Le Bitcoin bondit au-dessus de 51 000 dollars, ZEC et DASH volent la vedette",
+   "s": "CoinDesk",
+   "d": "2026-12-31",
+   "u": "https://www.coindesk.com/markets/2026/12/31/bitcoin-jumps-above-usd51-000-and-zec-and-dash-steal-the-show",
+   "a": "Bitcoin, Ethereum"
+  },
+  {
+   "t": "Trump signe la loi interdisant les voitures chinoises sur le marché américain jusqu'en 2042",
+   "s": "CnEVPost",
+   "d": "2026-12-31",
+   "u": "https://cnevpost.com/2026/12/31/trump-signs-bill-banning-chinese-cars-from-us-2042/",
+   "a": "BYD"
+  },
   {
    "t": "Wall Street recule, les minutes de la Fed signalant de nouvelles hausses de taux",
    "s": "Eurasia Business News",
    "d": "2026-12-31",
    "u": "https://eurasiabusinessnews.com/2026/12/31/stock-market-today-december-30-2026-wall-street-falls-for-a-third-day-after-hawkish-fed-minutes/",
    "a": "Macro"
+  },
+  {
+   "t": "New York baisse pour la troisième séance de suite, le Dow perd 493 points ; Nvidia cède 2,5 % sur les craintes de concurrence dans les puces IA",
+   "s": "BigGo Finance",
+   "d": "2026-12-30",
+   "u": "https://finance.biggo.com/news/a415d2e9-53ab-4783-ac66-cad17a21e291",
+   "a": "Nvidia"
   },
   {
    "t": "L'or et l'argent creusent leurs pertes : les minutes restrictives de la Fed font chuter Wall Street, le pétrole dévisse",
@@ -17,20 +52,6 @@
    "a": "Argent, Or"
   },
   {
-   "t": "Marché crypto du 30 décembre : le Bitcoin tient au-dessus de 48 000 dollars alors que la Fed annonce de nouvelles difficultés",
-   "s": "Yahoo Finance",
-   "d": "2026-12-30",
-   "u": "https://finance.yahoo.com/markets/crypto/articles/crypto-market-today-dec-30-223702024.html",
-   "a": "Bitcoin"
-  },
-  {
-   "t": "Les taux des Treasuries reculent alors que les minutes de la Fed signalent un resserrement",
-   "s": "Briefs",
-   "d": "2026-12-30",
-   "u": "https://www.briefs.co/news/treasury-yields-inch-lower-as-fed-minutes-point-to-more-tigh/",
-   "a": "Taux"
-  },
-  {
    "t": "L'Europe finit en légère hausse, Wall Street attend la Fed (OAT 10 ans vers 4,74 %, Bund vers 3,30 %)",
    "s": "Boursorama",
    "d": "2026-12-30T18:00:00+01:00",
@@ -38,11 +59,11 @@
    "a": "Taux"
   },
   {
-   "t": "L'or au plus bas depuis cinq semaines, l'argent s'approche de 40 dollars avant les minutes de la Fed",
-   "s": "Kitco",
+   "t": "Le taux américain à 10 ans au-dessus de 5 % avant les minutes de la Fed",
+   "s": "IG",
    "d": "2026-12-30",
-   "u": "https://www.kitco.com/news/article/2026-12-30/gold-falls-five-week-low-silver-approaches-40-investors-await-fed-minutes",
-   "a": "Argent, Or"
+   "u": "https://www.ig.com/uk/news/bond-yields-treasury-5-percent-fed-minutes-261230",
+   "a": "Taux"
   },
   {
    "t": "L'or pourrait retrouver 4 500 dollars en 2027, tandis que le potentiel de reprise de l'argent se renforce (Saxo)",
@@ -57,13 +78,6 @@
    "d": "2026-12-30",
    "u": "https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds",
    "a": "Solana"
-  },
-  {
-   "t": "Le yen bondit sur la crainte d'une intervention, le pétrole glisse et le dollar reste ferme avant les minutes de la Fed",
-   "s": "ActionForex",
-   "d": "2026-12-30",
-   "u": "https://www.actionforex.com/action-insight/market-overview/665456-yen-jumps-on-intervention-nerves-oil-slides-and-dollar-holds-firm-ahead-of-fed-minutes/",
-   "a": "Yen, Dollar"
   },
   {
    "t": "Les taux de la zone euro proches de leurs plus hauts d'un mois, au terme d'une année 2026 marquée par l'inflation",
