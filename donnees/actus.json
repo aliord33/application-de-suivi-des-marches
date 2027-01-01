@@ -1,86 +1,86 @@
 {
- "maj": "2027-01-01T08:05:06+00:00",
- "ouverture": "Londres",
+ "maj": "2027-01-01T14:35:58+00:00",
+ "ouverture": "Wall Street",
  "items": [
   {
-   "t": "Anthropic dit avoir envoyé par erreur des titres de conversations Claude à Sift",
-   "s": "Sulat AI & Tech News",
+   "t": "BYD vend 483 860 véhicules à énergies nouvelles en décembre, ventes annuelles 2026 stables",
+   "s": "CnEVPost",
    "d": "2027-01-01",
-   "u": "https://news.sulat.com/2027/01/01/anthropic-sift-data-sharing/",
-   "a": "Anthropic"
+   "u": "https://cnevpost.com/2027/01/01/byd-sales-dec-2026/",
+   "a": "BYD"
   },
   {
-   "t": "Les rendements des Treasuries bondissent, le 10 ans à 5,2 % dans les échanges de fin d'année",
-   "s": "Savers",
+   "t": "Pourquoi le cours du Bitcoin baisse-t-il aujourd'hui, 1er janvier ?",
+   "s": "crypto.news",
    "d": "2027-01-01",
-   "u": "https://wearesavers.com/world/us/2027/01/01/treasury-yields-jump-year-end-2026",
-   "a": "Taux"
+   "u": "https://crypto.news/why-bitcoin-price-down-today-january-1/",
+   "a": "Bitcoin"
   },
   {
-   "t": "Les métaux précieux rebondissent pour la dernière séance de 2026, entre droits de douane sur le cuivre et tensions géopolitiques",
+   "t": "Perspectives faibles pour l'argent tant que la Fed reste restrictive, selon Mirae Asset Sharekhan",
+   "s": "Business Standard",
+   "d": "2027-01-01",
+   "u": "https://www.business-standard.com/amp/markets/news/silver-outlook-weak-as-long-as-fed-remains-hawkish-mirae-asset-sharekhan-127010100241_1.html",
+   "a": "Argent"
+  },
+  {
+   "t": "Risque de frappes en Iran, ISM et chiffres de l'emploi attendent le S&P 500 après le jour férié",
+   "s": "Premarket Daily",
+   "d": "2027-01-01",
+   "u": "https://premarketdaily.com/2027/01/01/iran-strike-risk-ism-and-jobs-data-await-the-sp-500-after-the-holiday/",
+   "a": "Macro"
+  },
+  {
+   "t": "Les métaux précieux bondissent pour la dernière séance de 2026, entre droits de douane sur le cuivre et tensions géopolitiques",
    "s": "Kitco",
    "d": "2026-12-31",
    "u": "https://www.kitco.com/news/article/2026-12-31/precious-metals-rally-final-trading-day-2026-copper-tariffs-and",
    "a": "Argent, Or"
   },
   {
-   "t": "Les métaux précieux progressent avec la hausse des inscriptions au chômage américaines, le cuivre s'envole sur de nouveaux droits de douane",
+   "t": "L'or pourrait retrouver des records en 2027 une fois que la Fed aura cédé, selon Eric Strand (AuAg Funds)",
    "s": "Kitco",
    "d": "2026-12-31",
-   "u": "https://www.kitco.com/news/article/2026-12-31/precious-metals-rally-us-jobless-claims-rise-copper-surges-new-import",
-   "a": "Argent, Or"
+   "u": "https://kitco.com/news/article/2026-12-31/gold-could-return-record-highs-2027-once-fed-blinks-auag-funds-eric-strand",
+   "a": "Or"
   },
   {
-   "t": "Plus de 50 % des particuliers voient l'argent au-dessus de 60 dollars l'once en 2027, les experts le placent en tête une fois la hausse repartie",
+   "t": "Les droits de douane américains sur le cuivre ravivent les craintes d'inflation, un nouveau vent contraire pour l'or en 2027",
    "s": "Kitco",
    "d": "2026-12-31",
-   "u": "https://www.kitco.com/news/article/2026-12-31/over-50-retail-investors-see-silver-prices-above-60oz-2027-experts-predict",
-   "a": "Argent"
+   "u": "https://kitco.com/news/article/2026-12-31/us-copper-tariffs-ignite-fresh-inflation-fears-creating-another-headwind",
+   "a": "Or"
   },
   {
-   "t": "Les États-Unis imposent 15 % de droits de douane sur le cuivre raffiné à partir du 1er janvier",
-   "s": "investingLive",
+   "t": "Le taux américain à 10 ans bondit à 5,2 % pour finir 2026, le pétrole s'envolant après un article sur l'Iran",
+   "s": "CNBC",
    "d": "2026-12-31",
-   "u": "https://investinglive.com/news/investinglive-asia-pacific-market-us-to-put-15-tariff-on-refined-copper-from-january-1/",
-   "a": "Macro"
+   "u": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
+   "a": "Taux"
   },
   {
-   "t": "Le taux américain à 10 ans s'apprête à finir 2026 au-dessus de 5 %, une première depuis 2001",
-   "s": "Quartz",
+   "t": "Le taux de référence américain s'apprête à finir l'année à un sommet de 25 ans",
+   "s": "Bloomberg",
    "d": "2026-12-31",
-   "u": "https://qz.com/treasury-10-year-yield-end-2026-above-5-123126",
+   "u": "https://www.bloomberg.com/news/articles/2026-12-31/the-us-benchmark-yield-is-set-to-end-the-year-at-25-year-peak",
    "a": "Taux"
   },
   {
    "t": "Nvidia termine 2026 en baisse, sur fond d'enquête liée aux puces d'IA",
    "s": "The Motley Fool",
    "d": "2026-12-31",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-nvidia-ends-2026-down-amid-ai-chip-probe-fallout/",
+   "u": "https://fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-nvidia-ends-2026-down-amid-ai-chip-probe-fallout",
    "a": "Nvidia"
   },
   {
-   "t": "Le rebond du Bitcoin s'essouffle, les cours repassent sous 50 000 dollars",
-   "s": "Nasdaq.com",
+   "t": "L'action Anthropic passe sous l'objectif moyen de Wall Street : que se passe-t-il ?",
+   "s": "Benzinga",
    "d": "2026-12-31",
-   "u": "https://nasdaq.com/articles/crypto-market-today-dec-31-bitcoins-rally-fizzles-prices-slip-below-50000-can-crypto",
-   "a": "Bitcoin"
+   "u": "https://www.benzinga.com/trading-ideas/movers/26/12/64535215/anthropic-stock-falls-below-wall-streets-average-target-whats-going-on",
+   "a": "Anthropic"
   },
   {
-   "t": "Les ETF Bitcoin en route vers leur première année de sorties nettes, à 7,3 milliards de dollars",
-   "s": "CoinMarketCap",
-   "d": "2026-12-31",
-   "u": "https://coinmarketcap.com/academy/article/bitcoin-etfs-first-year-net-outflows-2026",
-   "a": "Bitcoin"
-  },
-  {
-   "t": "Freiné par la chute du luxe et l'incertitude politique, le CAC 40 a gagné 2,80 % en 2026",
-   "s": "BFM Bourse",
-   "d": "2026-12-31",
-   "u": "https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-freine-par-la-chute-du-luxe-et-l-incertitude-politique-le-cac-40-a-gagne-280-en-2026-une-performance-qui-fait-pale-figure-face-a-wall-street-et-aux-autres-places-europeennes-1176431.html",
-   "a": "Macro"
-  },
-  {
-   "t": "Écart de taux OAT / Bund : 145,1 points de base au 30 décembre 2026",
+   "t": "Écart OAT-Bund : 145,1 points de base au 30 décembre 2026",
    "s": "Idéal Investisseur",
    "d": "2026-12-30",
    "u": "https://www.ideal-investisseur.fr/en/markets/oat-bund-spread.html",
