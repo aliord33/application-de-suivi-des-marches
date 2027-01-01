@@ -1,89 +1,89 @@
 {
- "maj": "2026-12-31T14:39:00+00:00",
- "ouverture": "Wall Street",
+ "maj": "2027-01-01T08:05:06+00:00",
+ "ouverture": "Londres",
  "items": [
   {
-   "t": "États-Unis : les inscriptions hebdomadaires au chômage ont légèrement augmenté la semaine dernière",
-   "s": "Yahoo Finance",
-   "d": "2026-12-31",
-   "u": "https://finance.yahoo.com/economy/articles/us-weekly-jobless-claims-edged-140924925.html",
-   "a": "Macro"
-  },
-  {
-   "t": "Cours de l'argent : l'argent gagne 3,70 % le 31 décembre 2026",
-   "s": "Yahoo Finance",
-   "d": "2026-12-31",
-   "u": "https://finance.yahoo.com/markets/commodities/articles/silver-price-today-silver-rises-110918613.html",
-   "a": "Argent"
-  },
-  {
-   "t": "Les prix du cuivre s'envolent, Trump imposant 15 % de droits de douane sur le métal raffiné",
-   "s": "CNBC",
-   "d": "2026-12-31",
-   "u": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
-   "a": "Macro"
-  },
-  {
-   "t": "Le taux américain à 10 ans bondit au-dessus de 5,1 %, le pétrole grimpant après des informations sur l'Iran",
-   "s": "CNBC",
-   "d": "2026-12-31",
-   "u": "https://cnbc.com/2026/12/31/treasury-yields-iran-war.html",
-   "a": "Taux"
-  },
-  {
-   "t": "Le pétrole bondit de plus de 5 % et se dirige vers sa plus forte hausse annuelle en cinq ans",
-   "s": "Euronews",
-   "d": "2026-12-31",
-   "u": "https://euronews.com/2026/12/31/oil-prices-jump-more-than-5-as-crude-heads-for-biggest-annual-gain-in-five-years",
-   "a": "TotalEnergies, Macro"
-  },
-  {
-   "t": "BTC et ETH bondissent de près de 5 % alors qu'un accord sur un correctif quantique se rapproche",
-   "s": "Coindoo",
-   "d": "2026-12-31",
-   "u": "https://coindoo.com/btc-and-eth-jump-nearly-5-as-a-quantum-fix-deal-gets-closer/",
-   "a": "Bitcoin, Ethereum"
-  },
-  {
-   "t": "Grandes valeurs technologiques : Nvidia chute de 2,46 %, les minutes de la Fed signalent le risque lié aux dépenses d'IA",
-   "s": "FX Leaders",
-   "d": "2026-12-31",
-   "u": "https://www.fxleaders.com/news/2026/12/31/top-big-tech-movers-nvidia-stock-google-ai-chips/",
-   "a": "Nvidia, Google"
-  },
-  {
-   "t": "L'or et l'argent creusent leurs pertes : les minutes restrictives de la Fed font chuter Wall Street, le pétrole dévisse",
-   "s": "Kitco",
-   "d": "2026-12-30",
-   "u": "https://www.kitco.com/news/article/2026-12-30/gold-and-silver-extend-losses-hawkish-fed-minutes-sink-wall-street-crude",
-   "a": "Argent, Or"
-  },
-  {
-   "t": "L'or pourrait retrouver les 4 500 dollars en 2027, tandis que le potentiel de reprise de l'argent se renforce",
-   "s": "Kitco",
-   "d": "2026-12-30",
-   "u": "https://www.kitco.com/news/article/2026-12-30/gold-could-reclaim-4500-2027-even-silvers-recovery-potential-builds-saxo",
-   "a": "Argent, Or"
-  },
-  {
-   "t": "L'or au plus bas de cinq semaines, l'argent proche de 40 dollars, les investisseurs attendent les minutes de la Fed",
-   "s": "Kitco",
-   "d": "2026-12-30",
-   "u": "https://www.kitco.com/news/article/2026-12-30/gold-falls-five-week-low-silver-approaches-40-investors-await-fed-minutes",
-   "a": "Argent, Or"
-  },
-  {
-   "t": "Action Anthropic à 153 dollars : 3 séances avant le déblocage de 303 millions de titres",
-   "s": "NewsBreak",
-   "d": "2026-12-30",
-   "u": "https://www.newsbreak.com/news/5098886290379-anthropic-stock-153-3-sessions-before-a-303m-share-unlock",
+   "t": "Anthropic dit avoir envoyé par erreur des titres de conversations Claude à Sift",
+   "s": "Sulat AI & Tech News",
+   "d": "2027-01-01",
+   "u": "https://news.sulat.com/2027/01/01/anthropic-sift-data-sharing/",
    "a": "Anthropic"
   },
   {
-   "t": "Les taux de la zone euro proches de leurs plus hauts d'un mois, au terme d'une année 2026 marquée par l'inflation",
-   "s": "Investing.com",
+   "t": "Les rendements des Treasuries bondissent, le 10 ans à 5,2 % dans les échanges de fin d'année",
+   "s": "Savers",
+   "d": "2027-01-01",
+   "u": "https://wearesavers.com/world/us/2027/01/01/treasury-yields-jump-year-end-2026",
+   "a": "Taux"
+  },
+  {
+   "t": "Les métaux précieux rebondissent pour la dernière séance de 2026, entre droits de douane sur le cuivre et tensions géopolitiques",
+   "s": "Kitco",
+   "d": "2026-12-31",
+   "u": "https://www.kitco.com/news/article/2026-12-31/precious-metals-rally-final-trading-day-2026-copper-tariffs-and",
+   "a": "Argent, Or"
+  },
+  {
+   "t": "Les métaux précieux progressent avec la hausse des inscriptions au chômage américaines, le cuivre s'envole sur de nouveaux droits de douane",
+   "s": "Kitco",
+   "d": "2026-12-31",
+   "u": "https://www.kitco.com/news/article/2026-12-31/precious-metals-rally-us-jobless-claims-rise-copper-surges-new-import",
+   "a": "Argent, Or"
+  },
+  {
+   "t": "Plus de 50 % des particuliers voient l'argent au-dessus de 60 dollars l'once en 2027, les experts le placent en tête une fois la hausse repartie",
+   "s": "Kitco",
+   "d": "2026-12-31",
+   "u": "https://www.kitco.com/news/article/2026-12-31/over-50-retail-investors-see-silver-prices-above-60oz-2027-experts-predict",
+   "a": "Argent"
+  },
+  {
+   "t": "Les États-Unis imposent 15 % de droits de douane sur le cuivre raffiné à partir du 1er janvier",
+   "s": "investingLive",
+   "d": "2026-12-31",
+   "u": "https://investinglive.com/news/investinglive-asia-pacific-market-us-to-put-15-tariff-on-refined-copper-from-january-1/",
+   "a": "Macro"
+  },
+  {
+   "t": "Le taux américain à 10 ans s'apprête à finir 2026 au-dessus de 5 %, une première depuis 2001",
+   "s": "Quartz",
+   "d": "2026-12-31",
+   "u": "https://qz.com/treasury-10-year-yield-end-2026-above-5-123126",
+   "a": "Taux"
+  },
+  {
+   "t": "Nvidia termine 2026 en baisse, sur fond d'enquête liée aux puces d'IA",
+   "s": "The Motley Fool",
+   "d": "2026-12-31",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-nvidia-ends-2026-down-amid-ai-chip-probe-fallout/",
+   "a": "Nvidia"
+  },
+  {
+   "t": "Le rebond du Bitcoin s'essouffle, les cours repassent sous 50 000 dollars",
+   "s": "Nasdaq.com",
+   "d": "2026-12-31",
+   "u": "https://nasdaq.com/articles/crypto-market-today-dec-31-bitcoins-rally-fizzles-prices-slip-below-50000-can-crypto",
+   "a": "Bitcoin"
+  },
+  {
+   "t": "Les ETF Bitcoin en route vers leur première année de sorties nettes, à 7,3 milliards de dollars",
+   "s": "CoinMarketCap",
+   "d": "2026-12-31",
+   "u": "https://coinmarketcap.com/academy/article/bitcoin-etfs-first-year-net-outflows-2026",
+   "a": "Bitcoin"
+  },
+  {
+   "t": "Freiné par la chute du luxe et l'incertitude politique, le CAC 40 a gagné 2,80 % en 2026",
+   "s": "BFM Bourse",
+   "d": "2026-12-31",
+   "u": "https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-freine-par-la-chute-du-luxe-et-l-incertitude-politique-le-cac-40-a-gagne-280-en-2026-une-performance-qui-fait-pale-figure-face-a-wall-street-et-aux-autres-places-europeennes-1176431.html",
+   "a": "Macro"
+  },
+  {
+   "t": "Écart de taux OAT / Bund : 145,1 points de base au 30 décembre 2026",
+   "s": "Idéal Investisseur",
    "d": "2026-12-30",
-   "u": "https://ca.investing.com/news/forex-news/euro-yields-hover-near-1month-highs-capping-inflationscarred-2026-5031761",
+   "u": "https://www.ideal-investisseur.fr/en/markets/oat-bund-spread.html",
    "a": "Taux"
   }
  ]

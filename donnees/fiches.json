@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-31T05:53:50+00:00",
+ "maj": "2027-01-01T05:53:48+00:00",
  "items": {
   "NVDA": {
    "n": "Nvidia",
@@ -42,26 +42,26 @@
     "ex": "2 déc. 2026",
     "paiement": "23 déc. 2026"
    },
-   "sentiment": "L'action a clôturé à 136,67 $ le 30 décembre (-2,5 %), dans le repli des valeurs des puces ; la presse relève que les minutes de la Fed citent un risque lié aux dépenses dans l'IA.",
+   "sentiment": "L'action a clôturé à 134,85 $ le 31 décembre (-1,3 %) et perd environ 27 % en 2026 ; la presse cite une enquête à Singapour sur le détournement de puces et des annulations de commandes rapportées.",
    "sources": [
     {
-     "n": "Gotrade",
-     "u": "https://www.heygotrade.com/en/news/nvidia-nvda-stock-news-december-31-2026/"
+     "n": "Motley Fool",
+     "u": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-nvidia-ends-2026-down-amid-ai-chip-probe-fallout/"
     },
     {
-     "n": "FX Leaders",
-     "u": "https://www.fxleaders.com/news/2026/12/31/top-big-tech-movers-nvidia-stock-google-ai-chips/"
+     "n": "BigGo Finance",
+     "u": "https://finance.biggo.com/news/94773949-ba9e-46cf-9bc5-250a6297edda"
     },
     {
-     "n": "StockAnalysis (statistiques)",
-     "u": "https://stockanalysis.com/stocks/nvda/statistics/"
+     "n": "StockAnalysis",
+     "u": "https://stockanalysis.com/stocks/nvda/"
     },
     {
-     "n": "StockAnalysis (objectifs)",
-     "u": "https://stockanalysis.com/stocks/nvda/forecast/"
+     "n": "EarningsHub",
+     "u": "https://earningshub.com/quote/NVDA"
     }
    ],
-   "d": "2026-12-31"
+   "d": "2027-01-01"
   },
   "ANT": {
    "n": "Anthropic",
@@ -75,7 +75,7 @@
    "employes": "environ 5 300",
    "ipo": "19 nov. 2026 à 83 $",
    "stats": {
-    "cap": "environ 2 100 Md$",
+    "cap": "environ 1 930 Md$",
     "ca": "4,59 Md$ (2025)",
     "rn": "-41,97 Md$ (2025, surtout des charges comptables)"
    },
@@ -93,26 +93,26 @@
     "bpaEst": "-0,14 $ (ajusté)",
     "caEst": "21,8 Md$"
    },
-   "sentiment": "L'action a clôturé vers 153,37 $ le 30 décembre (+2,0 %) ; la presse évoque un test d'identification d'appareils désactivé dans Claude Desktop et la levée de blocage du 5 janvier (jusqu'à 303 millions d'actions).",
+   "sentiment": "L'action a clôturé à 144,70 $ le 31 décembre (-5,7 %), dans un marché en repli ; la presse évoque un différend avec SpaceX et la levée de blocage du 5 janvier.",
    "sources": [
+    {
+     "n": "Yahoo Finance",
+     "u": "https://ca.finance.yahoo.com/quote/ANT/"
+    },
     {
      "n": "StockAnalysis",
      "u": "https://stockanalysis.com/stocks/ant/"
     },
     {
-     "n": "Kalkine (levée de blocage)",
-     "u": "https://kalkine.com/news/artificial-intelligence/can-anthropic-nasdaqant-absorb-303-million-more-unlocking-shares-on-january-5"
+     "n": "FX Leaders",
+     "u": "https://www.fxleaders.com/news/2026/12/31/anthropic-stock-ends-2026-under-pressure-despite-bullish-analyst-targets-as-spacex-dispute-raises-questions/"
     },
     {
-     "n": "TipRanks",
-     "u": "https://www.tipranks.com/news/anthropic-stock-ant-holds-up-as-angry-claude-users-cancel-subscriptions-over-hidden-device-check"
-    },
-    {
-     "n": "Yahoo Finance",
-     "u": "https://finance.yahoo.com/quote/ANT/"
+     "n": "VistaShares (levées de blocage)",
+     "u": "https://www.vistashares.com/anthropic-lockup-schedule/"
     }
    ],
-   "d": "2026-12-31"
+   "d": "2027-01-01"
   },
   "TSM": {
    "n": "TSMC",
@@ -124,8 +124,8 @@
    "site": "https://www.tsmc.com",
    "fonde": "1987",
    "stats": {
-    "cap": "environ 1 800 Md$",
-    "per": "23,6",
+    "cap": "environ 1 770 Md$",
+    "per": "23,2",
     "beta": "1,24 (sur 5 ans)",
     "ca": "122,4 Md$",
     "rn": "55,2 Md$",
@@ -144,7 +144,7 @@
     "date": "14 janv. 2027",
     "iso": "2027-01-14",
     "periode": "T4 2026",
-    "bpaEst": "5,06 $",
+    "bpaEst": "5,07 $",
     "caEst": "52,3 à 54,3 Md$ (prévision de la société)"
    },
    "dividende": {
@@ -153,26 +153,26 @@
     "rendement": "1,28 %",
     "paiement": "7 janv. 2027"
    },
-   "sentiment": "L'ADR évoluait vers 342 $ en séance le 30 décembre, presque stable, avant les résultats du 14 janvier ; la presse taïwanaise évoque un budget d'investissement 2027 de 80 à 85 Md$, non confirmé par la société.",
+   "sentiment": "L'ADR a clôturé à 339,09 $ le 31 décembre (-0,7 %), à deux semaines des résultats du T4.",
    "sources": [
     {
-     "n": "GuruFocus",
-     "u": "https://www.gurufocus.com/news/9275845/tsm-stock-dips-56-cents-as-options-hedging-rises"
-    },
-    {
-     "n": "24/7 Wall St.",
-     "u": "https://247wallst.com/investing/2026/12/30/tsmc-could-spend-85-billion-in-2027-and-chip-equipment-stocks-are-crashing-anyway/"
+     "n": "MarketScreener",
+     "u": "https://www.marketscreener.com/quote/stock/TSMC-TAIWAN-SEMICONDUCTOR-40246786/"
     },
     {
      "n": "StockAnalysis",
      "u": "https://stockanalysis.com/stocks/tsm/"
     },
     {
-     "n": "24/7 Wall St.",
-     "u": "https://247wallst.com/investing/2026/12/29/tsmc-stock-is-having-its-worst-quarter-since-2002-worse-than-2008/"
+     "n": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/quote/TSM/"
+    },
+    {
+     "n": "TipRanks",
+     "u": "https://www.tipranks.com/stocks/tsm"
     }
    ],
-   "d": "2026-12-31",
+   "d": "2027-01-01",
    "employes": "plus de 90 000 (fin 2025)"
   },
   "TSLA": {
@@ -185,12 +185,12 @@
    "site": "https://www.tesla.com",
    "fonde": "2003",
    "stats": {
-    "cap": "environ 1 550 Md$",
-    "per": "424",
+    "cap": "environ 1 520 Md$",
+    "per": "427,9",
     "div": "0 %",
     "ca": "94,8 Md$",
     "rn": "3,8 Md$",
-    "bpa": "0,91 $",
+    "bpa": "0,90 $",
     "beta": "1,71 (sur 5 ans)"
    },
    "analystes": {
@@ -211,26 +211,26 @@
    "dividende": {
     "montant": "Aucun dividende versé"
    },
-   "sentiment": "L'action a clôturé à 387,54 $ le 30 décembre (+0,9 %), à contre-courant d'un marché en baisse ; l'attention se porte sur les livraisons du T4, attendues autour de 477 000 véhicules.",
+   "sentiment": "L'action a clôturé à 389,99 $ le 31 décembre (+0,6 %) et perd environ 13 % en 2026, première baisse annuelle depuis 2022 ; la presse cite l'échec des discussions de fusion avec SpaceX et attend les livraisons du T4 vers le 2 janvier.",
    "sources": [
     {
-     "n": "Gotrade",
-     "u": "https://www.heygotrade.com/en/news/tesla-tsla-stock-news-december-31-2026/"
+     "n": "GuruFocus",
+     "u": "https://www.gurufocus.com/news/9277346/tesla-tsla-stock-falls-13-in-2026-despite-sales-growth"
     },
     {
-     "n": "Admiral Markets (livraisons)",
-     "u": "https://admiralmarkets.com/analytics/traders-blog/tesla-q4-2026-deliveries"
+     "n": "Drive Tesla",
+     "u": "https://driveteslacanada.ca/news/tesla-stock-2026-annual-decline/"
     },
     {
-     "n": "Robinhood",
-     "u": "https://robinhood.com/us/en/stocks/TSLA/"
+     "n": "TeslAnt",
+     "u": "https://teslant.com/en/news/tesla-shares-2026-down-13-percent-first-losing-year-since-2022-vw-bmw-byd-over-30-percent-2026-12"
     },
     {
-     "n": "StockAnalysis",
-     "u": "https://stockanalysis.com/stocks/tsla/"
+     "n": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/quote/TSLA/"
     }
    ],
-   "d": "2026-12-31",
+   "d": "2027-01-01",
    "employes": "134 785 (fin 2025)"
   },
   "GOOGL": {
@@ -245,10 +245,10 @@
    "employes": "190 820",
    "stats": {
     "cap": "environ 3 470 Md$",
-    "per": "14,74",
-    "bpa": "19,13 $",
-    "div": "0,3 %",
-    "beta": "1,20 (sur 5 ans)",
+    "per": "14,72",
+    "bpa": "19,12 $",
+    "div": "0,31 %",
+    "beta": "1,19",
     "ca": "402,8 Md$",
     "rn": "132,2 Md$"
    },
@@ -269,30 +269,30 @@
    },
    "dividende": {
     "montant": "0,22 $",
-    "rendement": "0,3 %",
+    "rendement": "0,31 %",
     "ex": "7 déc. 2026",
     "paiement": "14 déc. 2026"
    },
-   "sentiment": "Le titre a clôturé à 282,05 $ le 30 décembre (-1,2 %), dans un marché américain en recul après les minutes de la Fed ; les avis d'analystes relevés restent majoritairement favorables.",
+   "sentiment": "Le titre a terminé vers 281 $ le 31 décembre, en léger repli, et perd environ 10 % en 2026 ; les avis d'analystes relevés restent majoritairement favorables.",
    "sources": [
     {
-     "n": "Yahoo Finance",
-     "u": "https://sg.finance.yahoo.com/quote/GOOGL/"
-    },
-    {
-     "n": "StockAnalysis (objectifs)",
-     "u": "https://stockanalysis.com/stocks/googl/forecast/"
+     "n": "MarketBeat",
+     "u": "https://www.marketbeat.com/instant-alerts/consensus-alphabet-inc-nasdaq-googl-stock-has-average-target-price-of-41008-according-to-brokerages-2026-12-31/"
     },
     {
      "n": "Finviz",
      "u": "https://finviz.com/stock?t=GOOGL"
     },
     {
-     "n": "StockAnalysis",
-     "u": "https://stockanalysis.com/stocks/googl/"
+     "n": "StockAnalysis (objectifs)",
+     "u": "https://stockanalysis.com/stocks/googl/forecast/"
+    },
+    {
+     "n": "Yahoo Finance",
+     "u": "https://au.finance.yahoo.com/quote/GOOGL/"
     }
    ],
-   "d": "2026-12-31"
+   "d": "2027-01-01"
   },
   "BABA": {
    "n": "Alibaba",
@@ -304,11 +304,11 @@
    "site": "https://www.alibabagroup.com",
    "fonde": "1999",
    "stats": {
-    "cap": "203,2 Md$",
+    "cap": "environ 203 Md$",
     "ca": "148,4 Md$ (exercice clos fin mars 2026)",
     "rn": "14,8 Md$ (exercice clos fin mars 2026)",
     "div": "1,2 %",
-    "per": "11,57",
+    "per": "11,6",
     "beta": "0,43 (sur 5 ans)",
     "bpa": "7,07 $"
    },
@@ -316,7 +316,7 @@
     "note": "Achat fort",
     "score": 1,
     "nb": 40,
-    "objectif": 154.19,
+    "objectif": 154.41,
     "objBas": "77,49",
     "objHaut": "203,91"
    },
@@ -330,26 +330,26 @@
     "montant": "1,05 $ par ADS (annuel)",
     "rendement": "1,2 %"
    },
-   "sentiment": "L'ADR a clôturé à 81,58 $ le 30 décembre (-0,1 %), toujours proche de son plus bas sur un an ; il perd environ 44 % en 2026.",
+   "sentiment": "L'action à Hong Kong a terminé à 81,40 HKD le 31 décembre (-0,25 %) ; la presse relève des baisses d'objectifs de cours, dont Susquehanna et Arete.",
    "sources": [
-    {
-     "n": "MarketScreener",
-     "u": "https://www.marketscreener.com/quote/stock/ALIBABA-GROUP-HOLDING-LIM-17916677/"
-    },
     {
      "n": "StockAnalysis",
      "u": "https://stockanalysis.com/stocks/baba/"
     },
     {
-     "n": "Finviz",
-     "u": "https://finviz.com/stock?t=BABA"
+     "n": "Yahoo Finance (Hong Kong)",
+     "u": "https://finance.yahoo.com/quote/9988.HK/"
     },
     {
-     "n": "Yahoo Finance",
-     "u": "https://finance.yahoo.com/quote/BABA/"
+     "n": "MarketBeat",
+     "u": "https://www.marketbeat.com/stocks/NYSE/BABA/"
+    },
+    {
+     "n": "TGM Charts",
+     "u": "https://tgmcharts.com/stocks/BABA"
     }
    ],
-   "d": "2026-12-31",
+   "d": "2027-01-01",
    "employes": "133 073 (fin sept. 2026)"
   },
   "NVO": {
@@ -384,33 +384,33 @@
     "periode": "T4 et exercice 2026",
     "iso": "2027-02-03",
     "bpaEst": "0,68 $",
-    "caEst": "12,06 Md$"
+    "caEst": "11,78 Md$"
    },
    "dividende": {
     "montant": "3,75 DKK (acompte)",
     "ex": "17 août 2026",
     "paiement": "25 août 2026"
    },
-   "sentiment": "L'ADR a clôturé à 39,83 $ le 30 décembre (-1,2 %) selon Yahoo Finance ; la presse insiste sur la concurrence dans les traitements de l'obésité.",
+   "sentiment": "L'ADR évoluait vers 39,45 $ en séance le 31 décembre (-0,9 %) ; la presse relève la prolongation par la FDA de l'examen du denecimig (hémophilie A).",
    "sources": [
     {
-     "n": "Yahoo Finance",
-     "u": "https://finance.yahoo.com/quote/NVO/"
+     "n": "GuruFocus",
+     "u": "https://gurufocus.com/news/9277042/nvo-shares-slip-1-as-options-traders-lean-bearish"
     },
     {
-     "n": "24/7 Wall St.",
-     "u": "https://247wallst.com/investing/2026/12/30/novo-nordisk-lost-its-crown-launched-a-pill-and-everyone-left-i-cant-stop-buying/"
+     "n": "TipRanks",
+     "u": "https://tipranks.com/news/the-fly/option-traders-moderately-bearish-in-novo-nordisk-with-shares-down-0-94-thefly-news"
     },
     {
-     "n": "Journalarta",
-     "u": "https://journalarta.com/en/2026/12/30/novo-nordisk-trades-37-below-52-week-high-as-weight-loss-rivalry-deepens/"
+     "n": "Gekko",
+     "u": "https://www.gekko.app/stocks/nvo"
     },
     {
      "n": "StockAnalysis",
      "u": "https://stockanalysis.com/stocks/nvo/"
     }
    ],
-   "d": "2026-12-31"
+   "d": "2027-01-01"
   },
   "LULU": {
    "n": "Lululemon",
@@ -442,26 +442,26 @@
     "caEst": "3,03 à 3,13 Md$ (prévision de la société)",
     "iso": "2027-03-16"
    },
-   "sentiment": "L'action s'échangeait vers 98 $ aux derniers relevés, en baisse d'environ 52 % en 2026 ; la presse évoque de mauvaises ventes de fin d'année, la concurrence d'Alo et une action collective d'investisseurs.",
+   "sentiment": "L'action, vers 98 $ aux derniers relevés, a perdu plus de la moitié de sa valeur en 2026 ; la presse évoque le recul des ventes en Amérique et une action collective d'investisseurs (échéance le 4 janvier).",
    "sources": [
     {
      "n": "StockAnalysis",
      "u": "https://stockanalysis.com/stocks/lulu/"
     },
     {
-     "n": "Trefis",
-     "u": "https://www.trefis.com/stock/lulu/articles/640194/why-lululemon-s-china-growth-isn-t-enough-for-the-stock/2026-12-30"
-    },
-    {
-     "n": "GlobeNewswire (action collective)",
-     "u": "https://www.globenewswire.com/news-release/2026/12/30/3428425/0/en/lulu-investor-notice-lululemon-investors-may-have-rights-in-ongoing-securities-fraud-class-action-contact-bfa-law-before-expiration-of-january-4-deadline.html"
+     "n": "PR Newswire (action collective)",
+     "u": "https://prnewswire.com/news-releases/lulu-shareholder-alert-investors-with-losses-may-seek-to-lead-the-class-action-in-lululemon-athletica-securities-lawsuit---contact-levi--korsinsky-302976032.html"
     },
     {
      "n": "24/7 Wall St.",
-     "u": "https://247wallst.com/investing/2026/12/29/lululemon-stock-is-81-below-its-record-after-a-terrible-holiday/"
+     "u": "https://247wallst.com/companies/LULU/"
+    },
+    {
+     "n": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/quote/LULU/"
     }
    ],
-   "d": "2026-12-31",
+   "d": "2027-01-01",
    "employes": "environ 39 000 (févr. 2026)"
   },
   "T": {
@@ -474,8 +474,8 @@
    "site": "https://www.att.com",
    "fonde": "1983",
    "stats": {
-    "cap": "164,6 Md$",
-    "per": "13,1",
+    "cap": "163,1 Md$",
+    "per": "13,0",
     "div": "4,6 %",
     "ca": "125,6 Md$",
     "rn": "21,9 Md$",
@@ -504,26 +504,26 @@
     "paiement": "1 févr. 2027",
     "taux": "60 %"
    },
-   "sentiment": "L'action a clôturé à 24,21 $ le 30 décembre (-0,8 %) selon Yahoo Finance, sous les 24,84 $ de fin 2025 ; elle pourrait donc finir 2026 en légère baisse.",
+   "sentiment": "Au dernier relevé disponible, l'action valait 24,21 $ (clôture du 30 décembre), un peu sous les 24,84 $ de fin 2025 ; le prochain détachement de dividende est prévu le 11 janvier.",
    "sources": [
     {
-     "n": "Yahoo Finance",
-     "u": "https://finance.yahoo.com/quote/T/news/"
+     "n": "StockAnalysis",
+     "u": "https://stockanalysis.com/stocks/t/"
     },
     {
      "n": "24/7 Wall St.",
      "u": "https://247wallst.com/investing/2026/12/30/att-stock-needs-43-cents-by-new-years-eve-to-avoid-a-losing-year/"
     },
     {
-     "n": "StockAnalysis",
-     "u": "https://stockanalysis.com/stocks/t/"
+     "n": "TipRanks",
+     "u": "https://www.tipranks.com/stocks/t"
     },
     {
      "n": "AT&T – date des résultats T4 2026",
      "u": "https://about.att.com/story/2026/q4-earnings-reminder.html"
     }
    ],
-   "d": "2026-12-31",
+   "d": "2027-01-01",
    "employes": "133 030 (fin 2025)"
   },
   "RIVN": {
@@ -558,15 +558,15 @@
     "bpaEst": "-0,54 $",
     "caEst": "2,5 Md$"
    },
-   "sentiment": "Le titre évoluait vers 12,86 $ en séance le 30 décembre, après 12,80 $ la veille ; la presse souligne qu'il faudrait un trimestre record de livraisons pour atteindre l'objectif annuel de la société.",
+   "sentiment": "Le marché attend les livraisons du T4, début janvier : environ 26 500 véhicules selon le consensus Visible Alpha, contre au moins 25 200 nécessaires pour atteindre l'objectif annuel de la société.",
    "sources": [
     {
-     "n": "24/7 Wall St.",
-     "u": "https://247wallst.com/investing/2026/12/30/rivian-needs-its-best-quarter-ever-plus-31-to-hit-its-own-guidance/"
+     "n": "Eletric-Vehicles.com (Cantor)",
+     "u": "https://eletric-vehicles.com/rivian/cantor-expects-rivian-to-deliver-26700-evs-in-q4-cuts-2028-estimates/"
     },
     {
-     "n": "Robinhood",
-     "u": "https://robinhood.com/us/en/stocks/RIVN/"
+     "n": "Nasdaq.com",
+     "u": "https://www.nasdaq.com/articles/rivian-needs-about-25200-deliveries-quarter-hit-guidance-should-you-buy-stock-report"
     },
     {
      "n": "Yahoo Finance",
@@ -577,7 +577,7 @@
      "u": "https://stockanalysis.com/stocks/rivn/forecast/"
     }
    ],
-   "d": "2026-12-31"
+   "d": "2027-01-01"
   },
   "SU": {
    "n": "Schneider Electric",
@@ -600,8 +600,8 @@
    "analystes": {
     "note": "Achat",
     "score": 0.5,
-    "nb": 23,
-    "objectif": 315.18,
+    "nb": 25,
+    "objectif": 318.31,
     "objBas": "240",
     "objHaut": "370"
    },
@@ -615,26 +615,26 @@
     "ex": "11 mai 2026",
     "paiement": "13 mai 2026"
    },
-   "sentiment": "L'action cédait environ 0,4 à 0,5 % en séance le 30 décembre, vers 237 €, alors que le CAC 40 touchait un plus haut de trois mois.",
+   "sentiment": "L'action gagne environ 1,2 % sur l'ensemble de 2026, contre +2,8 % pour le CAC 40 ; début décembre, BofA a abaissé son objectif de 356 à 350 € en maintenant son avis.",
    "sources": [
     {
-     "n": "Boursorama",
-     "u": "https://www.boursorama.com/cours/1rPSU/"
+     "n": "Le Conseil Patrimoine",
+     "u": "https://www.leconseilpatrimoine.fr/actualites/cac-40-bilan-2026-classement-40-valeurs/"
     },
     {
-     "n": "Idéal Investisseur",
-     "u": "https://www.ideal-investisseur.fr/bourse-cryptos/le-cac-40-au-plus-haut-depuis-3-mois-kering-plonge-de-plus-de-3-34356.html"
+     "n": "TradingView (objectifs)",
+     "u": "https://fr.tradingview.com/symbols/EURONEXT-SU/forecast-price-target/"
     },
     {
-     "n": "Investing.com (consensus)",
-     "u": "https://www.investing.com/equities/schneider-electr-consensus-estimates"
+     "n": "Investing.com (BofA)",
+     "u": "https://fr.investing.com/news/analyst-ratings/bofa-reduit-lobjectif-de-cours-de-schneider-electric-a-350-93CH-3719399"
     },
     {
      "n": "Schneider Electric (résultats)",
      "u": "https://www.se.com/ww/fr/about-us/investor-relations/financial-results/"
     }
    ],
-   "d": "2026-12-31"
+   "d": "2027-01-01"
   },
   "TTE": {
    "n": "TotalEnergies",
@@ -671,26 +671,26 @@
     "ex": "31 déc. 2026",
     "paiement": "22 janv. 2027"
    },
-   "sentiment": "Le certificat a clôturé à 85,46 $ à New York le 30 décembre (-0,8 %) selon Yahoo Finance ; l'acompte sur dividende de 0,90 € s'y détache ce 31 décembre.",
+   "sentiment": "À Paris, l'action montait d'environ 0,8 % vers 80,45 € en séance le 31 décembre, jour du détachement de l'acompte de 0,90 €, soutenue par le pétrole ; elle gagne environ 45 % en 2026.",
    "sources": [
     {
-     "n": "Yahoo Finance",
-     "u": "https://finance.yahoo.com/quote/TTE/"
+     "n": "Idéal Investisseur",
+     "u": "https://www.ideal-investisseur.fr/en/stock-news/totalenergies-shares-post-the-strongest-gain-on-the-cac-40-at-year-end/32624.html"
     },
     {
-     "n": "TotalEnergies (cours NYSE)",
-     "u": "https://totalenergies.com/investors/totalenergies-shares/totalenergies-share-price-nyse"
+     "n": "BFM Bourse",
+     "u": "https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-freine-par-la-chute-du-luxe-et-l-incertitude-politique-le-cac-40-a-gagne-280-en-2026-une-performance-qui-fait-pale-figure-face-a-wall-street-et-aux-autres-places-europeennes-1176431.html"
     },
     {
-     "n": "MarketBeat",
-     "u": "https://www.marketbeat.com/instant-alerts/dividend-totalenergies-se-sponsored-adr-nyse-tte-shares-will-pay-quarterly-dividend-of-090-2026-12-29/"
+     "n": "StockAnalysis",
+     "u": "https://stockanalysis.com/stocks/tte/"
     },
     {
      "n": "TotalEnergies (calendrier)",
      "u": "https://totalenergies.com/news/calendar"
     }
    ],
-   "d": "2026-12-31",
+   "d": "2027-01-01",
    "employes": "plus de 100 000"
   },
   "BYD": {
@@ -709,12 +709,13 @@
     "beta": "0,39 (sur 5 ans)",
     "ca": "116 Md$",
     "rn": "4,72 Md$",
-    "div": "0,73 %",
+    "div": "0,75 %",
     "bpa": "0,50 $"
    },
    "resultats": {
-    "date": "fin mars 2027 (estimée)",
-    "periode": "Exercice 2026 (résultats annuels)"
+    "date": "25 mars 2027 (estimée)",
+    "periode": "Exercice 2026 (résultats annuels)",
+    "iso": "2027-03-25"
    },
    "dividende": {
     "montant": "0,358 CNY par action (0,41141 HKD par action H)",
@@ -722,26 +723,26 @@
     "ex": "11 juin 2026",
     "paiement": "31 juil. 2026"
    },
-   "sentiment": "L'action à Hong Kong a clôturé à 59,25 HKD le 30 décembre, contre 55,70 HKD la veille ; la presse cite la fin annoncée des subventions chinoises aux voitures à essence, jugée favorable à BYD par CLSA.",
+   "sentiment": "L'action à Hong Kong a terminé à 59,90 HKD le 31 décembre (+1,1 %), mais l'ADR recule d'environ 40 % en 2026 ; la presse évoque les nouvelles aides chinoises à l'achat et le tassement des exportations.",
    "sources": [
     {
-     "n": "Price-Target.com (CLSA)",
-     "u": "https://price-target.com/2026/12/30/181916/"
+     "n": "Yahoo Finance (Hong Kong)",
+     "u": "https://finance.yahoo.com/quote/1211.HK/"
     },
     {
-     "n": "Ad-hoc-news",
-     "u": "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/byd-faces-two-separate-tests-beijing-s-subsidy-redesign-and-the-price-of-free-software/70711245"
+     "n": "EBC",
+     "u": "https://www.ebc.com/forex/byddy-stock-largest-annual-decline-since-2011"
     },
     {
-     "n": "Yahoo Finance",
-     "u": "https://au.finance.yahoo.com/quote/BYDDY/?p=BYDDY"
+     "n": "CNBC",
+     "u": "https://www.cnbc.com/quotes/BYDDY"
     },
     {
-     "n": "MarketScreener",
-     "u": "https://www.marketscreener.com/quote/stock/BYD-COMPANY-LIMITED-5640763/"
+     "n": "IBTimes",
+     "u": "https://ibtimes.com.au/byd-shares-rise-china-electric-car-subsidies-1882417"
     }
    ],
-   "d": "2026-12-31",
+   "d": "2027-01-01",
    "analystes": {
     "note": "Achat",
     "score": 0.5,
@@ -751,170 +752,138 @@
   "XAG": {
    "n": "Argent métal",
    "desc": "L'argent est un métal précieux coté en dollars par once, utilisé à la fois comme valeur refuge et comme matière première industrielle (électronique, panneaux solaires). Son cours dépend des taux d'intérêt réels, du dollar, de la demande industrielle et des flux d'investissement, avec une volatilité plus forte que l'or.",
-   "sentiment": "L'argent a reculé vers 40,32 $ l'once le 30 décembre (-1,8 %), après des minutes de la Fed renforçant l'attente de nouvelles hausses de taux en 2027.",
+   "sentiment": "L'argent a rebondi le 31 décembre, vers 43 $ l'once selon la presse (environ +7 %), mais perd environ 40 % en 2026, sa pire année depuis 1981.",
    "sources": [
     {
-     "n": "Kitco",
-     "u": "https://kitco.com/news/article/2026-12-30/gold-and-silver-extend-losses-hawkish-fed-minutes-sink-wall-street-crude"
+     "n": "BullionVault",
+     "u": "https://www.bullionvault.com/gold-news/gold-price-news/gold-silver-price-2026-123120261"
     },
     {
-     "n": "Kitco (matinée)",
-     "u": "https://kitco.com/news/article/2026-12-30/gold-falls-five-week-low-silver-approaches-40-investors-await-fed-minutes"
+     "n": "Pomegra",
+     "u": "https://pomegra.io/news/gold-rebounds-to-3600-but-ends-2026-down-17"
     },
     {
-     "n": "Trading Economics",
-     "u": "https://tradingeconomics.com/commodity/silver"
-    },
-    {
-     "n": "Kitco",
-     "u": "https://www.kitco.com/charts/silver"
+     "n": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/markets/commodities/articles/silver-having-worst-since-1981-171330268.html"
     }
    ],
-   "d": "2026-12-31"
+   "d": "2027-01-01"
   },
   "XAU": {
    "n": "Or",
    "desc": "L'or est un métal précieux coté en dollars par once, détenu comme réserve de valeur par les investisseurs et les banques centrales. Son prix réagit surtout aux taux d'intérêt réels, à la force du dollar, aux achats des banques centrales et aux tensions géopolitiques.",
-   "sentiment": "L'or a reculé vers 3 522 $ l'once le 30 décembre (-0,6 %), près d'un plus bas de cinq semaines, après des minutes de la Fed renforçant l'attente de hausses de taux en 2027.",
+   "sentiment": "L'or a rebondi vers 3 600 $ l'once le 31 décembre, mais termine 2026 en baisse d'environ 17 %, sa pire année depuis 2013.",
    "sources": [
     {
-     "n": "Kitco",
-     "u": "https://kitco.com/news/article/2026-12-30/gold-and-silver-extend-losses-hawkish-fed-minutes-sink-wall-street-crude"
+     "n": "BullionVault",
+     "u": "https://www.bullionvault.com/gold-news/gold-price-news/gold-silver-price-2026-123120261"
     },
     {
-     "n": "Kitco (matinée)",
-     "u": "https://kitco.com/news/article/2026-12-30/gold-falls-five-week-low-silver-approaches-40-investors-await-fed-minutes"
-    },
-    {
-     "n": "GoldPrice.com",
-     "u": "https://www.goldprice.com/gold-price-today"
-    },
-    {
-     "n": "JM Bullion",
-     "u": "https://www.jmbullion.com/charts/gold-price/"
+     "n": "Pomegra",
+     "u": "https://pomegra.io/news/gold-rebounds-to-3600-but-ends-2026-down-17"
     }
    ],
-   "d": "2026-12-31"
+   "d": "2027-01-01"
   },
   "SLV": {
    "n": "iShares Silver Trust (SLV)",
    "desc": "SLV est un fonds coté (ETF) géré par BlackRock/iShares qui détient de l'argent physique et vise à refléter le cours de l'argent (LBMA Silver Price), avec des frais annuels de 0,50 %. Sa valeur suit donc directement le prix de l'argent métal, ainsi que les flux de souscriptions et de rachats des investisseurs.",
-   "sentiment": "Le fonds a terminé vers 36,42 $ le 30 décembre, contre 37,08 $ la veille, dans le sillage du recul de l'argent métal.",
+   "sentiment": "Le fonds progressait vers 38,16 $ au dernier relevé, contre 36,42 $ le 30 décembre, avec le rebond de l'argent ; il perd environ 41 % en 2026.",
    "sources": [
     {
-     "n": "Finviz",
-     "u": "https://finviz.com/stock?t=SLV"
+     "n": "Tickeron",
+     "u": "https://tickeron.com/blogs/why-is-ishares-silver-trust-slv-etf-up-4-78-today-83915/"
     },
     {
-     "n": "Morningstar",
-     "u": "https://www.morningstar.com/etfs/arcx/slv/quote"
+     "n": "Yahoo Finance",
+     "u": "https://finance.yahoo.com/markets/commodities/articles/silver-having-worst-since-1981-171330268.html"
     },
     {
-     "n": "Kitco",
-     "u": "https://kitco.com/news/article/2026-12-30/gold-and-silver-extend-losses-hawkish-fed-minutes-sink-wall-street-crude"
-    },
-    {
-     "n": "24/7 Wall St.",
-     "u": "https://247wallst.com/investing/2026/12/29/silver-prices-today-what-investors-need-to-know-about-silvers-latest-move-5/"
+     "n": "BullionVault",
+     "u": "https://www.bullionvault.com/gold-news/gold-price-news/gold-silver-price-2026-123120261"
     }
    ],
-   "d": "2026-12-31"
+   "d": "2027-01-01"
   },
   "BTC": {
    "n": "Bitcoin",
    "desc": "Le bitcoin est la première cryptomonnaie par capitalisation, un actif numérique décentralisé à offre limitée à 21 millions d'unités. Son cours dépend de l'appétit pour le risque, des flux vers les ETF, de la politique monétaire américaine et de l'évolution de la réglementation.",
-   "sentiment": "Le bitcoin se tenait vers 48 349 $ le 30 décembre au soir (+0,7 %), malgré des minutes de la Fed laissant attendre de nouvelles hausses de taux ; il perd environ 44 % en 2026.",
+   "sentiment": "Le bitcoin s'échangeait vers 49 200 $ le 31 décembre (-1,5 %), repassé sous 50 000 $, et perd environ 43 % en 2026 ; l'indice « Fear & Greed » est à 16, en zone de peur extrême.",
    "sources": [
     {
-     "n": "Nasdaq.com",
-     "u": "https://nasdaq.com/articles/crypto-market-today-dec-30-bitcoin-holds-above-48000-fed-signals-more-pain-ahead"
+     "n": "BigGo Finance",
+     "u": "https://finance.biggo.com/news/199bfb90-0dd4-4652-9de1-33bb6ed6cb34"
     },
     {
-     "n": "AOL",
-     "u": "https://aol.com/articles/100-month-bitcoin-solana-since-204257000.html"
+     "n": "Massive",
+     "u": "https://massive.com/quote/crypto"
     },
     {
-     "n": "CoinMarketCap",
-     "u": "https://coinmarketcap.com/"
-    },
-    {
-     "n": "TokenPost",
-     "u": "https://www.tokenpost.com/news/investing/83889"
+     "n": "Benzinga",
+     "u": "https://benzinga.com/crypto/cryptocurrency/26/12/64535074/xrp-solana-down-over-60-since-etf-debuts-but-bitcoin-holds-up"
     }
    ],
-   "d": "2026-12-31"
+   "d": "2027-01-01"
   },
   "ETH": {
    "n": "Ethereum",
    "desc": "Ethereum est une blockchain programmable dont la cryptomonnaie, l'ether, sert à payer les transactions et à sécuriser le réseau par le staking. Son prix dépend de l'activité sur le réseau (finance décentralisée, tokenisation), des flux vers les ETF et du climat général du marché crypto.",
-   "sentiment": "L'ether progressait vers 1 558 $ le 30 décembre au soir (+1,5 %) ; la presse signale aussi la fermeture prévue d'un ETF Ethereum de 21shares.",
+   "sentiment": "L'ether s'échangeait vers 1 587 $ le 31 décembre (-0,4 %), dans un marché crypto en zone de peur extrême selon l'indice « Fear & Greed ».",
    "sources": [
     {
-     "n": "Nasdaq.com",
-     "u": "https://nasdaq.com/articles/crypto-market-today-dec-30-bitcoin-holds-above-48000-fed-signals-more-pain-ahead"
+     "n": "BigGo Finance",
+     "u": "https://finance.biggo.com/news/199bfb90-0dd4-4652-9de1-33bb6ed6cb34"
     },
     {
-     "n": "crypto.news (21shares)",
-     "u": "https://crypto.news/21shares-etfs-ethereum-solana-dogecoin-closure"
+     "n": "Massive",
+     "u": "https://massive.com/quote/crypto"
     },
     {
-     "n": "TokenPost",
-     "u": "https://www.tokenpost.com/news/investing/83889"
-    },
-    {
-     "n": "Fortune",
-     "u": "https://fortune.com/article/price-of-ethereum-12-29-2026/"
+     "n": "Benzinga",
+     "u": "https://benzinga.com/crypto/cryptocurrency/26/12/64535074/xrp-solana-down-over-60-since-etf-debuts-but-bitcoin-holds-up"
     }
    ],
-   "d": "2026-12-31"
+   "d": "2027-01-01"
   },
   "SOL": {
    "n": "Solana",
    "desc": "Solana est une blockchain à haut débit et faibles frais, dont le jeton SOL sert au paiement des transactions et au staking. Son cours dépend de l'activité des applications sur le réseau, des flux vers les ETF Solana au comptant et du sentiment global sur les cryptomonnaies.",
-   "sentiment": "Le SOL s'échangeait vers 58,84 $ le 30 décembre au soir (-0,7 %) ; la presse signale aussi la fermeture prévue d'un ETF Solana de 21shares.",
+   "sentiment": "Le SOL s'échangeait vers 59,59 $ le 31 décembre (-1,3 %), dans un marché crypto en zone de peur extrême selon l'indice « Fear & Greed ».",
    "sources": [
     {
-     "n": "Nasdaq.com",
-     "u": "https://nasdaq.com/articles/crypto-market-today-dec-30-bitcoin-holds-above-48000-fed-signals-more-pain-ahead"
+     "n": "BigGo Finance",
+     "u": "https://finance.biggo.com/news/199bfb90-0dd4-4652-9de1-33bb6ed6cb34"
     },
     {
-     "n": "crypto.news (21shares)",
-     "u": "https://crypto.news/21shares-etfs-ethereum-solana-dogecoin-closure"
+     "n": "Massive",
+     "u": "https://massive.com/quote/crypto"
     },
     {
-     "n": "TokenPost",
-     "u": "https://www.tokenpost.com/news/investing/83889"
-    },
-    {
-     "n": "FXStreet",
-     "u": "https://fxstreet.com/cryptocurrencies/news/top-altcoins-price-forecast-ripple-cardano-and-solana-risk-a-new-bearish-leg-in-december-202612290348"
+     "n": "Benzinga",
+     "u": "https://benzinga.com/crypto/cryptocurrency/26/12/64535074/xrp-solana-down-over-60-since-etf-debuts-but-bitcoin-holds-up"
     }
    ],
-   "d": "2026-12-31"
+   "d": "2027-01-01"
   },
   "EURUSD": {
    "n": "Euro / dollar (EUR/USD)",
    "desc": "EUR/USD est le taux de change entre l'euro et le dollar américain, la paire de devises la plus échangée au monde. Il dépend principalement de l'écart de taux et de politique monétaire entre la BCE et la Fed, ainsi que des perspectives de croissance et d'inflation des deux zones.",
-   "sentiment": "L'euro se tient vers 1,06 $ le 31 décembre, le dollar restant au plus haut depuis 22 mois, après des minutes de la Fed évoquant de nouvelles hausses de taux en 2027.",
+   "sentiment": "L'euro termine 2026 vers 1,055 $, au plus bas depuis 21 mois et en baisse d'environ 10 % sur l'année, sur fond de trajectoires de taux divergentes entre la Fed et la BCE.",
    "sources": [
     {
-     "n": "FXStreet",
-     "u": "https://www.fxstreet.com/news/euro-steadies-near-10600-as-fed-minutes-boost-rate-hike-expectations-202612310042"
+     "n": "XE",
+     "u": "https://www.xe.com/currencycharts/?from=EUR&to=USD"
     },
     {
-     "n": "Global Banking & Finance",
-     "u": "https://www.globalbankingandfinance.com/dollar-holds-gains-fed-meeting-minutes/"
+     "n": "Forex.com",
+     "u": "https://www.forex.com/en-us/news-and-analysis/eur-usd-outlook-euro-closes-2026-at-fresh-lows/"
     },
     {
-     "n": "FinScans",
-     "u": "https://finscans.com/news/2026/12/31/eurusd-stagnates-near-10600-as-fed-minutes-signal-further"
-    },
-    {
-     "n": "FXStreet",
-     "u": "https://fxstreet.com/news/forex-today-euro-and-pound-hit-fresh-2026-lows-ahead-of-fed-minutes-202612292040"
+     "n": "Menafn",
+     "u": "https://menafn.com/1112185587/EURUSD-Forex-Signal-3112-Euro-Ends-2026-On-The-Defensive"
     }
    ],
-   "d": "2026-12-31"
+   "d": "2027-01-01"
   }
  }
 }
